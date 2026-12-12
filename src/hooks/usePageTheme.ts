@@ -7,20 +7,21 @@ const backgrounds = {
   booklet: '--journey-paper',
   tour: '--tour-paper',
   dates: '--journey-paper',
-  custom: '--bg-edge',
+  custom: '--journey-paper',
   plan: '--bg-edge',
   request: '--bg-edge',
 } satisfies Record<SiteRoute['page'], string>;
 
 /** The browser toolbar and the exposed page edges must follow the visible scene. */
-export function usePageTheme(page: SiteRoute['page'], intro: boolean, reading: boolean) {
+export function usePageTheme(page: SiteRoute['page'] | null, intro = false, reading = false) {
   const token = intro
     ? '--tour-paper'
     : page === 'booklet' && reading
       ? '--chapter-background'
-      : backgrounds[page];
+      : page && backgrounds[page];
 
   useLayoutEffect(() => {
+    if (!token) return;
     const root = document.documentElement;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const color = getComputedStyle(root).getPropertyValue(token).trim();

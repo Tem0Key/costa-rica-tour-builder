@@ -155,8 +155,6 @@ it('matches the browser and page edges to each scene, including reading and clos
     check('#0a2438');
     navigate('#request/calm/september');
     check('#0a2438');
-    navigate('#custom');
-    check('#0a2438');
     view.unmount();
     expect(meta.content).toBe('#f2ecdf');
     expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('');

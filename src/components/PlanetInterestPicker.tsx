@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { bindPlanetPresentation } from '../integrations/planetPresentation';
 import type {
   PlanetGalleryElement,
   PlanetItem,
@@ -16,10 +17,10 @@ const LABELS: PlanetLabels = {
   extra: 'ПО ВОЗМОЖНОСТИ',
   empty: 'Выберите минимум 2 интереса',
   card: 'ИНТЕРЕС',
-  holdHint: 'Удерживайте карточку около секунды, чтобы выбрать',
+  holdHint: 'Выбрать',
   inMain: 'Главный интерес',
   inExtra: 'По возможности',
-  holdRemove: 'Удерживайте снова, чтобы убрать',
+  holdRemove: 'Убрать',
   help: '',
   move: 'Изменить приоритет',
   open: 'Читать об интересе',
@@ -82,6 +83,7 @@ export function PlanetInterestPicker({
     if (!node) return;
     let cancelled = false;
     let listening = false;
+    let releasePresentation: (() => void) | undefined;
     const onChange = (event: Event) => {
       callback.current((event as CustomEvent<PlanetSelectionDetail>).detail);
     };
@@ -97,6 +99,7 @@ export function PlanetInterestPicker({
         node.selected = [...restoredSelection.current];
         initialized.current = node;
       }
+      releasePresentation = bindPlanetPresentation(node);
       node.addEventListener('selectionchange', onChange);
       listening = true;
       window.clearTimeout(timer);
@@ -105,6 +108,7 @@ export function PlanetInterestPicker({
 
     return () => {
       cancelled = true;
+      releasePresentation?.();
       window.clearTimeout(timer);
       if (listening) node.removeEventListener('selectionchange', onChange);
     };

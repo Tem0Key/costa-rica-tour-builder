@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from '../src/TourConstructor';
@@ -240,6 +241,35 @@ function expectSevenDayRoute(container: HTMLElement) {
 }
 
 describe('automatic constructor flow', () => {
+  it('keeps paper-colored page edges until the route opens and restores the theme on exit', () => {
+    const palette = document.createElement('style');
+    palette.textContent = readFileSync('src/styles/tokens.css', 'utf8');
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = '#f2ecdf';
+    document.head.append(palette, meta);
+    const expectTheme = (color: string) => {
+      expect(meta.content).toBe(color);
+      expect(document.documentElement.style.getPropertyValue('--page-background')).toBe(color);
+    };
+    try {
+      const { unmount } = render(<App />);
+      expectTheme('#f2efe8');
+      selectTwoInterests();
+      confirmBothDates();
+      expectPendingSevenDayPlan();
+      expectTheme('#f2efe8');
+      completeAnimation();
+      expectTheme('#0a2438');
+      unmount();
+      expect(meta.content).toBe('#f2ecdf');
+      expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('');
+    } finally {
+      palette.remove();
+      meta.remove();
+    }
+  });
+
   it('waits for the second confirmation, then builds from its fresh dates despite batched old state', () => {
     const { container } = render(<App />);
     selectTwoInterests();

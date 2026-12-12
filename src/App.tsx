@@ -29,7 +29,8 @@ export default function App() {
     route.page === 'tour' ? route.tourId : camera?.direction === 'return' ? camera.tourId : null;
   const routeKey = JSON.stringify(route);
   const title = routeTitle(route);
-  usePageTheme(route.page, introActive, bookReading);
+  // The constructor changes its surface without changing the URL.
+  usePageTheme(route.page === 'custom' ? null : route.page, introActive, bookReading);
 
   useEffect(() => {
     const update = () => {

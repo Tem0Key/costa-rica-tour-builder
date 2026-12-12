@@ -14,6 +14,7 @@ import { orderedInterests, selectionPreferences } from './domain/interestSelecti
 import { canBuildItinerary } from './domain/tripReadiness';
 import { TripDayCard } from './components/TripDayCard';
 import { OrganizerIntro } from './components/OrganizerIntro';
+import { usePageTheme } from './hooks/usePageTheme';
 
 const EMPTY: TripInput = {
   arrival: '',
@@ -133,6 +134,7 @@ export default function TourConstructor({ onHome, onBrowseTours }: TourConstruct
   const [input, setInput] = useState<TripInput>(restoreDraft);
   const [interestOrder, setInterestOrder] = useState<string[]>(() => restoreInterestOrder(input));
   const [phase, setPhase] = useState<'configure' | 'planning' | 'route'>('configure');
+  usePageTheme(phase === 'route' ? 'plan' : 'custom');
   const [planningRequest, setPlanningRequest] = useState<PlanetPlanningRequest | null>(null);
   const [constructorKey, setConstructorKey] = useState(0);
   const planningSequence = useRef(0);

@@ -11,19 +11,20 @@
   display: block;
   width: 100%;
   height: 100%;
-  --pg-accent: var(--accent, #e6f6d8);
-  --pg-danger: #ffa78c;
-  --pg-bg: var(--bg-edge, #0a2438);
-  --pg-bg2: var(--bg-mid, #154a6e);
-  --pg-panel: rgb(12 40 62 / 86%);
-  --pg-border: rgb(255 255 255 / 20%);
-  --pg-line: rgb(255 255 255 / 25%);
-  --pg-text: var(--ink, #fff);
-  --pg-muted: var(--ink-soft, #ddebf1);
-  --pg-dim: var(--ink-muted, #b6d1de);
+  min-height: 0;
+  --pg-accent: #1d634c;
+  --pg-danger: #ae4029;
+  --pg-bg: var(--journey-paper);
+  --pg-bg2: var(--journey-paper);
+  --pg-panel: var(--journey-paper);
+  --pg-border: #c9d0c5;
+  --pg-line: #a8b7ac;
+  --pg-text: #203c31;
+  --pg-muted: #354d42;
+  --pg-dim: #50655a;
   --pg-font: var(--font, Manrope, system-ui, sans-serif);
   --pg-mono: var(--font, Manrope, system-ui, sans-serif);
-  --pg-serif: var(--font, Manrope, system-ui, sans-serif);
+  --pg-serif: Georgia, 'Times New Roman', serif;
   --pg-card-radius: 12px;
 }
 
@@ -35,10 +36,8 @@
   max-width: min(400px, calc(100% - 48px));
   margin: 0;
   padding: 14px 20px;
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  background: var(--panel, #0c2c43);
-  color: var(--ink-soft, #ddebf1);
+  background: var(--journey-paper);
+  color: #354d42;
   font-size: 14px;
   text-align: center;
 }

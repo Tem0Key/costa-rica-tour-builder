@@ -23,6 +23,28 @@
   --cdp-display: 'Manrope', system-ui, sans-serif;
 }
 
+.is-introduction compass-date-picker {
+  --cdp-a: #1d5b46;
+  --cdp-b: #245871;
+  --cdp-bg: transparent;
+  --cdp-surface: #faf9f4;
+  --cdp-surface-active: #e5ece2;
+  --cdp-border: #a9b6ab;
+  --cdp-line: #9daa9e;
+  --cdp-text: #203c31;
+  --cdp-muted: #334c41;
+  --cdp-tick: #566b5e;
+  --cdp-weekend: #884127;
+}
+
+.is-introduction compass-date-picker::part(root) {
+  padding: 4px;
+}
+
+.is-introduction .compass-loading {
+  color: #384f44;
+}
+
 .compass-journey-caption {
   margin: 0 0 13px;
   color: var(--ink-soft, #d5e6ed);

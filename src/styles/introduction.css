@@ -1,32 +1,82 @@
-.is-introduction {
-  min-height: 100svh;
-  background: var(--bg-edge);
+.experience.is-introduction {
+  --intro-header: 64px;
+  --compass-inset: max(18px, env(safe-area-inset-bottom, 0px));
+  min-height: 100dvh;
+  background: var(--journey-paper);
+  color: #203c31;
+}
+.onboarding-header {
+  height: var(--intro-header);
+  padding-inline: clamp(18px, 4vw, 64px);
 }
 .onboarding-header .brand {
   position: relative;
   z-index: 2;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 16px;
+}
+.onboarding-header .brand svg {
+  width: 16px;
+  height: 22px;
+  fill: #27634e;
+}
+.onboarding-header .brand circle {
+  fill: var(--journey-paper);
+}
+.onboarding-header .constructor-exit {
+  min-height: 44px;
+  color: #384f44;
+  text-underline-offset: 4px;
+}
+.onboarding-header .constructor-exit:enabled:hover {
+  text-decoration: underline;
+}
+.onboarding-header :focus-visible {
+  outline-color: currentColor;
+}
+.unified-constructor {
+  display: grid;
+  min-height: calc(100dvh - var(--intro-header));
+  /* Reserve the compass row while it is hidden so the planning orbit stays centered. */
+  grid-template-rows: minmax(350px, 1fr) minmax(calc(108px + var(--compass-inset)), auto);
+  grid-template-columns: minmax(0, 1fr);
 }
 .interest-step {
   min-height: 0;
 }
 .interest-planet-stage {
-  height: max(500px, calc(100svh - 226px));
+  height: 100%;
   min-height: 0;
 }
 .date-step {
-  width: min(660px, calc(100% - 48px));
+  width: min(660px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 0 0 26px;
+  padding-bottom: var(--compass-inset);
   scroll-margin-top: 20px;
 }
 .date-step .form-error {
-  margin: 10px 0 0;
+  color: #94351c;
+  margin: 6px 0 0;
   text-align: center;
   font-size: 12px;
 }
-@media (min-width: 1024px) {
-  .onboarding-header {
-    height: 64px;
+@media (max-width: 819px) {
+  .experience.is-introduction {
+    --intro-header: 56px;
+    --compass-inset: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-height: 620px) {
+  .experience.is-introduction {
+    --intro-header: 48px;
+    --compass-inset: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-height: 560px) {
+  .interest-step {
+    /* Leave a scrollable edge outside the globe's drag surface. */
+    padding-inline: clamp(16px, 4vw, 40px);
   }
 }
 .selection-caption {
