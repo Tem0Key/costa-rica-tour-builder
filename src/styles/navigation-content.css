@@ -1,4 +1,7 @@
 /* Keep the supplied widget geometry and motion; adapt long Russian text. */
+.card[data-kind='booklet'] .pace {
+  display: none;
+}
 .tx h2 {
   font-size: clamp(26px, 2.2vw, 32px);
 }

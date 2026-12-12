@@ -10,8 +10,25 @@ export interface TripStyleData {
   cta: string;
   image: string;
   credit?: string;
-  kind?: 'custom';
+  kind?: 'custom' | 'booklet';
 }
+
+export interface TourImageRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface TourImageSource {
+  rect: TourImageRect;
+  imageRect?: TourImageRect;
+  image: string;
+  objectPosition: string;
+  borderRadius: string;
+}
+
+export type TourImageTarget = TourImageSource;
 
 export interface TourFact {
   v: string | number;

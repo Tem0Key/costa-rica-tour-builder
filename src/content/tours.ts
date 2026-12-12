@@ -128,6 +128,18 @@ export const TRIP_STYLES: readonly TripStyleData[] = [
     image: PHOTOS.forest.image,
     credit: PHOTOS.forest.credit,
   },
+  {
+    id: 'booklet',
+    kind: 'booklet',
+    label: 'Узнать страну',
+    title: 'Коста-Рика ближе',
+    pace: 0,
+    text: 'Полистайте книжку о Коста-Рике. Десять тем, фотографии и идеи для будущей поездки.',
+    tags: ['Природа', 'Культура', 'Вдохновение'],
+    cta: 'Открыть книжку',
+    image: PHOTOS.volcano.image,
+    credit: PHOTOS.volcano.credit,
+  },
 ];
 
 export const STANDARD_TOURS: Record<StandardTourId, TourPageData> = {

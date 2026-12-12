@@ -7,12 +7,32 @@ import {
   BOOKLET_SOURCES,
 } from '../content/booklet';
 import '../styles/booklet-home.css';
+import type { BookletElement } from '../integrations/booklet-types';
 
-export function BookletHome() {
+export function BookletHome({
+  active = true,
+  embedded = false,
+  onReadingChange,
+}: {
+  active?: boolean;
+  embedded?: boolean;
+  onReadingChange?: (reading: boolean) => void;
+}) {
   const [reading, setReading] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const sourcesButton = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    onReadingChange?.(reading);
+  }, [reading, onReadingChange]);
+  useEffect(() => () => onReadingChange?.(false), [onReadingChange]);
+  useEffect(() => {
+    if (active) return;
+    if (reading) root.current?.querySelector<BookletElement>('#costa-rica-booklet')?.closeChapter();
+    if (sourcesOpen) setSourcesOpen(false);
+  }, [active, reading, sourcesOpen]);
 
   useEffect(() => {
     const element = dialog.current;
@@ -20,12 +40,16 @@ export function BookletHome() {
     if (sourcesOpen && !element.open) element.showModal();
     if (!sourcesOpen && element.open) {
       element.close();
-      sourcesButton.current?.focus();
+      if (active) sourcesButton.current?.focus();
     }
-  }, [sourcesOpen]);
+  }, [sourcesOpen, active]);
 
   return (
-    <main className="booklet-home" aria-label="Коста-Рика в фотографиях и историях">
+    <main
+      ref={root}
+      className={`booklet-home${embedded ? ' is-embedded' : ''}`}
+      aria-label="Коста-Рика в фотографиях и историях"
+    >
       <div className="booklet-home-stage">
         <CostaRicaBooklet
           chapters={BOOKLET_CHAPTERS}

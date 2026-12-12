@@ -95,6 +95,12 @@ vi.mock('../src/TourConstructor', () => ({
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
   vi.stubGlobal('scrollTo', vi.fn());
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
 });
 afterEach(() => {
   cleanup();
@@ -117,7 +123,12 @@ it('reveals the landing after intro and offers both the book and the tour choice
   expect(screen.getByRole('heading', { name: /Жизнь/ })).toBeInTheDocument();
   expect(document.querySelector('.journey-shell')).not.toHaveAttribute('aria-hidden');
   fireEvent.click(screen.getByRole('link', { name: 'Полистать Коста-Рику' }));
-  await waitFor(() => expect(screen.getByTestId('booklet-home')).toBeInTheDocument());
+  await waitFor(() =>
+    expect(screen.getByTestId('booklet-home').closest('[data-scene-panel]')).toHaveAttribute(
+      'aria-hidden',
+      'false',
+    ),
+  );
   fireEvent.click(screen.getByRole('link', { name: 'Туры' }));
   await waitFor(() =>
     expect(screen.getByRole('heading', { name: 'Какой будет поездка?' })).toBeInTheDocument(),
@@ -218,4 +229,26 @@ it('supports direct reload of a standard plan and guards invalid tour IDs or mis
   expect(screen.getByTestId('booklet-home')).toBeInTheDocument();
   navigate('#plan/active/november');
   expect(screen.getByTestId('standard-plan')).toBeInTheDocument();
+});
+
+it('scrolls the persistent home into five choices and opens the book from the fifth card', async () => {
+  render(<App />);
+  skipIntro();
+  const scene = document.querySelector('.continuous-home');
+  const photograph = document.querySelector('.continuous-home__photo');
+  const book = screen.getByTestId('booklet-home');
+  fireEvent.wheel(document, { deltaY: 140 });
+  await waitFor(() => expect(scene).toHaveAttribute('data-scene', 'tours'));
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'Узнать страну' })).toBeInTheDocument(),
+  );
+  expect(document.querySelector('.continuous-home')).toBe(scene);
+  expect(document.querySelector('.continuous-home__photo')).toBe(photograph);
+  fireEvent.click(screen.getByRole('button', { name: 'Узнать страну' }));
+  await waitFor(() => expect(scene).toHaveAttribute('data-scene', 'booklet'));
+  expect(screen.getByTestId('booklet-home')).toBe(book);
+  expect(document.querySelector('.continuous-home__photo')).toBe(photograph);
+  navigate('#home');
+  await waitFor(() => expect(screen.getByRole('heading', { name: /Жизнь/ })).toBeInTheDocument());
+  expect(document.querySelector('.continuous-home')).toBe(scene);
 });

@@ -8,15 +8,17 @@ import type { StandardTourId } from '../content/tours';
 import { MONTH_LABELS } from '../domain/standardTourPlans';
 import type { TravelMonth } from '../domain/standardTourPlans';
 import type { SiteRoute } from '../domain/siteNavigation';
+import type { TripStyleData, TourImageSource } from '../integrations/navigation-types';
 import { TripStyles } from './TripStyles';
 import '../styles/site-pages.css';
 
-export function SiteNavigation({ route }: { route: SiteRoute }) {
+export function SiteNavigation({ route, hidden = false }: { route: SiteRoute; hidden?: boolean }) {
   const onPhoto = route.page === 'home' || route.page === 'booklet';
   const isTour = route.page === 'tour';
   const isPlan = route.page === 'plan' || route.page === 'request';
   return (
     <header
+      hidden={hidden}
       className={`journey-navigation${onPhoto || isPlan ? ' is-light' : ''}${isTour ? ' is-tour-overlay' : ''}`}
     >
       <a className="journey-brand" href="#home" aria-label="Коста-Рика — главная">
@@ -41,11 +43,19 @@ export function SiteNavigation({ route }: { route: SiteRoute }) {
   );
 }
 
-export function LandingPage() {
+export function LandingPage({ embedded = false }: { embedded?: boolean }) {
   return (
-    <main className="journey-landing">
-      <img className="journey-landing-image" src={LANDING_PHOTO.image} alt={LANDING_PHOTO.alt} />
-      <div className="journey-landing-shade" />
+    <main className={`journey-landing${embedded ? ' is-embedded' : ''}`}>
+      {!embedded && (
+        <>
+          <img
+            className="journey-landing-image"
+            src={LANDING_PHOTO.image}
+            alt={LANDING_PHOTO.alt}
+          />
+          <div className="journey-landing-shade" />
+        </>
+      )}
       <div className="journey-landing-copy">
         <p className="journey-eyebrow">Океан · леса · вулканы</p>
         <h1>
@@ -63,30 +73,47 @@ export function LandingPage() {
           </a>
         </div>
       </div>
-      <a
-        className="journey-photo-credit"
-        href={LANDING_PHOTO.sourceUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Фото: {LANDING_PHOTO.credit}
-      </a>
+      {!embedded && (
+        <a
+          className="journey-photo-credit"
+          href={LANDING_PHOTO.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Фото: {LANDING_PHOTO.credit}
+        </a>
+      )}
     </main>
   );
 }
 
-export function TourSelectionPage() {
+export function TourSelectionPage({
+  embedded = false,
+  onChoose,
+}: {
+  embedded?: boolean;
+  onChoose?: (tour: TripStyleData, source?: TourImageSource) => void;
+}) {
   return (
-    <main className="journey-selection">
+    <main className={`journey-selection${embedded ? ' is-embedded' : ''}`}>
       <div className="journey-section-heading">
         <p className="journey-eyebrow">Коста-Рика в вашем ритме</p>
         <h1>Какой будет поездка?</h1>
-        <p>Три готовых направления — или маршрут, который начнётся с ваших интересов.</p>
+        <p>Три направления, свой маршрут или знакомство со страной.</p>
       </div>
       <TripStyles
         tours={TRIP_STYLES}
-        onChoose={(tour) => {
-          window.location.hash = tour.kind === 'custom' ? 'custom' : `tour/${tour.id}`;
+        onChoose={(tour, source) => {
+          if (onChoose) {
+            onChoose(tour, source);
+            return;
+          }
+          window.location.hash =
+            tour.kind === 'booklet'
+              ? 'booklet'
+              : tour.kind === 'custom'
+                ? 'custom'
+                : `tour/${tour.id}`;
         }}
       />
       <a className="journey-text-link" href="#booklet">

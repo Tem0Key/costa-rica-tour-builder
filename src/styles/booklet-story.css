@@ -1,4 +1,48 @@
 /* Loaded inside the supplied component's shadow root; its runtime stays intact. */
+.pp:has(> .toc) {
+  padding: 9% 10%;
+  gap: calc(9px * var(--k));
+}
+
+.pp:has(> .toc) .ey {
+  line-height: 1.3;
+}
+
+.pp:has(> .toc) h2 {
+  font-size: calc(25px * var(--k));
+  line-height: 1.08;
+}
+
+.pp:has(> .toc) > p {
+  font-size: calc(12.75px * var(--k));
+  line-height: 1.4;
+}
+
+.pp:has(> .toc) .toc {
+  margin-top: calc(5px * var(--k));
+  gap: calc(4px * var(--k));
+}
+
+.pp:has(> .toc) .toc li {
+  gap: calc(6px * var(--k));
+  font-size: calc(14.5px * var(--k));
+  line-height: 1.25;
+}
+
+.pp:has(> .toc) .toc li span:first-child {
+  flex: 0 0 calc(18px * var(--k));
+  width: auto;
+}
+
+.pp:has(> .toc) .toc li span:nth-child(2) {
+  min-width: 0;
+}
+
+.pp:has(> .toc) .toc li i {
+  min-width: calc(8px * var(--k));
+  transform: translateY(calc(-3px * var(--k)));
+}
+
 .gap {
   height: 100vh;
   height: 100svh;
