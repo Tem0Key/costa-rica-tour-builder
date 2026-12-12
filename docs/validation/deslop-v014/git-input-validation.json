@@ -1,0 +1,12 @@
+{
+  "application_commit": "eeda28e80a0f17ef7a1c8ba5fe900479219f8b16",
+  "manifest_inputs": 102,
+  "committed_inputs": 102,
+  "git_blob_sha256_matches": 102,
+  "git_blob_mismatches": [],
+  "missing_manifest_inputs": [],
+  "extra_manifest_inputs": [],
+  "staging_lf_sha256_matches": 102,
+  "staging_lf_mismatches": [],
+  "stderr_empty": true
+}

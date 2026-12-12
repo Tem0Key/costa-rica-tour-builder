@@ -9,5 +9,9 @@
   "typescriptAndPagesBuild": "passed",
   "bundle": "index-DmAaqaV5.js",
   "stylesheet": "index-By_oYfzm.css",
-  "nativeRuntimes": "unchanged"
+  "nativeRuntimes": "unchanged",
+  "publicBrowserChecks": 94,
+  "publicUrl": "https://tem0key.github.io/costa-rica-tour-builder/",
+  "featureCommit": "eeda28e80a0f17ef7a1c8ba5fe900479219f8b16",
+  "featurePagesRun": 49022436832
 }

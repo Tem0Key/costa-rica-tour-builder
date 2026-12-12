@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "deslop-please",
+          "version": "0.2.0",
+          "informationUri": "https://github.com/deterministic-machines/deslop-please",
+          "rules": [
+            {
+              "id": "module-cycle",
+              "shortDescription": {
+                "text": "Modules depend on each other in a cycle"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "tangle",
+              "shortDescription": {
+                "text": "Items depend on each other in a cycle across modules or beyond what fits in mind"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "field-leak",
+              "shortDescription": {
+                "text": "A struct field is manipulated outside its owning type"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "shallow-module",
+              "shortDescription": {
+                "text": "A module exposes too much of its interface relative to what it hides"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "wide-directory",
+              "shortDescription": {
+                "text": "A directory holds too many files and subdirectories"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "long-file",
+              "shortDescription": {
+                "text": "A source file exceeds the maximum line count"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "shallow-module",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "`costa-rica-tour-builder/src/integrations` is shallow: it shows 9 of its 18 functions\nshows 11 things: Feedback, Gesture, TourImageTransition, TourImageTransitionOptions, applyBookletPresentation, applyNavigationPresentation, captureVisibleTourPhoto, +4 more"
+          },
+          "partialFingerprints": {
+            "deslop-please/v1": "costa-rica-tour-builder/src/integrations"
+          }
+        },
+        {
+          "ruleId": "wide-directory",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "`src/components/` is wide: it holds 19 files and directories, more than 15\n19 files: AirportPreferences.tsx, BookletHome.tsx, CompassTripDates.tsx, ContinuousHome.tsx, CostaRicaBooklet.tsx, InterestChoices.tsx, IslandMap.tsx, +12 more"
+          },
+          "partialFingerprints": {
+            "deslop-please/v1": "src/components/"
+          }
+        },
+        {
+          "ruleId": "wide-directory",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "`tests/` is wide: it holds 28 files and directories, more than 15\n28 files: animation.test.ts, api.test.ts, appNavigation.test.tsx, bookletAdapter.test.tsx, bookletContent.test.ts, bookletPresentation.test.ts, bookletTouchClose.test.ts, +21 more"
+          },
+          "partialFingerprints": {
+            "deslop-please/v1": "tests/"
+          }
+        }
+      ]
+    }
+  ]
+}
