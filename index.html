@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Выберите даты и интересы — соберите свой предварительный маршрут по Коста-Рике на карте."
+      content="Откройте Коста-Рику: вулканы, тропические леса, океан и местная культура в фотографиях и историях."
     />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#0A2438" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%assets/favicon.svg" />
-    <link rel="preload" as="image" href="%BASE_URL%assets/costa-rica-illustrated-v8.webp" />
     <link
       rel="preload"
       as="font"
@@ -18,13 +17,14 @@
       href="%BASE_URL%assets/fonts/manrope.ttf"
       crossorigin
     />
-    <title>Ваш маршрут по Коста-Рике — Pura Vida</title>
+    <title>Коста-Рика — десять причин поехать | Pura Vida</title>
+    <script src="%BASE_URL%integrations/cr-booklet.js?v=0.11.0" defer></script>
     <script src="%BASE_URL%integrations/planet-gallery.js?v=0.10.0" defer></script>
     <script src="%BASE_URL%integrations/compass-date-picker.js" defer></script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Для выбора дат, интересов и просмотра маршрута включите JavaScript.</noscript>
+    <noscript>Чтобы листать книгу и открывать фотографии, включите JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

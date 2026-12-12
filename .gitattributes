@@ -4,5 +4,7 @@ integration-handoff/** -text
 design-handoff/** -text
 *.png binary
 *.webp binary
+*.jpg binary
+*.jpeg binary
 *.ttf binary
 *.zip binary

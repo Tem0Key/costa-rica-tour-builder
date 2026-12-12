@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-12",
+  "notes": [
+    "All listed media remain remote hotlinks; no photo was downloaded to the filesystem.",
+    "The supplied archive's eight Unsplash URLs returned HTTP 200 image/jpeg for their 900px variants.",
+    "Additional adventure, hot-springs, theatre and cart images plus both Commons1280 previews returned HTTP 200 image/jpeg.",
+    "Five providedArchive entries retain credit/place metadata supplied in the user's README; an independent Unsplash photo-page match was not found for them. Their sourceUrl is the exact original image URL, not an invented photographer page.",
+    "The sloth image was replaced with the independently matched official Unsplash photo page; its image ID differs from the archive's original sloth image.",
+    "Commons photos require appropriate attribution in an external credits/source dialog; theatre uses CC BY-SA 4.0 and the cart is CC0. Mention display cropping for the theatre photo."
+  ],
+  "photos": [
+    {
+      "id": "1",
+      "image": "https://images.unsplash.com/photo-1611223156134-07ade11dfe6a",
+      "credit": "Fabio Fistarol / Unsplash",
+      "place": "Вулкан Ареналь, Коста-Рика",
+      "sourceUrl": "https://images.unsplash.com/photo-1611223156134-07ade11dfe6a",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "providedArchive"
+    },
+    {
+      "id": "2",
+      "image": "https://images.unsplash.com/photo-1668544732944-ac3f384f8e5f",
+      "credit": "Victor Larracuente / Unsplash",
+      "place": "Рио-Селесте, национальный парк Тенорио",
+      "sourceUrl": "https://images.unsplash.com/photo-1668544732944-ac3f384f8e5f",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "providedArchive"
+    },
+    {
+      "id": "3",
+      "image": "https://images.unsplash.com/photo-1742857235277-6f8a9c76e862",
+      "credit": "Aleksandar Popovski / Unsplash",
+      "place": "Пуэрто-Вьехо, Коста-Рика",
+      "sourceUrl": "https://unsplash.com/photos/a-sloth-is-hanging-on-a-tree-branch-PGteJuNIrBc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage"
+    },
+    {
+      "id": "4",
+      "image": "https://images.unsplash.com/photo-1536709017021-ce8f99c17e38",
+      "credit": "Atanas Malamov / Unsplash",
+      "place": "Мануэль-Антонио, Коста-Рика",
+      "sourceUrl": "https://images.unsplash.com/photo-1536709017021-ce8f99c17e38",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "providedArchive"
+    },
+    {
+      "id": "5",
+      "image": "https://images.unsplash.com/photo-1685816743223-25081c377e82",
+      "credit": "Maria Belen Toso / Unsplash",
+      "place": "Санта-Тереса, Коста-Рика",
+      "sourceUrl": "https://images.unsplash.com/photo-1685816743223-25081c377e82",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "providedArchive"
+    },
+    {
+      "id": "6",
+      "image": "https://images.unsplash.com/photo-1597693253938-0ba06637f6e5",
+      "credit": "Angela Erick / Unsplash",
+      "place": "Подвесные мосты Монтеверде, Коста-Рика",
+      "sourceUrl": "https://unsplash.com/photos/people-walking-on-hanging-bridge-cWHAW_tjk7Q",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage"
+    },
+    {
+      "id": "7",
+      "image": "https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b",
+      "credit": "Chalo Garcia / Unsplash",
+      "place": "Кофейная плантация, Коста-Рика",
+      "sourceUrl": "https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "providedArchive"
+    },
+    {
+      "id": "8",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/National_Theatre_of_Costa_Rica_-_October_2023.jpg/1280px-National_Theatre_of_Costa_Rica_-_October_2023.jpg",
+      "fullImage": "https://upload.wikimedia.org/wikipedia/commons/c/c8/National_Theatre_of_Costa_Rica_-_October_2023.jpg",
+      "credit": "AndSalx95 / Wikimedia Commons · CC BY-SA 4.0",
+      "place": "Национальный театр, Сан-Хосе",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Costa_Rica_-_October_2023.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Масштабирование и кадрирование при отображении в интерфейсе.",
+      "attributionStatus": "verifiedOfficialFilePage"
+    },
+    {
+      "id": "9",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Costa_Rica_Sarchi_ox_drawn_cart.jpg/1280px-Costa_Rica_Sarchi_ox_drawn_cart.jpg",
+      "fullImage": "https://upload.wikimedia.org/wikipedia/commons/0/09/Costa_Rica_Sarchi_ox_drawn_cart.jpg",
+      "credit": "The LEAF Project / Wikimedia Commons · CC0",
+      "place": "Сарчи, Коста-Рика",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Costa_Rica_Sarchi_ox_drawn_cart.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionStatus": "verifiedOfficialFilePage"
+    },
+    {
+      "id": "10",
+      "image": "https://images.unsplash.com/photo-1669694841884-95d35a6bc287",
+      "credit": "tatonomusic / Unsplash",
+      "place": "Термальные источники Табакон, Коста-Рика",
+      "sourceUrl": "https://unsplash.com/photos/a-waterfall-in-a-tropical-area-EXAv35A0nPw",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import App from '../src/App';
+import App from '../src/TourConstructor';
 import type { CompassDateValue, ConfirmedCompassDates } from '../src/components/CompassTripDates';
 import type {
   PlanetPlanningRequest,

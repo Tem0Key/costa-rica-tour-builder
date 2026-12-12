@@ -1,0 +1,113 @@
+{
+  "checks": [
+    "homepage contains only the advertising book, without the constructor or map",
+    "book uses local fonts rather than loading Google Fonts",
+    "cover opens with ten supplied chapters rather than the eight demo chapters",
+    "every interest has its own real photograph",
+    "no tour widget, tour programs or prices were added",
+    "all ten photograph URLs decode successfully",
+    "a real click opens the fabric book cover",
+    "ArrowRight turns the native thick pages",
+    "previous-page button returns to the earlier spread",
+    "real pointer dragging flips the page around its spine",
+    "photo and fact references open in a separate accessible dialog",
+    "references cover all ten chapters",
+    "the photo license and primary factual sources are linked",
+    "opening references does not rebuild the book or lose the current spread",
+    "chapter photograph expands into the native fullscreen story",
+    "reading a chapter locks background scrolling",
+    "the outside references button is hidden while the native modal is open",
+    "native fullscreen photo uses the whole viewport, without transformed ancestor clipping",
+    "the story text scrolls independently below the photograph",
+    "biodiversity fact retains the approximate known-species wording and source year",
+    "Tab wraps within the fullscreen chapter dialog",
+    "story navigation opens the next chapter",
+    "closing the story restores the previous page scroll state",
+    "native close returns focus to the book",
+    "chapter 1 has a loaded photograph and sourced facts",
+    "chapter 1 story has no horizontal overflow",
+    "chapter 2 has a loaded photograph and sourced facts",
+    "chapter 2 story has no horizontal overflow",
+    "chapter 3 has a loaded photograph and sourced facts",
+    "chapter 3 story has no horizontal overflow",
+    "chapter 4 has a loaded photograph and sourced facts",
+    "chapter 4 story has no horizontal overflow",
+    "chapter 5 has a loaded photograph and sourced facts",
+    "chapter 5 story has no horizontal overflow",
+    "chapter 6 has a loaded photograph and sourced facts",
+    "chapter 6 story has no horizontal overflow",
+    "chapter 7 has a loaded photograph and sourced facts",
+    "chapter 7 story has no horizontal overflow",
+    "chapter 8 has a loaded photograph and sourced facts",
+    "chapter 8 story has no horizontal overflow",
+    "chapter 9 has a loaded photograph and sourced facts",
+    "chapter 9 story has no horizontal overflow",
+    "chapter 10 has a loaded photograph and sourced facts",
+    "chapter 10 story has no horizontal overflow",
+    "book layout fits desktop 1366x768",
+    "book layout fits desktop 1440x900",
+    "book layout fits desktop 1920x1080",
+    "the existing planet and compass remain available separately at #custom",
+    "switching to the constructor leaves no stale book scroll lock",
+    "constructor logo returns to the new book homepage",
+    "native reduced-motion mode still opens and closes correctly",
+    "no browser runtime errors",
+    "no failed application or photograph resources",
+    "no Google Fonts, analytics or outgoing POST requests"
+  ],
+  "errors": [],
+  "failed": [],
+  "unexpected": [],
+  "photos": [
+    {
+      "id": "volcanoes",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "id": "forests-waterfalls",
+      "width": 2400,
+      "height": 3200
+    },
+    {
+      "id": "wildlife",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "id": "beaches",
+      "width": 2400,
+      "height": 1799
+    },
+    {
+      "id": "ocean",
+      "width": 2400,
+      "height": 3600
+    },
+    {
+      "id": "adventure",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "id": "coffee-cacao-cuisine",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "id": "history-cities",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "local-life",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "id": "hot-springs",
+      "width": 2400,
+      "height": 3000
+    }
+  ]
+}
