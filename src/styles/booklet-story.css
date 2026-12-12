@@ -1,0 +1,50 @@
+/* Loaded inside the supplied component's shadow root; its runtime stays intact. */
+.gap {
+  height: 100vh;
+  height: 100svh;
+}
+
+.hero img,
+.face .ph {
+  object-position: var(--booklet-photo-position, 50% 50%);
+}
+
+.htxt {
+  bottom: clamp(80px, 10svh, 120px);
+}
+
+.htxt h1 {
+  font-size: clamp(36px, 6vw, 88px);
+}
+
+.cue {
+  bottom: max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
+}
+
+.facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.fv {
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.st {
+  font-size: clamp(32px, 6vw, 64px);
+}
+
+@media (max-width: 640px) {
+  .htxt {
+    top: max(76px, calc(64px + env(safe-area-inset-top, 0px)));
+    bottom: auto;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}

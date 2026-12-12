@@ -8,6 +8,11 @@ import type {
   BookletPageDetail,
 } from '../integrations/booklet-types';
 import '../styles/booklet.css';
+import {
+  applyBookletPresentation,
+  presentBookletChapter,
+} from '../integrations/booklet-presentation';
+import { attachBookletTouchClose } from '../integrations/booklet-touch-close';
 
 interface BookletContent {
   chapters: readonly BookletChapter[];
@@ -33,6 +38,7 @@ function applyContent(node: BookletElement, content: BookletContent) {
   }));
   node.book = { ...content.book };
   node.labels = { ...content.labels };
+  applyBookletPresentation(node, content.chapters);
 }
 
 function trapStoryTab(node: BookletElement, event: KeyboardEvent) {
@@ -96,9 +102,11 @@ export function CostaRicaBooklet({
     let active = true;
     let node: BookletElement | null = null;
     let reading = false;
+    let detachTouchClose: (() => void) | undefined;
     const open = (event: Event) => {
       const detail = (event as CustomEvent<BookletChapterDetail>).detail;
       reading = true;
+      if (node) presentBookletChapter(node, detail.chapter);
       node?.shadowRoot
         ?.querySelector('[role="dialog"]')
         ?.setAttribute('aria-label', detail.chapter.title);
@@ -132,10 +140,12 @@ export function CostaRicaBooklet({
         node.addEventListener('pagechange', page);
         node.addEventListener('keydown', keydown, true);
         container.append(node);
+        detachTouchClose = attachBookletTouchClose(node);
         element.current = node;
         window.clearTimeout(timer);
         setStatus('ready');
       } catch {
+        detachTouchClose?.();
         node?.remove();
         node = null;
         if (active) setStatus('unavailable');
@@ -145,6 +155,7 @@ export function CostaRicaBooklet({
     return () => {
       active = false;
       window.clearTimeout(timer);
+      detachTouchClose?.();
       if (node) {
         node.removeEventListener('chapteropen', open);
         node.removeEventListener('chapterclose', close);

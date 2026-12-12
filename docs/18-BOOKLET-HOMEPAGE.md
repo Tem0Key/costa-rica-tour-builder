@@ -59,3 +59,6 @@ Native содержит неотменяемые таймеры открытия
 - [История и факты](validation/booklet-v011/booklet-nature-story.png).
 - [54 проверки книжки](validation/booklet-v011/booklet-qa-results.json).
 - [70 проверок отдельного конструктора](validation/booklet-v011/constructor-qa-results.json).
+
+
+Последующие исправления D25 — в [отчёте v0.11.1](19-BOOKLET-READING.md).

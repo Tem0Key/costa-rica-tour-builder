@@ -1,0 +1,3883 @@
+{
+  "passed": 266,
+  "checks": [
+    "desktop-1366x768: chapter 1 wraps only between complete fact words",
+    "desktop-1366x768: chapter 1 fits without horizontal overflow",
+    "desktop-1366x768: chapter 1 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 2 wraps only between complete fact words",
+    "desktop-1366x768: chapter 2 fits without horizontal overflow",
+    "desktop-1366x768: chapter 2 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 3 wraps only between complete fact words",
+    "desktop-1366x768: chapter 3 fits without horizontal overflow",
+    "desktop-1366x768: chapter 3 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 4 wraps only between complete fact words",
+    "desktop-1366x768: chapter 4 fits without horizontal overflow",
+    "desktop-1366x768: chapter 4 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 5 wraps only between complete fact words",
+    "desktop-1366x768: chapter 5 fits without horizontal overflow",
+    "desktop-1366x768: chapter 5 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 6 wraps only between complete fact words",
+    "desktop-1366x768: chapter 6 fits without horizontal overflow",
+    "desktop-1366x768: chapter 6 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: the bridge's foreground person remains inside the initial photo",
+    "desktop-1366x768: chapter 7 wraps only between complete fact words",
+    "desktop-1366x768: chapter 7 fits without horizontal overflow",
+    "desktop-1366x768: chapter 7 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 8 wraps only between complete fact words",
+    "desktop-1366x768: chapter 8 fits without horizontal overflow",
+    "desktop-1366x768: chapter 8 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 9 wraps only between complete fact words",
+    "desktop-1366x768: chapter 9 fits without horizontal overflow",
+    "desktop-1366x768: chapter 9 initially shows the full viewport photo above the text sheet",
+    "desktop-1366x768: chapter 10 wraps only between complete fact words",
+    "desktop-1366x768: chapter 10 fits without horizontal overflow",
+    "desktop-1366x768: chapter 10 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 1 wraps only between complete fact words",
+    "desktop-1440x900: chapter 1 fits without horizontal overflow",
+    "desktop-1440x900: chapter 1 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 2 wraps only between complete fact words",
+    "desktop-1440x900: chapter 2 fits without horizontal overflow",
+    "desktop-1440x900: chapter 2 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 3 wraps only between complete fact words",
+    "desktop-1440x900: chapter 3 fits without horizontal overflow",
+    "desktop-1440x900: chapter 3 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 4 wraps only between complete fact words",
+    "desktop-1440x900: chapter 4 fits without horizontal overflow",
+    "desktop-1440x900: chapter 4 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 5 wraps only between complete fact words",
+    "desktop-1440x900: chapter 5 fits without horizontal overflow",
+    "desktop-1440x900: chapter 5 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 6 wraps only between complete fact words",
+    "desktop-1440x900: chapter 6 fits without horizontal overflow",
+    "desktop-1440x900: chapter 6 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: the bridge's foreground person remains inside the initial photo",
+    "desktop-1440x900: chapter 7 wraps only between complete fact words",
+    "desktop-1440x900: chapter 7 fits without horizontal overflow",
+    "desktop-1440x900: chapter 7 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 8 wraps only between complete fact words",
+    "desktop-1440x900: chapter 8 fits without horizontal overflow",
+    "desktop-1440x900: chapter 8 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 9 wraps only between complete fact words",
+    "desktop-1440x900: chapter 9 fits without horizontal overflow",
+    "desktop-1440x900: chapter 9 initially shows the full viewport photo above the text sheet",
+    "desktop-1440x900: chapter 10 wraps only between complete fact words",
+    "desktop-1440x900: chapter 10 fits without horizontal overflow",
+    "desktop-1440x900: chapter 10 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 1 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 1 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 1 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 2 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 2 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 2 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 3 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 3 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 3 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 4 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 4 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 4 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 5 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 5 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 5 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 6 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 6 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 6 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: the bridge's foreground person remains inside the initial photo",
+    "desktop-1920x1080: chapter 7 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 7 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 7 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 8 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 8 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 8 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 9 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 9 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 9 initially shows the full viewport photo above the text sheet",
+    "desktop-1920x1080: chapter 10 wraps only between complete fact words",
+    "desktop-1920x1080: chapter 10 fits without horizontal overflow",
+    "desktop-1920x1080: chapter 10 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 1 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 1 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 1 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 2 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 2 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 2 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 3 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 3 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 3 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 4 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 4 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 4 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 5 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 5 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 5 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 6 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 6 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 6 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: the bridge's foreground person remains inside the initial photo",
+    "desktop-2527x1273: chapter 7 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 7 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 7 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 8 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 8 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 8 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 9 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 9 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 9 initially shows the full viewport photo above the text sheet",
+    "desktop-2527x1273: chapter 10 wraps only between complete fact words",
+    "desktop-2527x1273: chapter 10 fits without horizontal overflow",
+    "desktop-2527x1273: chapter 10 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 1 wraps only between complete fact words",
+    "tablet-744x1000: chapter 1 fits without horizontal overflow",
+    "tablet-744x1000: chapter 1 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 2 wraps only between complete fact words",
+    "tablet-744x1000: chapter 2 fits without horizontal overflow",
+    "tablet-744x1000: chapter 2 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 3 wraps only between complete fact words",
+    "tablet-744x1000: chapter 3 fits without horizontal overflow",
+    "tablet-744x1000: chapter 3 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 4 wraps only between complete fact words",
+    "tablet-744x1000: chapter 4 fits without horizontal overflow",
+    "tablet-744x1000: chapter 4 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 5 wraps only between complete fact words",
+    "tablet-744x1000: chapter 5 fits without horizontal overflow",
+    "tablet-744x1000: chapter 5 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 6 wraps only between complete fact words",
+    "tablet-744x1000: chapter 6 fits without horizontal overflow",
+    "tablet-744x1000: chapter 6 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: the bridge's foreground person remains inside the initial photo",
+    "tablet-744x1000: chapter 7 wraps only between complete fact words",
+    "tablet-744x1000: chapter 7 fits without horizontal overflow",
+    "tablet-744x1000: chapter 7 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 8 wraps only between complete fact words",
+    "tablet-744x1000: chapter 8 fits without horizontal overflow",
+    "tablet-744x1000: chapter 8 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 9 wraps only between complete fact words",
+    "tablet-744x1000: chapter 9 fits without horizontal overflow",
+    "tablet-744x1000: chapter 9 initially shows the full viewport photo above the text sheet",
+    "tablet-744x1000: chapter 10 wraps only between complete fact words",
+    "tablet-744x1000: chapter 10 fits without horizontal overflow",
+    "tablet-744x1000: chapter 10 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 1 wraps only between complete fact words",
+    "mobile-390x844: chapter 1 fits without horizontal overflow",
+    "mobile-390x844: chapter 1 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 2 wraps only between complete fact words",
+    "mobile-390x844: chapter 2 fits without horizontal overflow",
+    "mobile-390x844: chapter 2 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 3 wraps only between complete fact words",
+    "mobile-390x844: chapter 3 fits without horizontal overflow",
+    "mobile-390x844: chapter 3 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 4 wraps only between complete fact words",
+    "mobile-390x844: chapter 4 fits without horizontal overflow",
+    "mobile-390x844: chapter 4 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 5 wraps only between complete fact words",
+    "mobile-390x844: chapter 5 fits without horizontal overflow",
+    "mobile-390x844: chapter 5 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 6 wraps only between complete fact words",
+    "mobile-390x844: chapter 6 fits without horizontal overflow",
+    "mobile-390x844: chapter 6 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: the bridge's foreground person remains inside the initial photo",
+    "mobile-390x844: chapter 7 wraps only between complete fact words",
+    "mobile-390x844: chapter 7 fits without horizontal overflow",
+    "mobile-390x844: chapter 7 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 8 wraps only between complete fact words",
+    "mobile-390x844: chapter 8 fits without horizontal overflow",
+    "mobile-390x844: chapter 8 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 9 wraps only between complete fact words",
+    "mobile-390x844: chapter 9 fits without horizontal overflow",
+    "mobile-390x844: chapter 9 initially shows the full viewport photo above the text sheet",
+    "mobile-390x844: chapter 10 wraps only between complete fact words",
+    "mobile-390x844: chapter 10 fits without horizontal overflow",
+    "mobile-390x844: chapter 10 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 1 wraps only between complete fact words",
+    "mobile-320x740: chapter 1 fits without horizontal overflow",
+    "mobile-320x740: chapter 1 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 2 wraps only between complete fact words",
+    "mobile-320x740: chapter 2 fits without horizontal overflow",
+    "mobile-320x740: chapter 2 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 3 wraps only between complete fact words",
+    "mobile-320x740: chapter 3 fits without horizontal overflow",
+    "mobile-320x740: chapter 3 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 4 wraps only between complete fact words",
+    "mobile-320x740: chapter 4 fits without horizontal overflow",
+    "mobile-320x740: chapter 4 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 5 wraps only between complete fact words",
+    "mobile-320x740: chapter 5 fits without horizontal overflow",
+    "mobile-320x740: chapter 5 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 6 wraps only between complete fact words",
+    "mobile-320x740: chapter 6 fits without horizontal overflow",
+    "mobile-320x740: chapter 6 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: the bridge's foreground person remains inside the initial photo",
+    "mobile-320x740: chapter 7 wraps only between complete fact words",
+    "mobile-320x740: chapter 7 fits without horizontal overflow",
+    "mobile-320x740: chapter 7 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 8 wraps only between complete fact words",
+    "mobile-320x740: chapter 8 fits without horizontal overflow",
+    "mobile-320x740: chapter 8 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 9 wraps only between complete fact words",
+    "mobile-320x740: chapter 9 fits without horizontal overflow",
+    "mobile-320x740: chapter 9 initially shows the full viewport photo above the text sheet",
+    "mobile-320x740: chapter 10 wraps only between complete fact words",
+    "mobile-320x740: chapter 10 fits without horizontal overflow",
+    "mobile-320x740: chapter 10 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 1 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 1 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 1 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 2 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 2 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 2 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 3 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 3 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 3 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 4 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 4 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 4 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 5 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 5 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 5 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 6 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 6 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 6 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: the bridge's foreground person remains inside the initial photo",
+    "desktop-200percent-equivalent-reflow: chapter 7 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 7 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 7 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 8 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 8 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 8 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 9 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 9 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 9 initially shows the full viewport photo above the text sheet",
+    "desktop-200percent-equivalent-reflow: chapter 10 wraps only between complete fact words",
+    "desktop-200percent-equivalent-reflow: chapter 10 fits without horizontal overflow",
+    "desktop-200percent-equivalent-reflow: chapter 10 initially shows the full viewport photo above the text sheet",
+    "mobile Chrome emulation enables the intended coarse-pointer gesture",
+    "a short downward pull provides visible feedback before release",
+    "a short pull rebounds without closing or leaving offsets",
+    "an upward reading gesture scrolls the story without closing it",
+    "a gesture that begins below the top only returns to the top, even with continued downward movement",
+    "a horizontal gesture does not dismiss the story",
+    "a drag starting on a control does not trigger pull-to-close",
+    "adding a second finger cancels the pull and restores all offsets",
+    "touch cancellation restores the photo instead of dismissing it",
+    "a deliberate pull beyond the threshold begins the supplied smooth close animation on release",
+    "the committed gesture closes once, restores the original spread, focus and document scrolling",
+    "reopening the chapter starts with no residual gesture transform or scroll",
+    "the normal mobile close button still works after gesture cancellation and completion",
+    "Escape still works after the touch-close integration",
+    "reduced-motion cancellation restores offsets immediately",
+    "no browser runtime errors",
+    "no failed app or photo HTTP resources",
+    "no automatic external or POST requests"
+  ],
+  "errors": [],
+  "failed": [],
+  "unexpected": [],
+  "matrix": [
+    {
+      "target": {
+        "label": "desktop-1366x768",
+        "width": 1366,
+        "height": 768
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 792.0759887695312,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "30.052px"
+            }
+          ],
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "sheetTop": 780,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1366,
+            "height": 768
+          },
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "documentWidth": 1366,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "desktop-1440x900",
+        "width": 1440,
+        "height": 900
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 929.2680053710938,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912.0409545898438,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "31.68px"
+            }
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "sheetTop": 912,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "documentWidth": 1440,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "desktop-1920x1080",
+        "width": 1920,
+        "height": 1080
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 216,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1112.9390869140625,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "sheetTop": 1092,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "documentWidth": 1920,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "desktop-2527x1273",
+        "width": 2527,
+        "height": 1273
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 216,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1307.8416748046875,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 215,
+              "scrollWidth": 215,
+              "fontSize": "32px"
+            }
+          ],
+          "viewport": {
+            "width": 2527,
+            "height": 1273
+          },
+          "sheetTop": 1285,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 2527,
+            "height": 1273
+          },
+          "scrollWidth": 2527,
+          "clientWidth": 2527,
+          "documentWidth": 2527,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "tablet-744x1000",
+        "width": 744,
+        "height": 1000,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1031.3388671875,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012.0009155273438,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 211,
+              "scrollWidth": 211,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 744,
+            "height": 1000
+          },
+          "sheetTop": 1012,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 744,
+            "height": 1000
+          },
+          "scrollWidth": 744,
+          "clientWidth": 744,
+          "documentWidth": 744,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "mobile-390x844",
+        "width": 390,
+        "height": 844,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 869.19140625,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 350,
+              "scrollWidth": 350,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "sheetTop": 856,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "documentWidth": 390,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "mobile-320x740",
+        "width": 320,
+        "height": 740,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 763.632080078125,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 280,
+              "scrollWidth": 280,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "sheetTop": 752,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 320,
+            "height": 740
+          },
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "documentWidth": 320,
+          "focus": "cl"
+        }
+      ]
+    },
+    {
+      "target": {
+        "label": "desktop-200percent-equivalent-reflow",
+        "width": 720,
+        "height": 450,
+        "deviceScaleFactor": 2
+      },
+      "chapters": [
+        {
+          "chapter": "volcanoes",
+          "facts": [
+            {
+              "value": "Огненное кольцо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лава",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Термальные воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 469.0679626464844,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "forests-waterfalls",
+          "facts": [
+            {
+              "value": "≈6%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "≈25%",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рио-Селесте",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "wildlife",
+          "facts": [
+            {
+              "value": "900+",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Кетцаль",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Красный ара",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "beaches",
+          "facts": [
+            {
+              "value": "2 побережья",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Бухты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Лес у воды",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "ocean",
+          "facts": [
+            {
+              "value": "Каньо",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Рифы",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Киты",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "adventure",
+          "facts": [
+            {
+              "value": "Над лесом",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Пакуаре",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Свой ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "coffee-cacao-cuisine",
+          "facts": [
+            {
+              "value": "8 регионов",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Спелая ягода",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Местный стол",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "history-cities",
+          "facts": [
+            {
+              "value": "1897",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "2014",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "4 памятника",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "local-life",
+          "facts": [
+            {
+              "value": "Carreta",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ремесло",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Сообщества",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        },
+        {
+          "chapter": "hot-springs",
+          "facts": [
+            {
+              "value": "Тепло Земли",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Ареналь",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            },
+            {
+              "value": "Медленный ритм",
+              "broken": [],
+              "nonbreakingSpaces": false,
+              "width": 204,
+              "scrollWidth": 204,
+              "fontSize": "26px"
+            }
+          ],
+          "viewport": {
+            "width": 720,
+            "height": 450
+          },
+          "sheetTop": 462,
+          "hero": {
+            "left": 0,
+            "top": 0,
+            "width": 720,
+            "height": 450
+          },
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "documentWidth": 720,
+          "focus": "cl"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "browser": "Chrome/158.0.8127.108",
+    "mode": "production build",
+    "artificialNetworkThrottling": false,
+    "touch": "Chrome CDP Input.dispatchTouchEvent with isMobile/hasTouch; not a physical iOS/Android acceptance",
+    "zoom": "200% equivalent layout reflow: 720x450 CSS viewport and DPR2 for a 1440x900 desktop; not physical browser zoom",
+    "url": "http://127.0.0.1:27422/costa-rica-tour-builder/"
+  }
+}

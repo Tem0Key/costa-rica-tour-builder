@@ -9,6 +9,7 @@ export interface BookletChapter {
   id: string;
   title: string;
   image: string;
+  heroPosition?: { x: number; y: number };
   kicker?: string;
   credit?: string;
   place?: string;
