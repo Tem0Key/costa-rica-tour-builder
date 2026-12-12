@@ -61,38 +61,38 @@
   "photos": [
     {
       "id": "volcanoes",
-      "width": 2400,
-      "height": 1600
+      "width": 1600,
+      "height": 1067
     },
     {
       "id": "forests-waterfalls",
-      "width": 2400,
-      "height": 3200
+      "width": 1200,
+      "height": 1600
     },
     {
       "id": "wildlife",
-      "width": 2400,
-      "height": 1600
+      "width": 1600,
+      "height": 1067
     },
     {
       "id": "beaches",
-      "width": 2400,
-      "height": 1799
+      "width": 1600,
+      "height": 1199
     },
     {
       "id": "ocean",
-      "width": 2400,
-      "height": 3600
+      "width": 1067,
+      "height": 1600
     },
     {
       "id": "adventure",
-      "width": 2400,
-      "height": 1600
+      "width": 1600,
+      "height": 1067
     },
     {
       "id": "coffee-cacao-cuisine",
-      "width": 2400,
-      "height": 1600
+      "width": 1600,
+      "height": 1067
     },
     {
       "id": "history-cities",
@@ -106,8 +106,8 @@
     },
     {
       "id": "hot-springs",
-      "width": 2400,
-      "height": 3000
+      "width": 1280,
+      "height": 1600
     }
   ]
 }

@@ -53,14 +53,20 @@ describe('booklet content and provenance', () => {
     expect(BOOKLET_VERIFIED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('uses complete local JPEG photographs while retaining matching credit, source and license metadata', () => {
+  it('uses complete local photographs while retaining matching credit, source and license metadata', () => {
     expect(new Set(BOOKLET_CHAPTERS.map((chapter) => chapter.image)).size).toBe(10);
     for (const chapter of BOOKLET_CHAPTERS) {
       const reference = BOOKLET_REFERENCES.find((item) => item.id === chapter.id)!;
-      expect(chapter.image).toMatch(/^\/assets\/booklet\/[a-z0-9-]+\.jpg$/);
+      expect(chapter.image).toMatch(/^\/assets\/booklet\/[a-z0-9-]+\.(jpg|webp)$/);
       const photograph = readFileSync(resolve('public', chapter.image.slice(1)));
-      expect(Array.from(photograph.subarray(0, 2))).toEqual([0xff, 0xd8]);
-      expect(Array.from(photograph.subarray(-2))).toEqual([0xff, 0xd9]);
+      if (chapter.image.endsWith('.webp')) {
+        expect(photograph.toString('ascii', 0, 4)).toBe('RIFF');
+        expect(photograph.toString('ascii', 8, 12)).toBe('WEBP');
+        expect(photograph.readUInt32LE(4) + 8).toBe(photograph.length);
+      } else {
+        expect(Array.from(photograph.subarray(0, 2))).toEqual([0xff, 0xd8]);
+        expect(Array.from(photograph.subarray(-2))).toEqual([0xff, 0xd9]);
+      }
       expect(reference.title).toBe(chapter.title);
       expect(reference.photo.image).toBe(chapter.image);
       expect(reference.photo.credit).toBe(chapter.credit);
