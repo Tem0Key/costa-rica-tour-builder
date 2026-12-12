@@ -2,10 +2,17 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import App from '../src/App';
 import { parseSiteRoute } from '../src/domain/siteNavigation';
+import { readFileSync } from 'node:fs';
 import type { TripStyleData, TourPageData } from '../src/integrations/navigation-types';
 
 vi.mock('../src/components/BookletHome', () => ({
-  BookletHome: () => <main data-testid="booklet-home">Книжка о Коста-Рике</main>,
+  BookletHome: ({ onReadingChange }: { onReadingChange: (reading: boolean) => void }) => (
+    <main data-testid="booklet-home">
+      Книжка о Коста-Рике
+      <button onClick={() => onReadingChange(true)}>Открыть главу</button>
+      <button onClick={() => onReadingChange(false)}>Закрыть главу</button>
+    </main>
+  ),
 }));
 vi.mock('../src/components/SiteIntro', () => ({
   SiteIntro: ({ onDone }: { onDone: () => void }) => <button onClick={onDone}>Skip intro</button>,
@@ -114,6 +121,50 @@ function navigate(hash: string) {
 function skipIntro() {
   fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
 }
+
+it('matches the browser and page edges to each scene, including reading and closing a chapter', () => {
+  const palette = document.createElement('style');
+  palette.textContent = readFileSync('src/styles/tokens.css', 'utf8');
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = '#f2ecdf';
+  document.head.append(palette, meta);
+  const check = (color: string) => {
+    expect(meta.content).toBe(color);
+    expect(document.documentElement.style.getPropertyValue('--page-background')).toBe(color);
+  };
+  try {
+    const view = render(<App />);
+    check('#f2ecdf');
+    skipIntro();
+    check('#0b3439');
+    navigate('#tours');
+    check('#f2efe8');
+    navigate('#booklet');
+    check('#f2efe8');
+    expect(document.querySelector('.journey-navigation')).not.toHaveClass('is-light');
+    fireEvent.click(screen.getByText('Открыть главу'));
+    check('#0e1114');
+    fireEvent.click(screen.getByText('Закрыть главу'));
+    check('#f2efe8');
+    navigate('#tour/calm');
+    check('#f2ecdf');
+    navigate('#dates/calm');
+    check('#f2efe8');
+    navigate('#plan/calm/september');
+    check('#0a2438');
+    navigate('#request/calm/september');
+    check('#0a2438');
+    navigate('#custom');
+    check('#0a2438');
+    view.unmount();
+    expect(meta.content).toBe('#f2ecdf');
+    expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('');
+  } finally {
+    meta.remove();
+    palette.remove();
+  }
+});
 
 it('opens tours from the single landing action and keeps book access in the header', async () => {
   render(<App />);

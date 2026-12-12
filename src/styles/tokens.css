@@ -7,6 +7,10 @@
 }
 
 :root {
+  --journey-paper: #f2efe8;
+  --tour-paper: #f2ecdf;
+  --journey-coast: #0b3439;
+  --chapter-background: #0e1114;
   --bg-center: #2e7096;
   --bg-mid: #154a6e;
   --bg-edge: #0a2438;

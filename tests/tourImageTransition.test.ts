@@ -129,6 +129,27 @@ describe('tour photo camera transition', () => {
     expect(document.querySelector('[data-tour-image-transition]')).toBeNull();
   });
 
+  it('hands the mobile photo to the shaded hero without any lateral excursion', async () => {
+    vi.stubGlobal('innerWidth', 393);
+    const card = { left: 20, top: 182, width: 353, height: 406 };
+    const hero = { left: 12, top: 12, width: 369, height: 349 };
+    const transition = startTourImageTransition(
+      { ...source, rect: card, imageRect: card },
+      { ...target, rect: hero },
+      { direction: 'enter' },
+    );
+    await waitFor(() => expect(animate).toHaveBeenCalledTimes(3));
+    expect(animate.mock.calls[0][0]).toMatchObject([
+      { left: '20px', top: '182px', width: '353px' },
+      { left: '12px', top: '12px', width: '369px' },
+    ]);
+    expect(animate.mock.calls[2][0]).toEqual([{ opacity: 1 }, { opacity: 0 }]);
+    expect(animate.mock.calls[2][1]).toMatchObject({ delay: 1220, duration: 180 });
+    players.forEach((player) => player.finish());
+    await expect(transition.finished).resolves.toBe('finished');
+    expect(document.querySelector('[data-tour-image-transition]')).toBeNull();
+  });
+
   it('cancels before decode without a late overlay, animation or successful callback', async () => {
     let resolveDecode: () => void = () => {};
     decode.mockImplementationOnce(

@@ -13,8 +13,11 @@
   display: block;
   width: 100%;
   height: 100%;
-  --cb-bg: var(--bg-edge, #0a2438);
-  --cb-bg2: #13394b;
+  min-height: 0;
+  /* The tilted cover projects slightly above its measured stage. */
+  overflow: visible;
+  --cb-bg: var(--journey-paper, #f2efe8);
+  --cb-bg2: var(--cb-bg);
   --cb-cloth: #214536;
   --cb-cloth2: #123225;
   --cb-gold: #e6d3a3;
@@ -32,7 +35,7 @@
   transform: translate(-50%, -50%);
   margin: 0;
   width: min(360px, calc(100% - 48px));
-  color: var(--ink-soft, #ddebf1);
+  color: #485f52;
   font-size: 14px;
   text-align: center;
 }

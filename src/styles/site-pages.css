@@ -150,7 +150,7 @@
 .journey-selection,
 .journey-dates {
   min-height: 100svh;
-  background: #f2efe8;
+  background: var(--journey-paper);
   color: #25372e;
   padding: 130px clamp(24px, 6vw, 92px) 60px;
 }

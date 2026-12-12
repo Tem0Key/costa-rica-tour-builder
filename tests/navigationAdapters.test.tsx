@@ -160,6 +160,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   document.documentElement.style.overflow = '';
 });
 
@@ -169,6 +170,32 @@ async function native<T extends HTMLElement>(container: HTMLElement, selector: s
 }
 
 describe('navigation widget adapters', () => {
+  it.each([
+    { width: 393, cameraEntry: true, skip: true },
+    { width: 393, cameraEntry: false, skip: true },
+    { width: 760, cameraEntry: false, skip: false },
+    { width: 1366, cameraEntry: true, skip: true },
+  ])(
+    'handles the first photo at $width px with camera=$cameraEntry',
+    async ({ width, cameraEntry, skip }) => {
+      vi.stubGlobal('innerWidth', width);
+      const go = vi.spyOn(FixtureTour.prototype, 'go');
+      const props = { tour: readyTour, onConfirm: () => {}, onBack: () => {} };
+      const view = render(<ReadyTourPage {...props} cameraEntry={cameraEntry} />);
+      const node = await native<FixtureTour>(view.container, 'tour-page');
+      expect(node.hasAttribute('data-camera-entry')).toBe(cameraEntry);
+      expect(node.getAttribute('start')).toBe(skip ? '1' : null);
+      view.rerender(<ReadyTourPage {...props} />);
+      expect(view.container.querySelector('tour-page')).toBe(node);
+      expect(node).not.toHaveAttribute('data-camera-entry');
+      if (skip) expect(go).toHaveBeenCalledExactlyOnceWith(0);
+      else expect(go).not.toHaveBeenCalled();
+      expect(node.index).toBe(0);
+      node.next();
+      expect(node.index).toBe(1);
+    },
+  );
+
   it.each(['enter', 'return'] as const)(
     'blocks window-level tour navigation during camera %s and releases it afterwards',
     async (direction) => {

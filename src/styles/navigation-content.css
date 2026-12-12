@@ -1,4 +1,27 @@
-/* Keep the supplied widget geometry and motion; adapt long Russian text. */
+/* Use the supplied widget's photo and strip sizes for the slower vertical transition. */
+.row.v:has(.on) .card {
+  flex-basis: calc(var(--tour-step) - var(--ts-gap));
+}
+.row.v:has(.on) .card.on {
+  flex-basis: min(var(--tour-photo-height), var(--tour-room));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row.v .card {
+    transition: flex-basis var(--tour-duration) var(--tour-easing);
+  }
+  .row.v .card.on .full {
+    animation: tour-details var(--tour-duration) ease both;
+  }
+}
+@keyframes tour-details {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 .card :is(.tags, .pace) {
   display: none;
 }
@@ -137,9 +160,74 @@
 }
 
 .narrow .tx {
+  gap: clamp(6px, 1dvh, 10px);
+}
+
+.narrow .tx h2 {
+  font-size: clamp(21px, 3.5dvh, 28px);
+}
+
+.narrow .tx p {
+  font-size: clamp(13px, 1.96dvh, 15px);
+  line-height: 1.46;
+}
+
+.narrow .fx {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 10px;
+  padding-top: 9px;
+}
+
+.narrow .fx b {
+  font-size: clamp(14px, 3.7vw, 18px);
+}
+
+.narrow .fx span {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.narrow .cap .pl {
+  gap: 6px 12px;
+}
+
+.narrow .ph .sh {
+  background: linear-gradient(180deg, transparent 30%, rgb(8 15 13 / 36%) 66%, rgb(8 15 13 / 76%));
+}
+
+.narrow .cap em {
+  opacity: 0.8;
 }
 
 .narrow .cap h1 {
   font-size: clamp(23px, 7.5vw, 36px);
+}
+
+/* Reserve space for the copy and scroll hint when half a screen is too short. */
+@media (max-height: 760px) {
+  .narrow {
+    --photo-height: max(186px, 100dvh - 380px);
+  }
+  .narrow .ph {
+    max-height: var(--photo-height);
+  }
+  .narrow .tx {
+    top: calc(28px + var(--photo-height)) !important;
+    height: auto !important;
+    bottom: 36px;
+  }
+}
+@media (max-width: 359px) {
+  .narrow .tx {
+    left: 16px !important;
+    width: calc(100% - 32px) !important;
+  }
+  .narrow .fx {
+    gap: 6px;
+  }
+  .narrow .fx span {
+    font-size: 10.5px;
+  }
 }

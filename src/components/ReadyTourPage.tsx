@@ -7,7 +7,11 @@ import type {
 } from '../integrations/navigation-types';
 import '../styles/navigation-widgets.css';
 import { applyNavigationPresentation } from '../integrations/navigation-presentation';
-import { holdFirstTourHero, snapshotTourImage } from '../integrations/tourImageTransition';
+import {
+  holdFirstTourHero,
+  snapshotTourImage,
+  TOUR_STACK_WIDTH,
+} from '../integrations/tourImageTransition';
 
 export interface ReadyTourPageProps {
   tour: TourPageData;
@@ -34,6 +38,8 @@ const CAMERA_PRESENTATION = `
 :host([data-camera-layout-hold]) .sec:first-of-type .tx > * { transform: none !important; opacity: 1 !important; }
 :host([data-camera-entry]) .sec:first-of-type .tx { opacity: 0; transform: translateX(32px); }
 :host([data-camera-entry]) .sec:first-of-type .cap { opacity: 0; }
+:host([data-camera-layout-hold]) .narrow .sec:not(:first-of-type) { visibility: hidden !important; }
+:host([data-camera-entry]) .narrow .sec:first-of-type .tx { transform: translateY(12px); }
 @media (prefers-reduced-motion: reduce) { .sec .tx, .sec .cap { transition: none; } }
 `;
 
@@ -179,17 +185,18 @@ export function ReadyTourPage({
         style.textContent = CAMERA_PRESENTATION;
         node.shadowRoot?.append(style);
         node.toggleAttribute('data-camera-return', returnMode.current);
-        if (cameraMode.current) {
-          // start=1 completes native intro; public go(0) returns to hero beneath the camera overlay.
-          node.setAttribute('start', '1');
-          node.setAttribute('data-camera-entry', '');
-        }
+        // Match tour-page's stacked layout even on direct links or if the camera was cancelled.
+        // Only a positive start suppresses the widget's separate slide-in from the left.
+        const skipSlideIn =
+          cameraMode.current || (container.clientWidth || window.innerWidth) < TOUR_STACK_WIDTH;
+        if (skipSlideIn) node.setAttribute('start', '1');
+        node.toggleAttribute('data-camera-entry', cameraMode.current);
         node.tour = copyTour(content.current.tour);
         applied.current = content.current.key;
         node.addEventListener('confirm', confirm);
         node.addEventListener('back', back);
         container.append(node);
-        if (cameraMode.current) {
+        if (skipSlideIn) {
           node.go(0);
           releaseHero = holdFirstTourHero(node);
         }

@@ -7,7 +7,7 @@
 
 .site-intro-mount[data-state='loading'],
 .site-intro-mount[data-state='playing'] {
-  background: #f2ecdf;
+  background: var(--tour-paper);
   pointer-events: auto;
 }
 
@@ -27,7 +27,7 @@
 
 .site-intro-mount > cr-intro {
   pointer-events: auto;
-  --ci-paper: #f2ecdf;
+  --ci-paper: var(--tour-paper);
   --ci-ink: #173a2d;
   --ci-serif: Georgia, 'Times New Roman', serif;
   --ci-sans: var(--font, Manrope, system-ui, sans-serif);
@@ -54,20 +54,20 @@
 .ready-tour-mount {
   position: relative;
   width: 100%;
-  height: 100svh;
+  height: 100dvh;
   min-height: 520px;
 }
 
 .ready-tour-widget {
   margin: 0;
-  background: #f2ecdf;
+  background: var(--tour-paper);
 }
 
 .ready-tour-mount > tour-page {
   display: block;
   width: 100%;
   height: 100%;
-  --tp-paper: #f2ecdf;
+  --tp-paper: var(--tour-paper);
   --tp-ink: #242b25;
   --tp-muted: #596256;
   --tp-serif: Georgia, 'Times New Roman', serif;

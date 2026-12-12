@@ -1,4 +1,33 @@
 /* Loaded inside the supplied component's shadow root; its runtime stays intact. */
+.root {
+  --cb-text: #203c31;
+  --cb-muted: #384f44;
+  --cb-dim: #53665c;
+  --cb-line: #97a69c;
+}
+
+.nb {
+  background: transparent;
+}
+
+.nb:enabled:hover {
+  border-color: currentColor;
+}
+
+.stage:focus-visible,
+.nb:focus-visible {
+  outline-color: var(--cb-text);
+}
+
+@media (max-height: 500px) {
+  .root {
+    gap: 12px;
+  }
+  .hint {
+    display: none;
+  }
+}
+
 .pp:has(> .toc) {
   padding: 9% 10%;
   gap: calc(9px * var(--k));
@@ -53,6 +82,11 @@
   object-position: var(--booklet-photo-position, 50% 50%);
 }
 
+.hero,
+.sheet {
+  background: var(--chapter-background, #0e1114);
+}
+
 .htxt {
   bottom: clamp(80px, 10svh, 120px);
 }
@@ -80,6 +114,66 @@
 
 .st {
   font-size: clamp(32px, 6vw, 64px);
+}
+
+.snav {
+  flex-flow: row wrap;
+  gap: 4px 16px;
+  margin-top: 28px;
+}
+
+.sn {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: color 180ms ease;
+}
+
+.sn[hidden] {
+  display: none;
+}
+
+.sn.r {
+  margin-inline-start: auto;
+  text-align: right;
+}
+
+/* Preserve the native direction label for screen readers. */
+.sn span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sn.l::before {
+  content: '←';
+  content: '←' / '';
+}
+
+.sn.r::after {
+  content: '→';
+  content: '→' / '';
+}
+
+.sn b {
+  font: 400 clamp(14px, 3.9vw, 17px) / 1.5 var(--cb-sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.sn:hover,
+.sn:focus-visible {
+  color: var(--acc);
 }
 
 @media (max-width: 640px) {

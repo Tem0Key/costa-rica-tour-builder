@@ -2,17 +2,13 @@
   --tour-menu: 72px;
   --tour-fade: 38px;
   position: relative;
-  height: 100svh;
-  min-height: 0;
-  background: #0a2438;
-}
-.continuous-home[data-scene='tours'] {
   height: 100dvh;
+  min-height: 0;
+  background: var(--journey-coast);
 }
 .continuous-home__photo,
 .continuous-home__shade,
-.continuous-home__light,
-.continuous-home__dark {
+.continuous-home__light {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -23,21 +19,12 @@
   object-fit: cover;
   object-position: 50% 65%;
 }
-.continuous-home__light,
-.continuous-home__dark {
+.continuous-home__light {
   opacity: 0;
   transition: opacity 1400ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  background: var(--journey-paper);
 }
-.continuous-home__light {
-  background: #f2efe8;
-}
-.continuous-home__dark {
-  background: #0a2438;
-}
-.continuous-home[data-scene='tours'] .continuous-home__light {
-  opacity: 0.97;
-}
-.continuous-home[data-scene='booklet'] .continuous-home__dark {
+.continuous-home:not([data-scene='home']) .continuous-home__light {
   opacity: 1;
 }
 .continuous-home__hero,
@@ -186,7 +173,7 @@
   position: fixed;
   inset: 0;
   opacity: 1;
-  background: #f2ecdf;
+  background: var(--tour-paper);
 }
 .tour-route.is-camera-enter-waiting {
   opacity: 0;
@@ -260,8 +247,7 @@
       .continuous-home__hero,
       .continuous-home__tours,
       .continuous-home__booklet,
-      .continuous-home__light,
-      .continuous-home__dark
+      .continuous-home__light
     ),
   .tour-route,
   .journey-navigation {

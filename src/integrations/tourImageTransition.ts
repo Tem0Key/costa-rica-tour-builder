@@ -5,6 +5,9 @@ import type {
   TourImageTarget,
 } from './navigation-types';
 
+// The supplied tour-page stacks the photo above its copy below this width.
+export const TOUR_STACK_WIDTH = 760;
+
 /** Public go(0) settles after the camera: preserve the visible hero until native index catches up. */
 export function holdFirstTourHero(node: ReadyTourElement): () => void {
   if (node.index === 0) return () => {};
@@ -190,7 +193,8 @@ export function startTourImageTransition(
         animations.push(image.animate([{ opacity: 1 }, { opacity: 0 }], fade));
         animations.push(replacement.animate([{ opacity: 0 }, { opacity: 1 }], fade));
       }
-      if (options.direction === 'return') {
+      // On phones the full-width photo must blend into the same photo's native shading.
+      if (options.direction === 'return' || window.innerWidth < TOUR_STACK_WIDTH) {
         animations.push(
           overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
             ...timing,

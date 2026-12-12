@@ -87,6 +87,19 @@ describe('scrolling through the tour selection', () => {
     expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
   });
 
+  it('lets the current card finish opening before a sustained wheel advances again', () => {
+    const { widget } = fixture();
+    fireEvent.wheel(widget, { deltaY: 100 });
+    for (let tick = 1; tick <= 5; tick++) {
+      inputTime += 100;
+      fireEvent.wheel(widget, { deltaY: 100 });
+      expect(widget.active).toBe(1);
+    }
+    inputTime += 100;
+    fireEvent.wheel(widget, { deltaY: 100 });
+    expect(widget.active).toBe(2);
+  });
+
   it('can reverse direction and only returns home after the first card', () => {
     const { widget, panel, onNavigate } = fixture();
     fireEvent.wheel(widget, { deltaY: 80 });

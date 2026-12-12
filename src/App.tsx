@@ -10,6 +10,7 @@ import type { HomeScene } from './components/ContinuousHome';
 import { INTRO_IMAGES, STANDARD_TOURS } from './content/tours';
 import { parseSiteRoute, routeTitle } from './domain/siteNavigation';
 import { useTourCamera } from './hooks/useTourCamera';
+import { usePageTheme } from './hooks/usePageTheme';
 
 const currentRoute = () => parseSiteRoute(window.location.hash);
 const go = (hash: string) => {
@@ -28,6 +29,7 @@ export default function App() {
     route.page === 'tour' ? route.tourId : camera?.direction === 'return' ? camera.tourId : null;
   const routeKey = JSON.stringify(route);
   const title = routeTitle(route);
+  usePageTheme(route.page, introActive, bookReading);
 
   useEffect(() => {
     const update = () => {

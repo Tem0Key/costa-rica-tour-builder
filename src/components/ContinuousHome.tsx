@@ -7,7 +7,7 @@ import type {
   TourImageSource,
   TripStylesElement,
 } from '../integrations/navigation-types';
-import { alignTourCards } from '../integrations/tourSelection';
+import { alignTourCards, CARD_CHANGE_MS } from '../integrations/tourSelection';
 import '../styles/continuous-home.css';
 
 export type HomeScene = 'home' | 'tours' | 'booklet';
@@ -115,7 +115,8 @@ export function ContinuousHome({
       }
       lastWheel = now;
       // Sustained wheel turns can keep browsing, but only a fresh gesture leaves the panel.
-      if (lastStep !== undefined && (now - lastStep < 460 || Math.abs(delta) < 40)) return;
+      if (lastStep !== undefined && (now - lastStep < CARD_CHANGE_MS || Math.abs(delta) < 40))
+        return;
       total += delta;
       if (Math.abs(total) >= 40) {
         step(Math.sign(total), lateral || lastStep !== undefined);
@@ -187,7 +188,6 @@ export function ContinuousHome({
       <img className="continuous-home__photo" src={LANDING_PHOTO.image} alt={LANDING_PHOTO.alt} />
       <div className="journey-landing-shade continuous-home__shade" />
       <div className="continuous-home__light" />
-      <div className="continuous-home__dark" />
       <div
         className="continuous-home__hero"
         data-scene-panel="home"

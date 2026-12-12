@@ -1,5 +1,8 @@
 import type { TripStylesElement } from './navigation-types';
 
+export const CARD_CHANGE_MS = 600;
+const cardTiming = { duration: CARD_CHANGE_MS, easing: 'cubic-bezier(.28,.7,.26,1)' };
+
 // Only the presentation order wraps. Wheel, keyboard and tour IDs keep the catalogue order.
 function centerRow(cards: HTMLElement[], index: number, animate: boolean) {
   const middle = Math.floor(cards.length / 2);
@@ -20,12 +23,26 @@ function centerRow(cards: HTMLElement[], index: number, animate: boolean) {
         { transform: 'translateX(' + start + 'px)', opacity: wraps ? 0 : 1 },
         { transform: 'none', opacity: 1 },
       ],
-      { duration: 460, easing: 'cubic-bezier(.2,.72,.24,1)' },
+      cardTiming,
     );
   });
 }
 
-/** The native accordion keeps the full photo size fixed while its individual frames spring open. */
+// Move the stack at the same pace as the two changing frames. A browser's smooth
+// scroll duration depends on distance and can finish before the photo opens.
+function centerStack(panel: HTMLElement, top: number, animate: boolean) {
+  const stack = panel.firstElementChild;
+  if (!animate || !stack?.animate) {
+    panel.scrollTop = top;
+    return;
+  }
+  const from = stack.getBoundingClientRect().top;
+  panel.scrollTop = top;
+  const offset = from - panel.getBoundingClientRect().top + panel.scrollTop;
+  if (Math.abs(offset) < 1) return;
+  stack.animate([{ transform: `translateY(${offset}px)` }, { transform: 'none' }], cardTiming);
+}
+
 export function alignTourCards(node: TripStylesElement, smooth = false) {
   const panel = node.closest<HTMLElement>('.continuous-home__tours');
   const row = node.shadowRoot?.querySelector<HTMLElement>('.row');
@@ -41,9 +58,8 @@ export function alignTourCards(node: TripStylesElement, smooth = false) {
     cards.forEach((card) => card.style.removeProperty('order'));
     // Use the final spacing, even if the new selection is still a collapsed strip.
     const step = (row.clientHeight - height) / Math.max(1, cards.length - 1);
-    if (node.active >= 0) {
-      panel.scrollTo({ top: node.active * step, behavior: animate ? 'smooth' : 'instant' });
-    }
+    row.style.setProperty('--tour-step', step + 'px');
+    if (node.active >= 0) centerStack(panel, node.active * step, animate);
   } else {
     if (node.active >= 0) centerRow(cards, node.active, animate && !!row.animate);
     panel.scrollTop = 0;
@@ -55,6 +71,8 @@ export function bindTourLayout(node: TripStylesElement) {
   if (!panel) return;
   // One wheel handler for the whole panel, including the margins on either side.
   node.setAttribute('no-wheel', '');
+  node.style.setProperty('--tour-duration', CARD_CHANGE_MS + 'ms');
+  node.style.setProperty('--tour-easing', cardTiming.easing);
   const resize = () => alignTourCards(node);
   const change = () => alignTourCards(node, true);
   const observer = new ResizeObserver(resize);

@@ -16,7 +16,7 @@ export function SiteNavigation({
   hidden?: boolean;
   onAllTours?: () => void;
 }) {
-  const onPhoto = route.page === 'home' || route.page === 'booklet';
+  const onPhoto = route.page === 'home';
   const isTour = route.page === 'tour';
   const isPlan = route.page === 'plan' || route.page === 'request';
   return (
