@@ -1,0 +1,24 @@
+{
+  "tool": "deslop-please 0.2.0",
+  "upstream_commit": "deab9f15b9fb08e815b95a9c43c24220279a2cfe",
+  "archive_url": "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-x86_64-unknown-linux-musl-v0.2.0.tar.gz",
+  "archive_sha256": "af80470b3d7cccb7218e066f8d505d72492d00fc1736c5843955badbeef2ac0d",
+  "application_commit": "62bd16fce5109b0bf76b882e05bd491ad5b07786",
+  "commands": ["deslop-please --lang ts --json", "deslop-please --lang ts --sarif"],
+  "source_roots": ["src", "tests"],
+  "context_files": ["package.json", "tsconfig.json"],
+  "scope": "Byte-identical temporary copy; no allow list or suppressed diagnostics",
+  "excluded": [
+    "public",
+    "integration-handoff",
+    "design-handoff",
+    "node_modules",
+    "dist",
+    "scripts"
+  ],
+  "exit_codes": {
+    "json": 1,
+    "sarif": 1
+  },
+  "status": "completed-with-findings"
+}

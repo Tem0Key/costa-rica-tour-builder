@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { waitFor } from '@testing-library/react';
 import {
   snapshotTourImage,
   startTourImageTransition,
@@ -115,8 +116,7 @@ describe('tour photo camera transition', () => {
   it('morphs from the actual card crop to the tour geometry, then removes all overlay work', async () => {
     const done = vi.fn();
     const transition = startTourImageTransition(source, target, { onFinish: done });
-    await Promise.resolve();
-    expect(animate).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(animate).toHaveBeenCalledTimes(2));
     expect(animate.mock.calls[0][0]).toEqual([
       { left: '120px', top: '250px', width: '420px', height: '460px', borderRadius: '18px' },
       { left: '16px', top: '16px', width: '1064px', height: '868px', borderRadius: '18px' },
@@ -145,6 +145,26 @@ describe('tour photo camera transition', () => {
     await Promise.resolve();
     expect(animate).not.toHaveBeenCalled();
     expect(done).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-tour-image-transition]')).toBeNull();
+  });
+
+  it('returns a later photo to its card with a crossfade and a final handoff', async () => {
+    const transition = startTourImageTransition({ ...target, image: '/river.webp' }, source, {
+      direction: 'return',
+    });
+    await waitFor(() => expect(animate).toHaveBeenCalledTimes(6));
+    const overlay = document.querySelector<HTMLElement>('[data-tour-image-transition]');
+    expect(overlay).toHaveAttribute('data-direction', 'return');
+    expect([...overlay!.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual(
+      ['/river.webp', '/coast.webp'],
+    );
+    expect(animate.mock.calls[0][0]).toEqual([
+      { left: '16px', top: '16px', width: '1064px', height: '868px', borderRadius: '18px' },
+      { left: '120px', top: '250px', width: '420px', height: '460px', borderRadius: '18px' },
+    ]);
+    expect(animate.mock.calls.at(-1)?.[1]).toMatchObject({ delay: 1220, duration: 180 });
+    players.forEach((player) => player.finish());
+    await expect(transition.finished).resolves.toBe('finished');
     expect(document.querySelector('[data-tour-image-transition]')).toBeNull();
   });
 

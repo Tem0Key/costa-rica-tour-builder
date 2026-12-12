@@ -66,6 +66,7 @@ export function snapshotTourImage(
 
 export interface TourImageTransitionOptions {
   duration?: number;
+  direction?: 'enter' | 'return';
   onFinish?: () => void;
 }
 
@@ -132,6 +133,7 @@ export function startTourImageTransition(
 
   overlay = document.createElement('div');
   overlay.dataset.tourImageTransition = '';
+  overlay.dataset.direction = options.direction ?? 'enter';
   overlay.setAttribute('aria-hidden', 'true');
   Object.assign(overlay.style, {
     position: 'fixed',
@@ -153,10 +155,23 @@ export function startTourImageTransition(
   });
   image.src = source.image;
   overlay.append(image);
+  const replacement =
+    new URL(source.image, location.href).href !== new URL(target.image, location.href).href
+      ? (image.cloneNode(false) as HTMLImageElement)
+      : null;
+  if (replacement) {
+    replacement.src = target.image;
+    replacement.style.opacity = '0';
+    overlay.append(replacement);
+  }
   document.body.append(overlay);
   window.addEventListener('resize', cancel, { once: true });
   decodeTimer = window.setTimeout(cancel, 5000);
-  const ready = image.decode ? image.decode() : Promise.resolve();
+  const ready = Promise.all(
+    [image, ...(replacement ? [replacement] : [])].map((photo) =>
+      photo.decode ? photo.decode() : Promise.resolve(),
+    ),
+  );
   void ready.then(() => {
     if (settled || !overlay) return;
     window.clearTimeout(decodeTimer);
@@ -169,6 +184,21 @@ export function startTourImageTransition(
     try {
       animations.push(overlay.animate([frameStyles(source), frameStyles(target)], timing));
       animations.push(image.animate([imageStyles(source), imageStyles(target)], timing));
+      if (replacement) {
+        animations.push(replacement.animate([imageStyles(source), imageStyles(target)], timing));
+        const fade = { ...timing, delay: duration * 0.2, duration: duration * 0.7 };
+        animations.push(image.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+        animations.push(replacement.animate([{ opacity: 0 }, { opacity: 1 }], fade));
+      }
+      if (options.direction === 'return') {
+        animations.push(
+          overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+            ...timing,
+            duration: Math.min(180, duration),
+            delay: Math.max(0, duration - 180),
+          }),
+        );
+      }
     } catch {
       settle('cancelled');
       return;

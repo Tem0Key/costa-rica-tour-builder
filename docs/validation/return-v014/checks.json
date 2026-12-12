@@ -1,0 +1,13 @@
+{
+  "version": "0.14.0",
+  "date": "2026-12-12",
+  "unitTests": 181,
+  "testFiles": 27,
+  "browserChecks": 94,
+  "lint": "passed",
+  "format": "passed",
+  "typescriptAndPagesBuild": "passed",
+  "bundle": "index-DmAaqaV5.js",
+  "stylesheet": "index-By_oYfzm.css",
+  "nativeRuntimes": "unchanged"
+}

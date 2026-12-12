@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { LandingPage, TourSelectionPage } from './SitePages';
 import { BookletHome } from './BookletHome';
 import { LANDING_PHOTO } from '../content/tours';
-import type { TripStyleData, TourImageSource } from '../integrations/navigation-types';
+import type {
+  TripStyleData,
+  TourImageSource,
+  TripStylesElement,
+} from '../integrations/navigation-types';
 import '../styles/continuous-home.css';
 
 export type HomeScene = 'home' | 'tours' | 'booklet';
@@ -13,6 +17,7 @@ interface ContinuousHomeProps {
   active: boolean;
   introActive: boolean;
   inputBlocked?: boolean;
+  restoring?: boolean;
   onNavigate: (scene: HomeScene) => void;
   onChoose: (tour: TripStyleData, source?: TourImageSource) => void;
   onBookReadingChange: (reading: boolean) => void;
@@ -23,6 +28,7 @@ export function ContinuousHome({
   active,
   introActive,
   inputBlocked = false,
+  restoring = false,
   onNavigate,
   onChoose,
   onBookReadingChange,
@@ -70,30 +76,47 @@ export function ContinuousHome({
 
   useEffect(() => {
     if (!active || introActive || inputBlocked || moving || scene === 'booklet') return;
+    const panel = () => root.current?.querySelector<HTMLElement>('.continuous-home__tours');
+    const atPanelEnd = () => {
+      const current = panel();
+      return !!current && current.scrollTop + current.clientHeight >= current.scrollHeight - 2;
+    };
+    const widgetIn = (event: Event) =>
+      event
+        .composedPath()
+        .find(
+          (target): target is TripStylesElement =>
+            target instanceof HTMLElement && target.matches('trip-styles'),
+        );
+    const lastCard = (widget: TripStylesElement) =>
+      widget.tours.length > 0 && widget.active === widget.tours.length - 1;
+    let lastWheel: number | undefined;
+    let continueGesture = false;
     const navigate = (direction: number) => {
       if (scene === 'home' && direction > 0) onNavigate('tours');
       if (scene === 'tours' && direction < 0) onNavigate('home');
+      if (scene === 'tours' && direction > 0) onNavigate('booklet');
     };
     const onWheel = (event: WheelEvent) => {
-      if (
-        event
-          .composedPath()
-          .some((target) => target instanceof Element && target.matches('trip-styles'))
-      )
-        return;
+      const now = performance.now();
+      const fresh = lastWheel === undefined || now - lastWheel > 350;
+      lastWheel = now;
+      const widget = widgetIn(event);
       if (
         event.defaultPrevented ||
         event.ctrlKey ||
         Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      )
+      ) {
+        continueGesture = false;
         return;
-      if (
-        scene === 'tours' &&
-        (event.deltaY >= 0 ||
-          (root.current?.querySelector('.continuous-home__tours')?.scrollTop ?? 0) > 1)
-      )
-        return;
-      const now = performance.now();
+      }
+      if (scene === 'tours') {
+        if (event.deltaY > 0) {
+          const canContinue = atPanelEnd() && (!widget || lastCard(widget));
+          if (fresh) continueGesture = canContinue;
+          if (!canContinue || !continueGesture) return;
+        } else if (widget || (panel()?.scrollTop ?? 0) > 1) return;
+      }
       const delta =
         event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
       if (now - wheel.current.time > 350 || Math.sign(delta) !== Math.sign(wheel.current.value))
@@ -115,30 +138,47 @@ export function ContinuousHome({
       event.preventDefault();
       onNavigate('tours');
     };
-    let touchStart: { x: number; y: number } | null = null;
+    let touchStart: { x: number; y: number; atEnd: boolean } | null = null;
     const startTouch = (event: TouchEvent) => {
-      if (scene === 'home' && event.touches.length === 1)
-        touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      touchStart =
+        event.touches.length === 1
+          ? {
+              x: event.touches[0].clientX,
+              y: event.touches[0].clientY,
+              atEnd: scene === 'home' || atPanelEnd(),
+            }
+          : null;
     };
     const moveTouch = (event: TouchEvent) => {
-      if (!touchStart || event.touches.length !== 1) return;
+      if (event.touches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+      if (!touchStart?.atEnd || event.defaultPrevented) return;
       const dy = touchStart.y - event.touches[0].clientY;
       const dx = Math.abs(touchStart.x - event.touches[0].clientX);
       if (dy > 8 && dy > dx && event.cancelable) event.preventDefault();
       if (dy >= 48 && dy > dx * 1.2) {
         touchStart = null;
-        onNavigate('tours');
+        onNavigate(scene === 'home' ? 'tours' : 'booklet');
       }
+    };
+    const endTouch = () => {
+      touchStart = null;
     };
     document.addEventListener('wheel', onWheel, { passive: false });
     document.addEventListener('keydown', onKey);
     document.addEventListener('touchstart', startTouch, { passive: true });
     document.addEventListener('touchmove', moveTouch, { passive: false });
+    document.addEventListener('touchend', endTouch);
+    document.addEventListener('touchcancel', endTouch);
     return () => {
       document.removeEventListener('wheel', onWheel);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('touchstart', startTouch);
       document.removeEventListener('touchmove', moveTouch);
+      document.removeEventListener('touchend', endTouch);
+      document.removeEventListener('touchcancel', endTouch);
     };
   }, [active, introActive, inputBlocked, moving, scene, onNavigate]);
 
@@ -150,6 +190,7 @@ export function ContinuousHome({
       data-scene={scene}
       data-active={active}
       data-moving={moving}
+      data-restoring={restoring}
     >
       <img className="continuous-home__photo" src={LANDING_PHOTO.image} alt={LANDING_PHOTO.alt} />
       <div className="journey-landing-shade continuous-home__shade" />

@@ -169,6 +169,32 @@ async function native<T extends HTMLElement>(container: HTMLElement, selector: s
 }
 
 describe('navigation widget adapters', () => {
+  it.each(['enter', 'return'] as const)(
+    'blocks window-level tour navigation during camera %s and releases it afterwards',
+    async (direction) => {
+      const view = render(
+        <ReadyTourPage
+          tour={readyTour}
+          onConfirm={() => {}}
+          onBack={() => {}}
+          cameraEntry={direction === 'enter'}
+          returning={direction === 'return'}
+        />,
+      );
+      await native<FixtureTour>(view.container, 'tour-page');
+      for (const key of ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ']) {
+        expect(fireEvent.keyDown(window, { key, cancelable: true })).toBe(false);
+      }
+      view.rerender(<ReadyTourPage tour={readyTour} onConfirm={() => {}} onBack={() => {}} />);
+      expect(fireEvent.keyDown(window, { key: 'ArrowDown', cancelable: true })).toBe(true);
+      view.rerender(
+        <ReadyTourPage tour={readyTour} onConfirm={() => {}} onBack={() => {}} returning />,
+      );
+      view.unmount();
+      expect(fireEvent.keyDown(window, { key: 'PageDown', cancelable: true })).toBe(true);
+    },
+  );
+
   it('configures trip cards before connection and keeps their expansion across equivalent renders', async () => {
     const choose = vi.fn();
     const view = render(

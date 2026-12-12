@@ -120,14 +120,24 @@
   opacity: 1;
   background: #f2ecdf;
 }
-.tour-route.is-camera-waiting {
+.tour-route.is-camera-enter-waiting {
   opacity: 0;
   pointer-events: none;
 }
-.tour-route.is-camera-animating {
+.tour-route.is-camera-enter-animating {
   opacity: 1;
   pointer-events: none;
   transition: opacity 400ms ease 900ms;
+}
+.tour-route.is-camera-return-animating {
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.continuous-home[data-scene='tours'][data-restoring='true'] .continuous-home__tours {
+  opacity: 1;
+  transform: none;
+  transition: opacity 800ms ease;
 }
 @media (max-width: 640px) {
   .continuous-home .journey-selection.is-embedded {

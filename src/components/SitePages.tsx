@@ -12,7 +12,15 @@ import type { TripStyleData, TourImageSource } from '../integrations/navigation-
 import { TripStyles } from './TripStyles';
 import '../styles/site-pages.css';
 
-export function SiteNavigation({ route, hidden = false }: { route: SiteRoute; hidden?: boolean }) {
+export function SiteNavigation({
+  route,
+  hidden = false,
+  onAllTours,
+}: {
+  route: SiteRoute;
+  hidden?: boolean;
+  onAllTours?: () => void;
+}) {
   const onPhoto = route.page === 'home' || route.page === 'booklet';
   const isTour = route.page === 'tour';
   const isPlan = route.page === 'plan' || route.page === 'request';
@@ -26,7 +34,17 @@ export function SiteNavigation({ route, hidden = false }: { route: SiteRoute; hi
       </a>
       <nav aria-label="Разделы сайта">
         {isTour ? (
-          <a href="#tours">← Все туры</a>
+          <a
+            href="#tours"
+            onClick={(event) => {
+              if (onAllTours) {
+                event.preventDefault();
+                onAllTours();
+              }
+            }}
+          >
+            ← Все туры
+          </a>
         ) : (
           <>
             <a href="#tours" aria-current={route.page === 'tours' ? 'page' : undefined}>

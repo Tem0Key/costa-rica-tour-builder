@@ -1,5 +1,42 @@
 /* Keep the supplied widget geometry and motion; adapt long Russian text. */
-.card[data-kind='booklet'] .pace {
+.card :is(.tags, .pace) {
+  display: none;
+}
+.card .full {
+  bottom: 28px;
+  gap: 10px;
+}
+.card .full h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.card .full p {
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 30em;
+}
+.card .cta {
+  min-height: 44px;
+  height: auto;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #f4f0e7;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease;
+}
+.card .cta:hover {
+  color: #fff;
+  transform: none;
+  filter: none;
+}
+.card .cta svg {
   display: none;
 }
 .tx h2 {

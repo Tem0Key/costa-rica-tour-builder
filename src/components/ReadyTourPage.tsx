@@ -14,10 +14,15 @@ export interface ReadyTourPageProps {
   onConfirm: () => void;
   onBack: () => void;
   cameraEntry?: boolean;
+  returning?: boolean;
   onReady?: (target: TourImageTarget | null) => void;
 }
 
 const CAMERA_PRESENTATION = `
+.sec .tx, .sec .cap { transition: opacity .45s ease, transform .65s ease; }
+:host([data-camera-return]) .tx { opacity: 0; transform: translateX(32px); }
+:host([data-camera-return]) .cap,
+:host([data-camera-return]) .cta > :not(.bg) { opacity: 0 !important; }
 .sec:first-of-type .tx { transition: opacity .65s ease, transform .85s cubic-bezier(.22,.75,.2,1); }
 .sec:first-of-type .cap { transition: opacity .45s ease; }
 :host([data-camera-entry]) .sec:first-of-type,
@@ -29,7 +34,7 @@ const CAMERA_PRESENTATION = `
 :host([data-camera-layout-hold]) .sec:first-of-type .tx > * { transform: none !important; opacity: 1 !important; }
 :host([data-camera-entry]) .sec:first-of-type .tx { opacity: 0; transform: translateX(32px); }
 :host([data-camera-entry]) .sec:first-of-type .cap { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .sec:first-of-type .tx, .sec:first-of-type .cap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sec .tx, .sec .cap { transition: none; } }
 `;
 
 function awaitHero(node: ReadyTourElement, done: (target: TourImageTarget | null) => void) {
@@ -96,6 +101,7 @@ export function ReadyTourPage({
   onConfirm,
   onBack,
   cameraEntry = false,
+  returning = false,
   onReady,
 }: ReadyTourPageProps) {
   const mount = useRef<HTMLDivElement>(null);
@@ -105,6 +111,7 @@ export function ReadyTourPage({
   const content = useRef({ tour, key: dataKey });
   const callbacks = useRef({ onConfirm, onBack, onReady });
   const cameraMode = useRef(cameraEntry);
+  const returnMode = useRef(returning);
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
 
   useEffect(() => {
@@ -115,6 +122,22 @@ export function ReadyTourPage({
     cameraMode.current = cameraEntry;
     element.current?.toggleAttribute('data-camera-entry', cameraEntry);
   }, [cameraEntry]);
+
+  useEffect(() => {
+    returnMode.current = returning;
+    element.current?.toggleAttribute('data-camera-return', returning);
+  }, [returning]);
+
+  useEffect(() => {
+    if (!cameraEntry && !returning) return;
+    // The supplied runtime listens on window, outside the inert subtree.
+    const guard = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key))
+        event.preventDefault();
+    };
+    window.addEventListener('keydown', guard, true);
+    return () => window.removeEventListener('keydown', guard, true);
+  }, [cameraEntry, returning]);
 
   useEffect(() => {
     content.current = { tour, key: dataKey };
@@ -151,14 +174,15 @@ export function ReadyTourPage({
         node.setAttribute('no-fonts', '');
         node.setAttribute('aria-label', content.current.tour.label);
         applyNavigationPresentation(node);
+        const style = document.createElement('style');
+        style.dataset.cameraPresentation = '';
+        style.textContent = CAMERA_PRESENTATION;
+        node.shadowRoot?.append(style);
+        node.toggleAttribute('data-camera-return', returnMode.current);
         if (cameraMode.current) {
           // start=1 completes native intro; public go(0) returns to hero beneath the camera overlay.
           node.setAttribute('start', '1');
           node.setAttribute('data-camera-entry', '');
-          const style = document.createElement('style');
-          style.dataset.cameraPresentation = '';
-          style.textContent = CAMERA_PRESENTATION;
-          node.shadowRoot?.append(style);
         }
         node.tour = copyTour(content.current.tour);
         applied.current = content.current.key;

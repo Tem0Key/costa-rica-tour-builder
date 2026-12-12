@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "count": 2,
+  "fixed_allowed": 0,
+  "diagnostics": [
+    {
+      "lint": "wide-directory",
+      "key": "src/components/",
+      "message": "`src/components/` is wide: it holds 19 files and directories, more than 15",
+      "notes": [
+        "19 files: AirportPreferences.tsx, BookletHome.tsx, CompassTripDates.tsx, ContinuousHome.tsx, CostaRicaBooklet.tsx, InterestChoices.tsx, IslandMap.tsx, +12 more"
+      ],
+      "file": null,
+      "line": null
+    },
+    {
+      "lint": "wide-directory",
+      "key": "tests/",
+      "message": "`tests/` is wide: it holds 25 files and directories, more than 15",
+      "notes": [
+        "25 files: animation.test.ts, api.test.ts, appNavigation.test.tsx, bookletAdapter.test.tsx, bookletContent.test.ts, bookletPresentation.test.ts, bookletTouchClose.test.ts, +18 more"
+      ],
+      "file": null,
+      "line": null
+    }
+  ]
+}

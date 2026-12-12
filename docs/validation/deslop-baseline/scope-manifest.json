@@ -1,0 +1,390 @@
+[
+  {
+    "path": "src/App.tsx",
+    "sha256": "8ae20424a44cf050a7f6469688abcb53ed03d61483733d680ef06c50e9147298"
+  },
+  {
+    "path": "src/TourConstructor.tsx",
+    "sha256": "90e873d44cffd7f87aaae83c956ef0edc3683e2cf43fbf44d385173e1079a868"
+  },
+  {
+    "path": "src/api/client.ts",
+    "sha256": "54c1d4ff06c545ded8c2aa02d2d306e56b92fc19fa1e8a4ef4b9424ecc783cb7"
+  },
+  {
+    "path": "src/api/format.ts",
+    "sha256": "464e72c352c3ae86f35a89e3e4d96f2d95851f8f533d2e463237d31b456ce51e"
+  },
+  {
+    "path": "src/api/index.ts",
+    "sha256": "6a101c437b2980c870838a14bf0b5323fc8fab0624704c11ee86034fa03db1fc"
+  },
+  {
+    "path": "src/api/schemas.ts",
+    "sha256": "080e52b5444135e1b069a64c6d39f24d0391dc2c2cf44d4ebf7dae7214821b41"
+  },
+  {
+    "path": "src/api/types.ts",
+    "sha256": "7167df6153ce41bb271e2ff2e34a3316d7909ac5d792e29933780b03cb126a49"
+  },
+  {
+    "path": "src/components/AirportPreferences.tsx",
+    "sha256": "59053ce7f28dc8c883f95e56cd390c676dbc4cffb4e505b557e8d1589e6633cc"
+  },
+  {
+    "path": "src/components/BookletHome.tsx",
+    "sha256": "b6670f4b7dc75394f31259661685e15ab5786e7d507ef70d80e5f8b15be2c174"
+  },
+  {
+    "path": "src/components/CompassTripDates.tsx",
+    "sha256": "267fc1336022c1e30ad293561f482e80361906388335c3c18513c41c77d76b2d"
+  },
+  {
+    "path": "src/components/ContinuousHome.tsx",
+    "sha256": "996a498e778fa867e537a3c6552716388f436c840aac8139d8809abdb5892ee7"
+  },
+  {
+    "path": "src/components/CostaRicaBooklet.tsx",
+    "sha256": "ff5908d745737b2cb82f22a85b9f13e4ea1b037cfe17b00d3d0adeb84e2340bb"
+  },
+  {
+    "path": "src/components/InterestChoices.tsx",
+    "sha256": "1a8201d146234a9c2a5b89f6f8c8dfd5ccfb47e65b950cfa34f661fe46ca589e"
+  },
+  {
+    "path": "src/components/IslandMap.tsx",
+    "sha256": "37871c3d3255eed087be5eb668d57b6bae22158ae9ac9dd903206b0ae0387cf1"
+  },
+  {
+    "path": "src/components/OrganizerIntro.tsx",
+    "sha256": "5c70acaf5924f1f637cae0734c711ab480ab30646264cba7cc2d332f15a01f91"
+  },
+  {
+    "path": "src/components/PlanetInterestPicker.tsx",
+    "sha256": "1bbf0528e4c3041e61598d623dedc8f58b07c46199dd138f7594caa6902015a5"
+  },
+  {
+    "path": "src/components/ReadyTourPage.tsx",
+    "sha256": "315c37e7a34c3c2f5cf9a45932ac7fd1edb478adb6fee22642cc4c250647a775"
+  },
+  {
+    "path": "src/components/RequestForm.tsx",
+    "sha256": "c7b0efd5533cbe65f2d758820dc88ff5c90fd525eaa761c7ddaa1f477386a59a"
+  },
+  {
+    "path": "src/components/SelectionSummary.tsx",
+    "sha256": "0849d66d54cdf6127b927fad48bf298e294c50ff13747af941d6ceb394136194"
+  },
+  {
+    "path": "src/components/SiteIntro.tsx",
+    "sha256": "21bb5a0063aeb8f0a46d6721cc73f37a5200bfc8dc685dc91fea5e30e6577956"
+  },
+  {
+    "path": "src/components/SitePages.tsx",
+    "sha256": "0a32a715de9ea0e16eb6eea86c149f14030d89e18eae18f80f7f613f740b3be4"
+  },
+  {
+    "path": "src/components/StandardRequestForm.tsx",
+    "sha256": "a68f352e6b677f8901d1d44194f79f1f50f8264cf1e5cb24365dbc0736ac2097"
+  },
+  {
+    "path": "src/components/StandardTripPlan.tsx",
+    "sha256": "e22e2165f9ea4e3af506c397dae6b50337c0f3fb8f79ae687ffccd5a084f7c1e"
+  },
+  {
+    "path": "src/components/TripDayCard.tsx",
+    "sha256": "41bba9b61b67c5f3404a75eabad092f4e508b5338397c0215b58f17143dd508e"
+  },
+  {
+    "path": "src/components/TripIntroduction.tsx",
+    "sha256": "7ece084cab783fd8c3a9f5c49e77c76a69a381d31c8f0f038328144aa90d61e0"
+  },
+  {
+    "path": "src/components/TripStyles.tsx",
+    "sha256": "46313130d65a48570fd90935ad724a61d8bcbbe80d492fb04de8a9460de4a5ef"
+  },
+  {
+    "path": "src/content/booklet.ts",
+    "sha256": "0627bbac91881ac93a5700ceaebd86e49cbe7351eb9ca6fa07e34ade0cb35727"
+  },
+  {
+    "path": "src/content/organizer.ts",
+    "sha256": "26a559d75483e672738da9eef2865ef2d4aa3bab7ec8bb96b316b99beb174952"
+  },
+  {
+    "path": "src/content/planetInterests.ts",
+    "sha256": "b67f6b3031665f14eee76eeb3c7314c4608f866fe48a8dcc9324d0d9783ae975"
+  },
+  {
+    "path": "src/content/tours.ts",
+    "sha256": "49192bd5ebd7350dc2b794657dd35d8c8c362842787667c2a9a1bdf0f2950dc4"
+  },
+  {
+    "path": "src/domain/dayNarrative.ts",
+    "sha256": "fa815d3e514602f245bf5fca4a130818199ffb32f0cf06f915769166898e96ef"
+  },
+  {
+    "path": "src/domain/illustration.ts",
+    "sha256": "6cba959c68b270adbaec53ed3a079fa3cb289eac0917b2eb2c32a57bde23e9c9"
+  },
+  {
+    "path": "src/domain/interestSelection.ts",
+    "sha256": "4fa9a4d5aaec043ab87d0f5357b7e831c8d69f36f58207b1d7335c6757950989"
+  },
+  {
+    "path": "src/domain/places.ts",
+    "sha256": "feaa25fc463457471e300572d0da84793a47b133de3f855d360caed9bc5050c9"
+  },
+  {
+    "path": "src/domain/planner.ts",
+    "sha256": "c748f571ee8e39271831da35496e82682f66f9471bea38b5330e95a66edaed10"
+  },
+  {
+    "path": "src/domain/projection.ts",
+    "sha256": "20d2dcea832fa6fddd7041daeaa29ddb6def7f177fca252c5d537f9940e09391"
+  },
+  {
+    "path": "src/domain/siteNavigation.ts",
+    "sha256": "4082de701fd13608694ee74e569780e398d75d75ca0db7734cbf7f930a4b59cd"
+  },
+  {
+    "path": "src/domain/standardTourPlans.ts",
+    "sha256": "a74e6634e89fe3c2744212258871f10aaa2f6159721aa83623f04cc3ee55d5fd"
+  },
+  {
+    "path": "src/domain/tripReadiness.ts",
+    "sha256": "f9204488c79da95ba37d670d3bf485616239e24f26b814dbbcbf383700c4767e"
+  },
+  {
+    "path": "src/domain/types.ts",
+    "sha256": "1984309d095d22e8d0ae852be5188eb89e989e3c505b0665f8307eade418c4f0"
+  },
+  {
+    "path": "src/domain/visits.ts",
+    "sha256": "c476d3f736a927c4fe162290ea03c787d398fdc7c1d89e645847e6bce8e433cd"
+  },
+  {
+    "path": "src/hooks/useRouteAnimation.ts",
+    "sha256": "bc30be7dde7254ae6ddd0c6fbe6ac0ceac4ab8253d49c00098695de3b387a974"
+  },
+  {
+    "path": "src/hooks/useStageScale.ts",
+    "sha256": "bb9924ef8b7c9ae2fa76fa61dc8e7c6600468e7d185345cb37d16ab815353d27"
+  },
+  {
+    "path": "src/integrations/booklet-presentation.ts",
+    "sha256": "a31a19abb069adb5a9e42fe58a5ba43363d46723d779ff5cbe30e99934595a43"
+  },
+  {
+    "path": "src/integrations/booklet-touch-close.ts",
+    "sha256": "c45f5e1f04b69622ee995fff59577d3820bc43e289420f3ca6e2fb55193e792e"
+  },
+  {
+    "path": "src/integrations/booklet-types.d.ts",
+    "sha256": "4aed0d1ba362ff3c22b7719b954b98ad0c8a1e397c4ea62f27e59e71930d0745"
+  },
+  {
+    "path": "src/integrations/compass-types.d.ts",
+    "sha256": "9e40047bb9fbe0ce6bf2fc0fca4e8802add0e5b0d566d1bdb0134f5100d665c0"
+  },
+  {
+    "path": "src/integrations/navigation-presentation.ts",
+    "sha256": "bef1b88974c41a27c8cbccb55778b18ed0c76e9074879802c5fc47a6f41b20f9"
+  },
+  {
+    "path": "src/integrations/navigation-types.d.ts",
+    "sha256": "99552092bea6c071fe524126a7d7f8f0b373265b8c703e6d296f9c5bec543f33"
+  },
+  {
+    "path": "src/integrations/planet-types.d.ts",
+    "sha256": "7b779d997f33193b18bc18b7e59cf4af418bfcfe4fed540f8f6de6a1e08bf972"
+  },
+  {
+    "path": "src/integrations/tourImageTransition.ts",
+    "sha256": "114dd4deb993e36d194a8db66b85ef627c6c7b5fbcaf63179e424cdcf0ba8006"
+  },
+  {
+    "path": "src/main.tsx",
+    "sha256": "9e340c17863cee8d014ae7de40f90ab57c02f5b72c7bab909ab6cea5debaa323"
+  },
+  {
+    "path": "src/map/animation.ts",
+    "sha256": "56e9d29c3f442b4edb1f231a8a8326dfaf0fdf5bfef7e282473fdf9e38e2d115"
+  },
+  {
+    "path": "src/map/routeGeometry.ts",
+    "sha256": "e5601c6395383cb782dbae046b5211438232079a8c45f5504b76bee56561fc5e"
+  },
+  {
+    "path": "src/styles/booklet-home.css",
+    "sha256": "bb7eb77b055027ea083ae3072e568873dbedeca6826b94d8c7bada6be3bcf9f6"
+  },
+  {
+    "path": "src/styles/booklet-story.css",
+    "sha256": "f9459d5d22f58840d5038afab99ec6a0b6d1cdce1fb57e508e8ad5662a2bb524"
+  },
+  {
+    "path": "src/styles/booklet.css",
+    "sha256": "915f421919801c499ab56b8282d029e71fa433422a59a4d0fb0c0490d3114192"
+  },
+  {
+    "path": "src/styles/compass.css",
+    "sha256": "726dd882c63b389a0b9ee6c21ffe5af60f831b954a308fb568917fc1ccbcf41a"
+  },
+  {
+    "path": "src/styles/continuous-home.css",
+    "sha256": "dc91c6a398f482e17e928915071c64b1754e9c5ec5e2c1f4f42d96018d1af3fb"
+  },
+  {
+    "path": "src/styles/desktop.css",
+    "sha256": "8ddffadb059aceda5dfc65c3d3edba040f1eb703cc5254b6c634cbd8dfd5b1fa"
+  },
+  {
+    "path": "src/styles/global.css",
+    "sha256": "909a3a5c7bbd14d67c350937b92054821165b5075fa1f2130d97bd1a649773ed"
+  },
+  {
+    "path": "src/styles/introduction.css",
+    "sha256": "1e2729abed8c039b997ea947c92636c9cd5c51c9f2794d8f3b67a814951a0768"
+  },
+  {
+    "path": "src/styles/map.css",
+    "sha256": "2d489558c6319da582027fbd5e7e5dbead439ce8ad93c6215ca344d7a8f8efd2"
+  },
+  {
+    "path": "src/styles/navigation-content.css",
+    "sha256": "1285a1a01cdfd1e667012544cc015d2c06294fa8376023d8a780da727a58f018"
+  },
+  {
+    "path": "src/styles/navigation-widgets.css",
+    "sha256": "6f778258b83adf7e1fa80c378b410e3cc501f11b2706e6a15e3946882622761b"
+  },
+  {
+    "path": "src/styles/planet.css",
+    "sha256": "e0288d8a88327f234f9e4cbea55318e9d556b75bdf61c86dbc7245985430bb91"
+  },
+  {
+    "path": "src/styles/site-pages.css",
+    "sha256": "ac34481ecb305619cebab63777f39c18f572e905dec1add8dfe643575df069dc"
+  },
+  {
+    "path": "src/styles/standard-trip.css",
+    "sha256": "8ca979e5981dd8268ac6ff60a23530ec07ed6d1ddf24a114e4be99b8d11ef8e3"
+  },
+  {
+    "path": "src/styles/tokens.css",
+    "sha256": "dd1ca5db54953c16e741363e2dd0fbba0dc96d50a9a77e3ef75a17b40047e916"
+  },
+  {
+    "path": "src/vite-env.d.ts",
+    "sha256": "57c715facc34d39460b687798b1c40db0fe139ea75abb4562fa6e1fc48e31adf"
+  },
+  {
+    "path": "tests/animation.test.ts",
+    "sha256": "6983e5b18f940dcb86d6773e515d4e7d1bb2ddc74fe1503b04df07770e4c2353"
+  },
+  {
+    "path": "tests/api.test.ts",
+    "sha256": "aab013c706caa78accd8293e9245d9779a1133a8b6bf9a388b684946bd0f1df5"
+  },
+  {
+    "path": "tests/appNavigation.test.tsx",
+    "sha256": "255035c4543fdab73972aebca4cd6ba702778bf876cab0e823bc6aabfbe5c4f2"
+  },
+  {
+    "path": "tests/bookletAdapter.test.tsx",
+    "sha256": "81e80eaea616890cfaf425dae85f26d13a26de1af018e63e82dfd530aea33eab"
+  },
+  {
+    "path": "tests/bookletContent.test.ts",
+    "sha256": "f0ba79c7bd8cda880495601d08d198f8856efe7348c03c7b81098eab7ad20792"
+  },
+  {
+    "path": "tests/bookletPresentation.test.ts",
+    "sha256": "74b29240cd90695277ef82281553ae9644ea72063b96b0267ce8b8963967c135"
+  },
+  {
+    "path": "tests/bookletTouchClose.test.ts",
+    "sha256": "ef5e65a893acf8177007825138449af7e33dda6f312cc6a4438eb906ed00d95c"
+  },
+  {
+    "path": "tests/compassAdapter.test.tsx",
+    "sha256": "6a45ac6cbf703daaeba9220674270c1b9cfd9410d50080408ce98dc7c784b6a1"
+  },
+  {
+    "path": "tests/constructorFlow.test.tsx",
+    "sha256": "b73c6612616c0b3f3ea9ac01f0b724b6b0cc1568f63e55ce648aa3118efb070c"
+  },
+  {
+    "path": "tests/interestSelection.test.ts",
+    "sha256": "e8a9b0fe25efb50814ba5cd254f1a95c4ae872473c5502713dbccf4947c78790"
+  },
+  {
+    "path": "tests/mapFocus.test.tsx",
+    "sha256": "80cc36b2255cbd09fa21312d38e1002758aad984bfd28651759db2d02708a624"
+  },
+  {
+    "path": "tests/navigationAdapters.test.tsx",
+    "sha256": "e64eda5baecee4b89c50c2cd4fe27dc8cb9a70ab034ab360a25e26ad2660f00a"
+  },
+  {
+    "path": "tests/planetAdapter.test.tsx",
+    "sha256": "989ee2f456b7f972ce1662200fd2cc6772fcbceaf5256f9789dd7829041eae1e"
+  },
+  {
+    "path": "tests/planetInterests.test.ts",
+    "sha256": "a0edda4a0ce50e92d6a7d058d52fd2ae14c9f41e22271415b2ee1e71cc63caa7"
+  },
+  {
+    "path": "tests/planner.test.ts",
+    "sha256": "4c33104359808501ec8492bb7ce2c5d3f4f82a7b2b40d13093eb9b9175c9a9b7"
+  },
+  {
+    "path": "tests/preferences.test.ts",
+    "sha256": "67a131d8b3433ce6fe560ccd212a4fbbd5d32deecdb09a9b6b83ba2117315024"
+  },
+  {
+    "path": "tests/projection.test.ts",
+    "sha256": "e08dfc6c85758afaffce5e1f15daeafdc97048bce4b5df621e26943c2c2d89d3"
+  },
+  {
+    "path": "tests/request-preferences.test.ts",
+    "sha256": "99b36e6162ade58f8be82154474f81f724382149d014871b7acca1e34aadf9f2"
+  },
+  {
+    "path": "tests/request.test.tsx",
+    "sha256": "33119e33b980d5e8558aaa9d26a08df796240b7afdb5a0a3108169628ef4de81"
+  },
+  {
+    "path": "tests/routeGeometry.test.ts",
+    "sha256": "32c6a77d898f51aca25d49c94aab9f243a1c5d75af16c9bef204a43389991c8d"
+  },
+  {
+    "path": "tests/setup.ts",
+    "sha256": "91a3c8962a0edcb956206a501d943fe99e1c78c6d4d8b5c9a948a3362c75978c"
+  },
+  {
+    "path": "tests/standardTourFlow.test.tsx",
+    "sha256": "4e22c8d268d6a0d939ab80e3bfa743508abab9a73d522e88fff99909af51870f"
+  },
+  {
+    "path": "tests/tourImageTransition.test.ts",
+    "sha256": "b5910f5d2def3b3b9051a194ae67248e0bdfd8c735cac20a702bc387c89ec608"
+  },
+  {
+    "path": "tests/tripReadiness.test.ts",
+    "sha256": "35862b976c8d767c9c633867a52a68e6fa9e769bdae7d1e6ea11389ee0acc751"
+  },
+  {
+    "path": "tests/visits.test.ts",
+    "sha256": "08bb6be424d9ab843f4616f284825809cad4924effacd6e21bb7eeaedb73050b"
+  },
+  {
+    "path": "package.json",
+    "sha256": "436072d1ebd74d02e388dd49503945c06df8087f96bed1144c99a436b4442662"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "15038bceae7939df798e0c09424f86bcf058f880b8e9e245b0dfa72363d854bf"
+  }
+]
