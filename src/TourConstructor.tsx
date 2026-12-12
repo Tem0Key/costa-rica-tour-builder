@@ -126,9 +126,10 @@ function numberLabel(value: number, forms: [string, string, string]) {
 
 interface TourConstructorProps {
   onHome?: () => void;
+  onBrowseTours?: () => void;
 }
 
-export default function TourConstructor({ onHome }: TourConstructorProps) {
+export default function TourConstructor({ onHome, onBrowseTours }: TourConstructorProps) {
   const [input, setInput] = useState<TripInput>(restoreDraft);
   const [interestOrder, setInterestOrder] = useState<string[]>(() => restoreInterestOrder(input));
   const [phase, setPhase] = useState<'configure' | 'planning' | 'route'>('configure');
@@ -478,6 +479,18 @@ export default function TourConstructor({ onHome }: TourConstructorProps) {
           </svg>
           <span>Pura Vida</span>
         </a>
+        {onBrowseTours && (
+          <button
+            type="button"
+            className="constructor-exit"
+            disabled={phase === 'planning'}
+            onClick={() => {
+              if (!pendingTrip.current) onBrowseTours();
+            }}
+          >
+            ← К турам
+          </button>
+        )}
         {phase === 'route' && (
           <button
             className="menu-toggle"

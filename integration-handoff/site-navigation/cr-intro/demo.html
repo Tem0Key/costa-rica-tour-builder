@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коста-Рика — Pura vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="cr-intro.js"></script>
+<style>
+  :root { --ink:#F4F1EA; --bg:#0B0E13; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); filter: brightness(.82);
+              transition: transform 2.2s cubic-bezier(.2,.7,.2,1), filter 2.2s; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,10,.45) 0%, transparent 30%, transparent 45%, rgba(5,8,10,.75) 100%); }
+  nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 4vw, 56px);
+        opacity: 0; transform: translateY(-10px); transition: opacity .8s .9s, transform .8s .9s; }
+  nav b { font-weight: 800; letter-spacing: .2em; font-size: 14px; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 14px; margin-left: 26px; opacity: .85; }
+  .copy { position: absolute; z-index: 2; left: clamp(20px, 5vw, 72px); right: 20px; bottom: clamp(36px, 8vh, 90px); }
+  .eyebrow { font-size: 11px; letter-spacing: .28em; opacity: 0; transform: translateY(14px); transition: all .9s .55s cubic-bezier(.2,.7,.2,1); }
+  h1 { margin: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(52px, 9vw, 132px); line-height: .92; letter-spacing: -.01em; }
+  h1 span { display: block; overflow: hidden; }
+  h1 span i { display: block; font-style: normal; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.75,.2,1); }
+  h1 span:nth-child(2) i { transition-delay: .12s; font-style: italic; font-weight: 500; }
+  .lead { max-width: 520px; margin: 22px 0 0; font-size: 17px; line-height: 1.6; color: rgba(244,241,234,.86); opacity: 0; transform: translateY(14px); transition: all .9s .75s cubic-bezier(.2,.7,.2,1); }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; height: 52px; padding: 0 24px; border-radius: 999px; background: #F2B544; color: #17120A; font-weight: 600; text-decoration: none;
+         opacity: 0; transform: translateY(14px); transition: all .9s .9s cubic-bezier(.2,.7,.2,1); }
+  /* всё «проявляется», когда интро раскрывает шторки */
+  .intro-revealed .hero img { transform: scale(1); filter: brightness(.9); }
+  .intro-revealed nav, .intro-revealed .eyebrow, .intro-revealed .lead, .intro-revealed .cta { opacity: 1; transform: none; }
+  .intro-revealed h1 span i { transform: none; }
+  .next { padding: 120px clamp(20px, 5vw, 72px); max-width: 1100px; }
+  .next h2 { font-family: 'Cormorant Garamond', serif; font-size: 44px; margin: 0; }
+  .next p { color: #9AA3B4; font-size: 17px; line-height: 1.7; max-width: 640px; }
+  .no-anim * { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<cr-intro tagline="Почувствуйте жизнь в чистом виде" logo="КОСТА-РИКА" sub="PURA VIDA"></cr-intro>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1479170264478-1a7fa12b3405?w=2400&q=80&auto=format&fit=crop" alt="Водопад в тропическом лесу у вулкана Ареналь">
+  <nav><b>КОСТА-РИКА</b><div><a href="#">Туры</a><a href="#">Места</a><a href="#">О стране</a></div></nav>
+  <div class="copy">
+    <div class="eyebrow">ПРИРОДА · КОФЕ · ВУЛКАНЫ · ОКЕАН</div>
+    <h1><span><i>Жизнь</i></span><span><i>в чистом виде.</i></span></h1>
+    <p class="lead">Джунгли, которые пьют облака, два океана и вулканы, которые всё ещё дышат. Соберём поездку под ваш ритм.</p>
+    <a class="cta" href="#">Спланировать поездку →</a>
+  </div>
+</section>
+<section class="next">
+  <h2>Какой будет ваша поездка?</h2>
+  <p>Здесь дальше идут виджеты: выбор типа поездки, даты, планета с карточками и книжка о Коста-Рике.</p>
+</section>
+
+<button id="replay" type="button" style="position:fixed;right:16px;bottom:16px;z-index:10;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(11,14,19,.7);color:#F4F1EA;font:500 13px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px)">↻ Повторить интро</button>
+<script>
+  // только для демо: перезапуск интро
+  document.getElementById('replay').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.add('no-anim'); html.classList.remove('intro-revealed'); scrollTo(0, 0);
+    void html.offsetWidth; html.classList.remove('no-anim');
+    const it = document.createElement('cr-intro');
+    it.setAttribute('tagline', 'Почувствуйте жизнь в чистом виде'); it.setAttribute('logo', 'КОСТА-РИКА'); it.setAttribute('sub', 'PURA VIDA');
+    if (window.INTRO_IMAGES) it.images = window.INTRO_IMAGES;
+    document.body.prepend(it);
+  });
+</script>
+</body>
+</html>

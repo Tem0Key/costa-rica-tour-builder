@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Страница тура — демо</title>
+<style>
+  html,body{margin:0;background:#F2EFE8}
+  #log{position:fixed;left:12px;bottom:12px;z-index:10;font:12px/1.4 ui-monospace,monospace;color:#6F685B;background:rgba(242,239,232,.9);padding:6px 10px;border-radius:8px;pointer-events:none}
+</style>
+</head>
+<body>
+<tour-page id="tour"></tour-page>
+<div id="log"></div>
+<script src="tour-page.js"></script>
+<script>
+  const tp = document.getElementById('tour'), log = document.getElementById('log');
+  tp.addEventListener('stepchange', (e) => log.textContent = `шаг ${e.detail.index + 1} из ${e.detail.total}`);
+  tp.addEventListener('confirm', (e) => log.textContent = `confirm → ${e.detail.id} (дальше: даты и карта)`);
+  tp.addEventListener('back', (e) => log.textContent = `back → к выбору тура`);
+</script>
+</body>
+</html>

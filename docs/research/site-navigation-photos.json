@@ -1,0 +1,232 @@
+{
+  "checkedAt": "2026-12-12",
+  "newAssetBytes": 1149132,
+  "notes": [
+    "All media are real photographs, not AI generation.",
+    "Three new licensed website delivery files use the original photo-service WebP variants, preserve aspect ratio and cap the long edge at 1600px, q65. No local creative editing.",
+    "Official photo pages and Unsplash License were browsed on 2026-12-12. Subject and composition of all three local delivery files were visually reviewed.",
+    "Runtime images are hosted locally; source and license links are attribution/reference links, not automatic external photo requests.",
+    "The rafting publisher is Outward Bound Costa Rica. The exact river is not identified in the source page, so the UI does not label this photograph as Sarapiqui or Pacuare. It is illustrative activity imagery, not a supplier endorsement.",
+    "Supporting images reuse the booklet assets without changing files, authors, licenses or their recorded attribution verification status. Five original booklet credits remain supplied-archive metadata rather than newly independently matched photographer pages.",
+    "Intro uses eight existing Unsplash images and excludes the Commons photos; original Commons credit obligations in the booklet are unchanged.",
+    "Tour descriptions are preliminary marketing directions; no price, fixed duration, exact travel date, reservation, supplier availability or guaranteed wildlife is stated."
+  ],
+  "newPhotos": [
+    {
+      "id": "drake-bay-hero",
+      "filename": "drake-bay-hero.webp",
+      "credit": "Florian Delée / Unsplash",
+      "place": "Drake Bay, Costa Rica",
+      "sourceUrl": "https://unsplash.com/photos/an-aerial-view-of-a-beach-and-a-forested-area-ea8lrXZ3KTM",
+      "published": "2024-08-17",
+      "roles": [
+        "landing hero"
+      ],
+      "assetPath": "public/assets/tours/drake-bay-hero.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1723884772620-23863dd1e9ca?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "visualReview": "Viewed local website delivery image; subject and style accepted",
+      "bytes": 331700,
+      "sha256": "fd8128967610f7e1964743cf1419ce1e0616e467f3a0f8de0b3de1dff8dcc39b"
+    },
+    {
+      "id": "uvita-calm",
+      "filename": "uvita-calm.webp",
+      "credit": "Bernd Dittrich / Unsplash",
+      "place": "Puntarenas Province, Uvita, Costa Rica",
+      "sourceUrl": "https://unsplash.com/photos/an-aerial-view-of-a-beach-and-a-body-of-water-v0Qm7BfQZIs",
+      "published": "2024-08-08",
+      "roles": [
+        "calm trip style",
+        "calm tour hero",
+        "calm tour section",
+        "calm final"
+      ],
+      "assetPath": "public/assets/tours/uvita-calm.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1723143036444-b76835788083?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "visualReview": "Viewed local website delivery image; subject and style accepted",
+      "bytes": 258636,
+      "sha256": "cf010caa207067e8d28e6901071adde8e3949b43014bae42078bb8b768a4c85b"
+    },
+    {
+      "id": "rafting-active",
+      "filename": "rafting-active.webp",
+      "credit": "Outward Bound Costa Rica / Unsplash",
+      "place": "Publisher: Outward Bound Costa Rica; exact river not identified in the photo page",
+      "sourceUrl": "https://unsplash.com/photos/a-group-of-people-riding-a-raft-down-a-river-a9VTq7HvSdg",
+      "published": "2023-05-31",
+      "roles": [
+        "active trip style",
+        "active tour hero",
+        "active river section"
+      ],
+      "assetPath": "public/assets/tours/rafting-active.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1685550903259-96799741df9e?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "visualReview": "Viewed local website delivery image; subject and style accepted",
+      "bytes": 558796,
+      "sha256": "6ef4f5c06d0d58094869298cac8657a5ea9405327d5caa7fd7a0f8c109364c61"
+    }
+  ],
+  "reusedBookletPhotos": [
+    {
+      "id": "1",
+      "filename": "01-volcano.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1611223156134-07ade11dfe6a?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://images.unsplash.com/photo-1611223156134-07ade11dfe6a",
+      "credit": "Fabio Fistarol / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 188272,
+      "sha256": "d0d7cb6617f410d30439587e1332ff98f36f9a4f6accecbafb5958a386d7011f",
+      "assetPath": "public/assets/booklet/01-volcano.webp",
+      "place": "Вулкан Ареналь, Коста-Рика",
+      "attributionStatus": "providedArchive",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "2",
+      "filename": "02-forest-waterfall.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1668544732944-ac3f384f8e5f?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://images.unsplash.com/photo-1668544732944-ac3f384f8e5f",
+      "credit": "Victor Larracuente / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 708192,
+      "sha256": "566ddda605765a2e23fb4dd1233984ed9f9f07797dfc607c52a014a78d3a2a80",
+      "assetPath": "public/assets/booklet/02-forest-waterfall.webp",
+      "place": "Рио-Селесте, национальный парк Тенорио",
+      "attributionStatus": "providedArchive",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "3",
+      "filename": "03-wildlife.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1742857235277-6f8a9c76e862?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://unsplash.com/photos/a-sloth-is-hanging-on-a-tree-branch-PGteJuNIrBc",
+      "credit": "Aleksandar Popovski / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 470454,
+      "sha256": "25d5ff1f9a3a201a50396cecc33dbed2476c8aa34dacd0414bb80ac0e2c3ac16",
+      "assetPath": "public/assets/booklet/03-wildlife.webp",
+      "place": "Пуэрто-Вьехо, Коста-Рика",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "4",
+      "filename": "04-beach.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1536709017021-ce8f99c17e38?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://images.unsplash.com/photo-1536709017021-ce8f99c17e38",
+      "credit": "Atanas Malamov / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 426642,
+      "sha256": "1660f41362c4462b5e2bf1ee41e907370fd0160b208d99d1278a5fe2b8b3150f",
+      "assetPath": "public/assets/booklet/04-beach.webp",
+      "place": "Мануэль-Антонио, Коста-Рика",
+      "attributionStatus": "providedArchive",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "5",
+      "filename": "05-ocean.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1685816743223-25081c377e82?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://images.unsplash.com/photo-1685816743223-25081c377e82",
+      "credit": "Maria Belen Toso / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 155894,
+      "sha256": "f27ff14a0c905649addf6c7add5fa354513118db145bb8f2833e7e2dd573a989",
+      "assetPath": "public/assets/booklet/05-ocean.webp",
+      "place": "Санта-Тереса, Коста-Рика",
+      "attributionStatus": "providedArchive",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "6",
+      "filename": "06-adventure.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1597693253938-0ba06637f6e5?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://unsplash.com/photos/people-walking-on-hanging-bridge-cWHAW_tjk7Q",
+      "credit": "Angela Erick / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 365526,
+      "sha256": "27fde26b1167d069dacb6004c41d9426cf2bf6b826a4df3aac17b0d7cbcb9c09",
+      "assetPath": "public/assets/booklet/06-adventure.webp",
+      "place": "Подвесные мосты Монтеверде, Коста-Рика",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "7",
+      "filename": "07-coffee.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://images.unsplash.com/photo-1576758597367-2840b9dc1a2b",
+      "credit": "Chalo Garcia / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 97276,
+      "sha256": "b4d3921d5037c6d96962c2c387248f3ee4f99301eec1b862e7fb55d3fc6e2ca2",
+      "assetPath": "public/assets/booklet/07-coffee.webp",
+      "place": "Кофейная плантация, Коста-Рика",
+      "attributionStatus": "providedArchive",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    },
+    {
+      "id": "10",
+      "filename": "10-hot-springs.webp",
+      "downloadUrl": "https://images.unsplash.com/photo-1669694841884-95d35a6bc287?w=1600&h=1600&fit=max&q=65&fm=webp",
+      "sourceUrl": "https://unsplash.com/photos/a-waterfall-in-a-tropical-area-EXAv35A0nPw",
+      "credit": "tatonomusic / Unsplash",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "bytes": 616924,
+      "sha256": "25a33836723c7dece22e320cc371321007b0bf59d3b4c71bb3a9e762b4f127cd",
+      "assetPath": "public/assets/booklet/10-hot-springs.webp",
+      "place": "Термальные источники Табакон, Коста-Рика",
+      "attributionStatus": "verifiedOfficialPhotoPage",
+      "roles": [
+        "intro cards",
+        "selected tour style/section/final where used"
+      ],
+      "newDownload": false
+    }
+  ]
+}

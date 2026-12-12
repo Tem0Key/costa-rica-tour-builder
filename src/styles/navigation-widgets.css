@@ -1,0 +1,92 @@
+.site-intro-mount {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  pointer-events: none;
+}
+
+.site-intro-mount[data-state='loading'],
+.site-intro-mount[data-state='playing'] {
+  background: #f2ecdf;
+  pointer-events: auto;
+}
+
+.intro-loading-skip {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #596256;
+  font: 500 11px var(--font, Manrope, system-ui, sans-serif);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.site-intro-mount > cr-intro {
+  pointer-events: auto;
+  --ci-paper: #f2ecdf;
+  --ci-ink: #173a2d;
+  --ci-serif: Georgia, 'Times New Roman', serif;
+  --ci-sans: var(--font, Manrope, system-ui, sans-serif);
+}
+
+.trip-styles-widget {
+  position: relative;
+  min-height: 340px;
+  width: 100%;
+}
+
+.trip-styles-mount > trip-styles {
+  display: block;
+  width: 100%;
+  --ts-accent: #e6d3a3;
+  --ts-accent-ink: #173a2d;
+  --ts-radius: 18px;
+  --ts-gap: 10px;
+  --ts-font: var(--font, Manrope, system-ui, sans-serif);
+  --ts-mono: var(--font, Manrope, system-ui, sans-serif);
+}
+
+.ready-tour-widget,
+.ready-tour-mount {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 520px;
+}
+
+.ready-tour-widget {
+  margin: 0;
+  background: #f2ecdf;
+}
+
+.ready-tour-mount > tour-page {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --tp-paper: #f2ecdf;
+  --tp-ink: #242b25;
+  --tp-muted: #596256;
+  --tp-serif: Georgia, 'Times New Roman', serif;
+  --tp-sans: var(--font, Manrope, system-ui, sans-serif);
+  --tp-mono: var(--font, Manrope, system-ui, sans-serif);
+}
+
+.navigation-widget-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--ink-soft, #ddebf1);
+  text-align: center;
+}
+
+.ready-tour-widget .navigation-widget-status {
+  color: #596256;
+}

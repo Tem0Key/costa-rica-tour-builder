@@ -1,0 +1,22 @@
+/* Keep the supplied widget geometry and motion; adapt long Russian text. */
+.tx h2 {
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+
+.cap .pl {
+  flex-wrap: wrap;
+}
+
+.cap em {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.narrow .tx {
+  gap: 10px;
+}
+
+.narrow .cap h1 {
+  font-size: clamp(23px, 7.5vw, 36px);
+}

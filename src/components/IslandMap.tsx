@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import type { TripPlan } from '../domain/types';
+import type { MapPlace, TripDay } from '../domain/types';
 import { INITIAL_PLACES } from '../domain/places';
 import { ILLUSTRATION } from '../domain/illustration';
 import { routeVisitDays } from '../domain/visits';
@@ -9,11 +9,18 @@ import { useRouteAnimation } from '../hooks/useRouteAnimation';
 import { buildRouteGeometry } from '../map/routeGeometry';
 import '../styles/map.css';
 
+export interface IslandMapPlan {
+  places: MapPlace[];
+  stopOrder: string[];
+  days: Pick<TripDay, 'id' | 'dayNumber' | 'placeIds'>[];
+}
+
 export interface IslandMapProps {
-  plan: TripPlan | null;
+  plan: IslandMapPlan | null;
   selectedDayId: string | null;
   playing: boolean;
   showOtherPlaces?: boolean;
+  unitLabel?: 'day' | 'stage';
   onDaySelect: (id: string) => void;
   onAnimatedPlaceChange?: (placeId: string | null, visitIndex: number) => void;
 }
@@ -27,6 +34,7 @@ export function IslandMap({
   selectedDayId,
   playing,
   showOtherPlaces = false,
+  unitLabel = 'day',
   onDaySelect,
   onAnimatedPlaceChange,
 }: IslandMapProps) {
@@ -96,7 +104,7 @@ export function IslandMap({
     >
       <p className="visually-hidden" id="island-map-description">
         {routeNames.length
-          ? `Порядок остановок: ${routeNames.join(', ')}. Линия показывает последовательность, а не автомобильную дорогу. Кнопки мест связаны с днями поездки.`
+          ? `Порядок остановок: ${routeNames.join(', ')}. Линия показывает последовательность, а не автомобильную дорогу. Кнопки мест связаны с ${unitLabel === 'stage' ? 'этапами' : 'днями'} поездки.`
           : 'Карта-остров с примерными ориентирами. Выберите даты и интересы, чтобы составить собственный маршрут.'}
       </p>
       <div
@@ -217,9 +225,9 @@ export function IslandMap({
                     className={className}
                     style={labelStyle}
                     type="button"
-                    aria-label={`${place.name}. ${days.length > 1 ? 'Дни' : 'День'} ${dayLabel}. Показать связанный день.`}
+                    aria-label={`${place.name}. ${unitLabel === 'stage' ? (days.length > 1 ? 'Этапы' : 'Этап') : days.length > 1 ? 'Дни' : 'День'} ${dayLabel}. Показать связанный ${unitLabel === 'stage' ? 'этап' : 'день'}.`}
                     aria-pressed={selectedIds.has(place.id)}
-                    title={`${place.name}. Дни: ${dayLabel}`}
+                    title={`${place.name}. ${unitLabel === 'stage' ? 'Этапы' : 'Дни'}: ${dayLabel}`}
                     data-place-id={place.id}
                     data-day-ids={days.map((day) => day.id).join(',')}
                     onClick={() => {
