@@ -297,21 +297,3 @@ export const STANDARD_TOURS: Record<StandardTourId, TourPageData> = {
     },
   },
 };
-
-export const NAVIGATION_PHOTO_CREDITS = [
-  LANDING_PHOTO,
-  {
-    ...PHOTOS.calm,
-    sourceUrl:
-      'https://unsplash.com/photos/an-aerial-view-of-a-beach-and-a-body-of-water-v0Qm7BfQZIs',
-    license: 'Unsplash License',
-    licenseUrl: 'https://unsplash.com/license',
-  },
-  {
-    ...PHOTOS.active,
-    sourceUrl:
-      'https://unsplash.com/photos/a-group-of-people-riding-a-raft-down-a-river-a9VTq7HvSdg',
-    license: 'Unsplash License',
-    licenseUrl: 'https://unsplash.com/license',
-  },
-];

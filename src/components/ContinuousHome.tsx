@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LandingPage, TourSelectionPage } from './SitePages';
 import { BookletHome } from './BookletHome';
 import { LANDING_PHOTO } from '../content/tours';
@@ -7,6 +7,7 @@ import type {
   TourImageSource,
   TripStylesElement,
 } from '../integrations/navigation-types';
+import { alignTourCards } from '../integrations/tourSelection';
 import '../styles/continuous-home.css';
 
 export type HomeScene = 'home' | 'tours' | 'booklet';
@@ -36,7 +37,6 @@ export function ContinuousHome({
   const root = useRef<HTMLDivElement>(null);
   const previous = useRef(scene);
   const previousActive = useRef(active);
-  const wheel = useRef({ value: 0, time: 0 });
   const [moving, setMoving] = useState(false);
   const [reading, setReading] = useState(false);
   const reduce =
@@ -47,11 +47,10 @@ export function ContinuousHome({
     onBookReadingChange(reading);
   }, [reading, onBookReadingChange]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const changed = previous.current !== scene || (active && !previousActive.current);
     previous.current = scene;
     previousActive.current = active;
-    wheel.current = { value: 0, time: 0 };
     setMoving(changed && !reduce);
     if (!active || introActive || inputBlocked) return;
     let frame: number | undefined;
@@ -76,95 +75,88 @@ export function ContinuousHome({
 
   useEffect(() => {
     if (!active || introActive || inputBlocked || moving || scene === 'booklet') return;
-    const panel = () => root.current?.querySelector<HTMLElement>('.continuous-home__tours');
-    const atPanelEnd = () => {
-      const current = panel();
-      return !!current && current.scrollTop + current.clientHeight >= current.scrollHeight - 2;
-    };
-    const widgetIn = (event: Event) =>
-      event
-        .composedPath()
-        .find(
-          (target): target is TripStylesElement =>
-            target instanceof HTMLElement && target.matches('trip-styles'),
-        );
-    const lastCard = (widget: TripStylesElement) =>
-      widget.tours.length > 0 && widget.active === widget.tours.length - 1;
-    let lastWheel: number | undefined;
-    let continueGesture = false;
-    const navigate = (direction: number) => {
-      if (scene === 'home' && direction > 0) onNavigate('tours');
-      if (scene === 'tours' && direction < 0) onNavigate('home');
-      if (scene === 'tours' && direction > 0) onNavigate('booklet');
-    };
-    const onWheel = (event: WheelEvent) => {
-      const now = performance.now();
-      const fresh = lastWheel === undefined || now - lastWheel > 350;
-      lastWheel = now;
-      const widget = widgetIn(event);
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      ) {
-        continueGesture = false;
+    const step = (direction: number, stayInPanel = false) => {
+      if (scene === 'home') {
+        if (direction > 0 && !stayInPanel) onNavigate('tours');
         return;
       }
-      if (scene === 'tours') {
-        if (event.deltaY > 0) {
-          const canContinue = atPanelEnd() && (!widget || lastCard(widget));
-          if (fresh) continueGesture = canContinue;
-          if (!canContinue || !continueGesture) return;
-        } else if (widget || (panel()?.scrollTop ?? 0) > 1) return;
+      const node = root.current?.querySelector<TripStylesElement>('trip-styles');
+      if (!node?.tours.length) return;
+      const last = node.tours.length - 1;
+      const next = node.active < 0 ? (direction > 0 ? 0 : last) : node.active + direction;
+      if (next < 0 || next > last) {
+        if (!stayInPanel) onNavigate(next < 0 ? 'home' : 'booklet');
+        return;
       }
+      node.active = next;
+      alignTourCards(node, true);
+      if (document.activeElement === node) {
+        node.shadowRoot?.querySelector<HTMLElement>('.card.on')?.focus({ preventScroll: true });
+      }
+    };
+
+    // A trackpad's inertial tail must not advance to another card or into the book.
+    let total = 0;
+    let lastWheel = -Infinity;
+    let lastStep: number | undefined;
+    const onWheel = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey) return;
+      const lateral = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (lateral && scene !== 'tours') return;
       const delta =
-        event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-      if (now - wheel.current.time > 350 || Math.sign(delta) !== Math.sign(wheel.current.value))
-        wheel.current.value = 0;
-      wheel.current.value += delta;
-      wheel.current.time = now;
-      event.preventDefault();
-      if (Math.abs(wheel.current.value) >= 48) navigate(Math.sign(wheel.current.value));
+        (lateral ? event.deltaX : event.deltaY) *
+        (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+      if (!delta) return;
+      if (event.cancelable) event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel > 300 || Math.sign(delta) !== Math.sign(total)) {
+        total = 0;
+        lastStep = undefined;
+      }
+      lastWheel = now;
+      // Sustained wheel turns can keep browsing, but only a fresh gesture leaves the panel.
+      if (lastStep !== undefined && (now - lastStep < 460 || Math.abs(delta) < 40)) return;
+      total += delta;
+      if (Math.abs(total) >= 40) {
+        step(Math.sign(total), lateral || lastStep !== undefined);
+        lastStep = now;
+      }
     };
     const onKey = (event: KeyboardEvent) => {
-      if (
-        scene !== 'home' ||
-        event.defaultPrevented ||
-        !['ArrowDown', 'PageDown', ' '].includes(event.key)
-      )
-        return;
-      if (event.target instanceof Element && event.target.closest('a,button,input,textarea,select'))
-        return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.composedPath()[0];
+      if (target instanceof Element && target.closest('a,button,input,textarea,select')) return;
+      const forward = ['ArrowDown', 'PageDown', ' '].includes(event.key);
+      if (!forward && !['ArrowUp', 'PageUp'].includes(event.key)) return;
+      if (event.repeat) return;
       event.preventDefault();
-      onNavigate('tours');
+      step(forward ? 1 : -1);
     };
-    let touchStart: { x: number; y: number; atEnd: boolean } | null = null;
+    let touchStart: Touch | undefined;
     const startTouch = (event: TouchEvent) => {
-      touchStart =
-        event.touches.length === 1
-          ? {
-              x: event.touches[0].clientX,
-              y: event.touches[0].clientY,
-              atEnd: scene === 'home' || atPanelEnd(),
-            }
-          : null;
+      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
     };
     const moveTouch = (event: TouchEvent) => {
+      if (!touchStart || event.defaultPrevented) return;
       if (event.touches.length !== 1) {
-        touchStart = null;
+        touchStart = undefined;
         return;
       }
-      if (!touchStart?.atEnd || event.defaultPrevented) return;
-      const dy = touchStart.y - event.touches[0].clientY;
-      const dx = Math.abs(touchStart.x - event.touches[0].clientX);
-      if (dy > 8 && dy > dx && event.cancelable) event.preventDefault();
-      if (dy >= 48 && dy > dx * 1.2) {
-        touchStart = null;
-        onNavigate(scene === 'home' ? 'tours' : 'booklet');
+      const dy = touchStart.clientY - event.touches[0].clientY;
+      const dx = Math.abs(touchStart.clientX - event.touches[0].clientX);
+      if (dx > 10 && dx > Math.abs(dy)) {
+        touchStart = undefined;
+        return;
+      }
+      if (Math.abs(dy) < 8 || Math.abs(dy) <= dx * 1.2) return;
+      if (event.cancelable) event.preventDefault();
+      if (Math.abs(dy) >= 42) {
+        touchStart = undefined;
+        step(Math.sign(dy));
       }
     };
     const endTouch = () => {
-      touchStart = null;
+      touchStart = undefined;
     };
     document.addEventListener('wheel', onWheel, { passive: false });
     document.addEventListener('keydown', onKey);

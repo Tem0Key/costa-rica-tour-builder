@@ -5,6 +5,7 @@ import type {
   TourImageTarget,
 } from './navigation-types';
 import { snapshotTourImage } from './tourImageTransition';
+import { alignTourCards } from './tourSelection';
 
 function visibleFrame(frame: HTMLElement): boolean {
   const style = getComputedStyle(frame);
@@ -92,13 +93,15 @@ export function prepareTourReturn(tourId: string): {
         finish(null);
         return;
       }
-      if (node.active !== index) node.active = index;
+      if (node.active !== index) {
+        node.active = index;
+        alignTourCards(node);
+      }
       const card = [...node.shadowRoot.querySelectorAll<HTMLElement>('.card')].find(
         (candidate) => candidate.dataset.tourId === tourId,
       );
       const image = card?.querySelector<HTMLImageElement>('img.bg');
       if (card && image) {
-        card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
         const snapshot = snapshotTourImage(card, image);
         if (snapshot) {
           stableFrames = previous && sameGeometry(previous, snapshot) ? stableFrames + 1 : 0;

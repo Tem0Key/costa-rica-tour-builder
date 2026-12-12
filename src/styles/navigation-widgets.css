@@ -45,7 +45,7 @@
   --ts-accent: #e6d3a3;
   --ts-accent-ink: #173a2d;
   --ts-radius: 18px;
-  --ts-gap: 10px;
+  --ts-gap: 8px;
   --ts-font: var(--font, Manrope, system-ui, sans-serif);
   --ts-mono: var(--font, Manrope, system-ui, sans-serif);
 }

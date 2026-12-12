@@ -109,39 +109,31 @@
   font-size: 16px;
   color: rgb(247 242 231 / 85%);
 }
-.journey-landing-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.journey-primary,
-.journey-secondary {
+.journey-primary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 17px 25px;
-  border-radius: 999px;
-  font-size: 13px;
-  text-decoration: none;
-  border: 1px solid transparent;
-}
-.journey-primary {
-  background: #e6d3a3;
-  color: #17372d;
-  font-weight: 700;
-}
-.journey-secondary {
-  color: #f7f2e7;
-  border-color: rgb(247 242 231 / 45%);
-  background: rgb(4 25 25 / 15%);
+  min-height: 44px;
+  color: #f4f0e7;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 180ms ease;
 }
 .journey-primary:hover {
-  background: #f1dfb5;
+  color: #fff;
 }
-.journey-secondary:hover {
-  background: rgb(247 242 231 / 10%);
+.journey-primary:focus-visible {
+  outline: none;
+  text-decoration-color: #ecd49d;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.42em;
+}
+@media (forced-colors: active) {
+  .journey-primary:focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 .journey-photo-credit {
   position: absolute;
@@ -184,7 +176,6 @@
   margin: 0 auto;
   max-width: 1120px;
 }
-.journey-text-link,
 .journey-back {
   display: inline-block;
   color: #385e48;
@@ -192,12 +183,8 @@
   font-size: 12px;
   text-underline-offset: 4px;
 }
-.journey-text-link:hover,
 .journey-back:hover {
   text-decoration: underline;
-}
-.journey-text-link {
-  margin-top: 28px;
 }
 .journey-dates {
   padding-top: 150px;
@@ -255,17 +242,6 @@
 .constructor-exit:disabled {
   opacity: 0.45;
   cursor: default;
-}
-.journey-photo-sources {
-  margin-top: 20px;
-  color: #687063;
-  font-size: 11px;
-}
-.journey-photo-sources summary {
-  cursor: pointer;
-}
-.journey-photo-sources a {
-  text-underline-offset: 3px;
 }
 @media (max-width: 640px) {
   .journey-navigation {

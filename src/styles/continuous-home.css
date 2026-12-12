@@ -1,8 +1,13 @@
 .continuous-home {
+  --tour-menu: 72px;
+  --tour-fade: 38px;
   position: relative;
   height: 100svh;
   min-height: 0;
   background: #0a2438;
+}
+.continuous-home[data-scene='tours'] {
+  height: 100dvh;
 }
 .continuous-home__photo,
 .continuous-home__shade,
@@ -57,7 +62,21 @@
   touch-action: none;
 }
 .continuous-home__tours {
-  overflow-y: auto;
+  overflow: hidden;
+  overflow-anchor: none;
+  touch-action: pinch-zoom;
+  --tour-room: max(300px, calc(100dvh - var(--tour-menu) - 144px));
+  --tour-inset: max(
+    72px,
+    (100dvh - var(--tour-menu) - min(var(--tour-photo-height, 400px), var(--tour-room))) / 2
+  );
+  --tour-mask: linear-gradient(
+    to bottom,
+    transparent var(--tour-menu),
+    #000 calc(var(--tour-menu) + var(--tour-fade))
+  );
+  -webkit-mask-image: var(--tour-mask);
+  mask-image: var(--tour-mask);
   overscroll-behavior: contain;
   opacity: 0;
   transform: translateY(32px);
@@ -65,6 +84,18 @@
   transition:
     opacity 1100ms ease 180ms,
     transform 1300ms cubic-bezier(0.22, 0.7, 0.25, 1) 160ms;
+}
+/* Blur just the dissolving edge. The navigation itself is outside this layer. */
+.continuous-home[data-scene='tours'][data-active='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--tour-menu) + var(--tour-fade));
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000 var(--tour-menu), transparent);
+  mask-image: linear-gradient(#000 var(--tour-menu), transparent);
 }
 .continuous-home[data-scene='tours'][data-active='true'] .continuous-home__tours {
   opacity: 1;
@@ -93,7 +124,44 @@
 .continuous-home .journey-selection.is-embedded {
   min-height: 100%;
   background: transparent;
-  padding-top: clamp(100px, 13vh, 140px);
+  padding-block: var(--tour-menu) var(--tour-inset);
+}
+.journey-selection.is-embedded .journey-section-heading {
+  height: var(--tour-inset);
+  margin-block: 0;
+  container: tour-heading / size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 14px;
+}
+.journey-selection.is-embedded .journey-section-heading h1 {
+  font-size: clamp(28px, min(8.8cqw, 36cqh), 62px);
+  margin: 6px 0;
+}
+.journey-selection.is-embedded .journey-section-heading p {
+  margin: 0;
+  line-height: 1.4;
+}
+@container tour-heading (height < 132px) {
+  .journey-section-heading .journey-eyebrow {
+    display: none;
+  }
+}
+@container tour-heading (height < 94px) {
+  .journey-section-heading > p:last-child {
+    display: none;
+  }
+}
+@container tour-heading (width < 560px) {
+  .journey-section-heading > p:last-child {
+    font-size: 12px;
+  }
+}
+@media (max-width: 840px) {
+  .journey-selection.is-embedded :is(.journey-section-heading, .trip-styles-widget) {
+    max-width: 544px;
+  }
 }
 .continuous-home .booklet-home.is-embedded {
   background: transparent;
@@ -140,8 +208,50 @@
   transition: opacity 800ms ease;
 }
 @media (max-width: 640px) {
+  .continuous-home {
+    --tour-menu: 60px;
+  }
   .continuous-home .journey-selection.is-embedded {
-    padding: 96px 20px 40px;
+    padding-inline: 20px;
+  }
+}
+@media (max-height: 680px) {
+  .continuous-home {
+    --tour-fade: 23px;
+  }
+}
+@media (max-height: 500px) {
+  .journey-navigation:not(.is-tour-overlay) {
+    top: 7px;
+  }
+  .continuous-home {
+    --tour-menu: 48px;
+    --tour-fade: 12px;
+  }
+  .continuous-home__tours {
+    --tour-inset: clamp(38px, 12dvh, 56px);
+    --tour-room: calc(100dvh - var(--tour-menu) - 2 * var(--tour-inset));
+  }
+  .journey-selection.is-embedded .journey-section-heading {
+    padding-top: 4px;
+  }
+  .journey-selection.is-embedded .journey-section-heading h1 {
+    font-size: 23px;
+    margin: 0;
+  }
+  .continuous-home .journey-landing-copy {
+    bottom: 30px;
+  }
+  .continuous-home .journey-landing h1 {
+    margin-block: 8px;
+    font-size: min(12dvh, 52px);
+  }
+  .continuous-home .journey-landing-lead {
+    margin-block: 12px 4px;
+    font-size: 14px;
+  }
+  .continuous-home__credit {
+    bottom: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -25,7 +25,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function fixture(scene: HomeScene = 'tours', scrollTop = 300) {
+function fixture(scene: HomeScene = 'tours') {
   const onNavigate = vi.fn();
   const view = render(
     <ContinuousHome
@@ -48,13 +48,8 @@ function fixture(scene: HomeScene = 'tours', scrollTop = 300) {
     tags: [],
     cta: '',
   }));
-  widget.active = 4;
+  widget.active = 0;
   const panel = view.container.querySelector<HTMLElement>('.continuous-home__tours')!;
-  Object.defineProperties(panel, {
-    scrollHeight: { configurable: true, value: 1200 },
-    clientHeight: { configurable: true, value: 900 },
-    scrollTop: { configurable: true, writable: true, value: scrollTop },
-  });
   return { widget, panel, onNavigate };
 }
 
@@ -64,73 +59,104 @@ function touch(target: HTMLElement, type: string, y: number) {
   fireEvent(target, event);
 }
 
-describe('scrolling beyond the tour choice', () => {
-  it('continues to the book only after a fresh gesture beyond the last card', () => {
-    const { widget, onNavigate } = fixture();
-    widget.active = 3;
-    widget.addEventListener(
-      'wheel',
-      (event) => {
-        event.preventDefault();
-        widget.active = 4;
-      },
-      { once: true },
-    );
-    fireEvent.wheel(widget, { deltaY: 120 });
-    inputTime += 100;
-    fireEvent.wheel(widget, { deltaY: 80 });
-    expect(onNavigate).not.toHaveBeenCalled();
-    inputTime += 400;
-    fireEvent.wheel(widget, { deltaY: 80 });
-    expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
-  });
-
-  it('leaves native card navigation alone before the final card', () => {
-    const { widget, onNavigate } = fixture();
-    for (const active of [0, 1, 2, 3, -1]) {
-      widget.active = active;
-      inputTime += 500;
-      fireEvent.wheel(widget, { deltaY: 120 });
-    }
-    widget.active = 0;
-    fireEvent.wheel(widget, { deltaY: -120 });
-    expect(onNavigate).not.toHaveBeenCalled();
-  });
-
-  it('allows the choice panel to reach its end before a later gesture continues', () => {
-    const { widget, panel, onNavigate } = fixture('tours', 100);
-    expect(fireEvent.wheel(widget, { deltaY: 120 })).toBe(true);
-    panel.scrollTop = 300;
-    inputTime += 100;
-    fireEvent.wheel(widget, { deltaY: 80 });
-    expect(onNavigate).not.toHaveBeenCalled();
-    inputTime += 400;
-    fireEvent.wheel(widget, { deltaY: 80 });
-    expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
-  });
-
-  it('also continues from the panel margin at the bottom without forcing a card choice', () => {
+describe('scrolling through the tour selection', () => {
+  it('advances from both the panel margins and the cards, and consumes inertia at the end', () => {
     const { widget, panel, onNavigate } = fixture();
-    widget.active = 0;
-    fireEvent.wheel(panel, { deltaY: 120 });
+    for (let index = 1; index <= 4; index++) {
+      fireEvent.wheel(index % 2 ? panel : widget, { deltaY: 120 });
+      inputTime += 90;
+      fireEvent.wheel(widget, { deltaY: 80 });
+      expect(widget.active).toBe(index);
+      expect(onNavigate).not.toHaveBeenCalled();
+      inputTime += 400;
+    }
+    fireEvent.wheel(widget, { deltaY: 100 });
     expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
   });
 
-  it('keeps the existing upward return to the hero outside the cards', () => {
-    const { panel, onNavigate } = fixture('tours', 0);
-    fireEvent.wheel(panel, { deltaY: -120 });
+  it('keeps up with sustained wheel turns but waits for a new gesture to open the book', () => {
+    const { widget, onNavigate } = fixture();
+    for (let turn = 0; turn < 25; turn++) {
+      fireEvent.wheel(widget, { deltaY: 100 });
+      inputTime += 100;
+    }
+    expect(widget.active).toBe(4);
+    expect(onNavigate).not.toHaveBeenCalled();
+    inputTime += 400;
+    fireEvent.wheel(widget, { deltaY: 100 });
+    expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
+  });
+
+  it('can reverse direction and only returns home after the first card', () => {
+    const { widget, panel, onNavigate } = fixture();
+    fireEvent.wheel(widget, { deltaY: 80 });
+    fireEvent.wheel(panel, { deltaY: -80 });
+    expect(widget.active).toBe(0);
+    expect(onNavigate).not.toHaveBeenCalled();
+    inputTime += 500;
+    fireEvent.wheel(widget, { deltaY: -80 });
     expect(onNavigate).toHaveBeenCalledExactlyOnceWith('home');
   });
 
-  it('requires a new touch gesture after normal reading reaches the end of the panel', () => {
-    const { panel, onNavigate } = fixture('tours', 100);
-    touch(panel, 'touchstart', 650);
-    panel.scrollTop = 300;
-    touch(panel, 'touchmove', 450);
+  it('does not count zoom, a prevented event or a tiny movement as a card step', () => {
+    const { widget, onNavigate } = fixture();
+    expect(fireEvent.wheel(widget, { ctrlKey: true, deltaY: 120 })).toBe(true);
+    widget.addEventListener('wheel', (event) => event.preventDefault(), { once: true });
+    fireEvent.wheel(widget, { deltaY: 120 });
+    fireEvent.wheel(widget, { deltaY: 12 });
+    expect(widget.active).toBe(0);
+    fireEvent.wheel(widget, { deltaY: 30 });
+    expect(widget.active).toBe(1);
     expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('uses a separate swipe after reaching the fifth card, even when the finger keeps moving', () => {
+    const { widget, panel, onNavigate } = fixture();
+    widget.active = 3;
+    touch(panel, 'touchstart', 650);
+    touch(panel, 'touchmove', 450);
+    touch(panel, 'touchmove', 250);
+    expect(widget.active).toBe(4);
+    expect(onNavigate).not.toHaveBeenCalled();
+    touch(panel, 'touchend', 250);
     touch(panel, 'touchstart', 650);
     touch(panel, 'touchmove', 530);
     expect(onNavigate).toHaveBeenCalledExactlyOnceWith('booklet');
+  });
+
+  it('swipes back and cancels incomplete or multi-finger gestures', () => {
+    const { widget, panel, onNavigate } = fixture();
+    widget.active = 2;
+    touch(panel, 'touchstart', 320);
+    touch(panel, 'touchmove', 335);
+    touch(panel, 'touchcancel', 335);
+    touch(panel, 'touchmove', 520);
+    expect(widget.active).toBe(2);
+    touch(widget, 'touchstart', 320);
+    fireEvent.touchMove(widget, {
+      touches: [
+        { clientX: 120, clientY: 180 },
+        { clientX: 200, clientY: 200 },
+      ],
+    });
+    touch(widget, 'touchmove', 200);
+    expect(widget.active).toBe(2);
+    touch(panel, 'touchstart', 320);
+    touch(panel, 'touchmove', 460);
+    expect(widget.active).toBe(1);
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('keeps lateral scrolling inside the selection and supports PageDown and PageUp', () => {
+    const { widget, onNavigate } = fixture();
+    widget.active = 4;
+    fireEvent.wheel(widget, { deltaX: 100 });
+    expect(onNavigate).not.toHaveBeenCalled();
+    fireEvent.keyDown(widget, { key: 'PageUp' });
+    expect(widget.active).toBe(3);
+    fireEvent.keyDown(widget, { key: 'PageDown' });
+    expect(widget.active).toBe(4);
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 
   it('never uses the book reading scroll to move between scenes', () => {

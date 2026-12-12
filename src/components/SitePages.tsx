@@ -1,9 +1,4 @@
-import {
-  LANDING_PHOTO,
-  NAVIGATION_PHOTO_CREDITS,
-  STANDARD_TOURS,
-  TRIP_STYLES,
-} from '../content/tours';
+import { LANDING_PHOTO, STANDARD_TOURS, TRIP_STYLES } from '../content/tours';
 import type { StandardTourId } from '../content/tours';
 import { MONTH_LABELS } from '../domain/standardTourPlans';
 import type { TravelMonth } from '../domain/standardTourPlans';
@@ -82,14 +77,9 @@ export function LandingPage({ embedded = false }: { embedded?: boolean }) {
           <em>в чистом виде.</em>
         </h1>
         <p className="journey-landing-lead">Откройте Коста-Рику в своём ритме.</p>
-        <div className="journey-landing-actions">
-          <a className="journey-primary" href="#tours" data-intro-focus>
-            Выбрать тур <span aria-hidden="true">↗</span>
-          </a>
-          <a className="journey-secondary" href="#booklet">
-            Полистать Коста-Рику
-          </a>
-        </div>
+        <a className="journey-primary" href="#tours" data-intro-focus>
+          Выбрать тур
+        </a>
       </div>
       {!embedded && (
         <a
@@ -134,26 +124,6 @@ export function TourSelectionPage({
                 : `tour/${tour.id}`;
         }}
       />
-      <a className="journey-text-link" href="#booklet">
-        Сначала познакомиться с Коста-Рикой →
-      </a>
-      <details className="journey-photo-sources">
-        <summary>Фотографии</summary>
-        <ul>
-          {NAVIGATION_PHOTO_CREDITS.map((photo) => (
-            <li key={photo.sourceUrl}>
-              <a href={photo.sourceUrl} target="_blank" rel="noreferrer">
-                {photo.credit}
-              </a>{' '}
-              ·{' '}
-              <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
-                {photo.license}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href="#booklet">Источники фотографий из книжки →</a>
-      </details>
     </main>
   );
 }

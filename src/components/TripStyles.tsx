@@ -7,6 +7,7 @@ import type {
 } from '../integrations/navigation-types';
 import { snapshotTourImage } from '../integrations/tourImageTransition';
 import { applyNavigationPresentation } from '../integrations/navigation-presentation';
+import { bindTourLayout } from '../integrations/tourSelection';
 import '../styles/navigation-widgets.css';
 
 export interface TripStylesProps {
@@ -54,6 +55,7 @@ export function TripStyles({ tours, onChoose }: TripStylesProps) {
     if (!container) return;
     let active = true;
     let node: TripStylesElement | null = null;
+    let releaseLayout: (() => void) | undefined;
     const choose = (event: Event) => {
       const id = (event as CustomEvent<TripStyleChooseDetail>).detail?.tour?.id;
       const index = content.current.tours.findIndex((tour) => tour.id === id);
@@ -81,10 +83,12 @@ export function TripStyles({ tours, onChoose }: TripStylesProps) {
         applied.current = content.current.key;
         node.addEventListener('choose', choose);
         container.append(node);
+        releaseLayout = bindTourLayout(node);
         element.current = node;
         window.clearTimeout(timer);
         setStatus('ready');
       } catch {
+        releaseLayout?.();
         node?.remove();
         node = null;
         setStatus('unavailable');
@@ -94,6 +98,7 @@ export function TripStyles({ tours, onChoose }: TripStylesProps) {
     return () => {
       active = false;
       window.clearTimeout(timer);
+      releaseLayout?.();
       node?.removeEventListener('choose', choose);
       node?.remove();
       element.current = null;

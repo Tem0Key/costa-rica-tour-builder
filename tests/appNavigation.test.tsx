@@ -115,14 +115,21 @@ function skipIntro() {
   fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
 }
 
-it('reveals the landing after intro and offers both the book and the tour choice', async () => {
+it('opens tours from the single landing action and keeps book access in the header', async () => {
   render(<App />);
   expect(document.querySelector('.journey-shell')).toHaveAttribute('aria-hidden', 'true');
   expect(screen.queryByTestId('custom-constructor')).not.toBeInTheDocument();
   skipIntro();
   expect(screen.getByRole('heading', { name: /Жизнь/ })).toBeInTheDocument();
   expect(document.querySelector('.journey-shell')).not.toHaveAttribute('aria-hidden');
-  fireEvent.click(screen.getByRole('link', { name: 'Полистать Коста-Рику' }));
+  expect(screen.queryByRole('link', { name: 'Полистать Коста-Рику' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: 'Выбрать тур' }));
+  await waitFor(() =>
+    expect(screen.getByRole('heading', { name: 'Какой будет поездка?' })).toBeInTheDocument(),
+  );
+  expect(screen.queryByText(/Сначала познакомиться/)).not.toBeInTheDocument();
+  expect(screen.queryByText('Фотографии')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: 'Книжка' }));
   await waitFor(() =>
     expect(screen.getByTestId('booklet-home').closest('[data-scene-panel]')).toHaveAttribute(
       'aria-hidden',
