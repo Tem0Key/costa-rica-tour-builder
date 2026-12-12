@@ -1,0 +1,18 @@
+{
+  "description": "How lat/lon maps to the 1080x900 map stage used by the island render. Step 1: map space (1000x800): mx=(lon-lon0)*cosLat*scale+offsetX, my=(lat1-lat)*scale+offsetY. Step 2: stage: X=(mx-95)*SC+OX, Y=my*TY*SC+OY - elevation*HK (elevation 0..1.25, from the render; use pin coords in places.json rather than recomputing).",
+  "mapSpace": {
+    "lon0": -85.96,
+    "lat1": 11.22,
+    "cosLat": 0.985996037070505,
+    "scale": 237.49999999999991,
+    "offsetX": 100.73322973876293,
+    "offsetY": 20.0
+  },
+  "stage": {
+    "SC": 1.1,
+    "OX": 58,
+    "OY": 70,
+    "TY": 0.74,
+    "HK": 42.0
+  }
+}

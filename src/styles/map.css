@@ -1,0 +1,191 @@
+:root {
+  --map-island-shadow: rgba(3, 15, 28, 0.55);
+  --map-stem: rgba(255, 255, 255, 0.7);
+  --map-stem-secondary: rgba(255, 255, 255, 0.4);
+  --map-route-ghost: rgba(255, 255, 255, 0.22);
+  --map-pin-secondary: rgba(255, 255, 255, 0.75);
+  --map-glass-secondary: rgba(12, 40, 62, 0.5);
+  --map-border-secondary: rgba(255, 255, 255, 0.22);
+  --map-ink-secondary: rgba(255, 255, 255, 0.88);
+  --map-pin-ink: #0e3550;
+}
+
+.island-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 900;
+  min-width: 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.island-stage {
+  position: absolute;
+  width: 1080px;
+  height: 900px;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+.island-scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.island-terrain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 900px;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 26px var(--map-island-shadow));
+}
+.island-route-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 900px;
+  overflow: visible;
+  pointer-events: none;
+}
+.island-route-ghost,
+.island-route-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.island-route-ghost {
+  stroke: var(--map-route-ghost);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+}
+.island-route-line {
+  stroke: var(--route, var(--ink));
+  stroke-width: 2.6;
+  filter: url(#island-route-glow);
+}
+.island-secondary-pin {
+  fill: var(--map-pin-secondary);
+}
+.island-route-pin {
+  fill: var(--pin-fill, var(--ink));
+  stroke: var(--pin-ring);
+  stroke-width: 3;
+}
+.island-route-pin.is-selected {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.traveller-aura {
+  fill: var(--route-glow);
+  opacity: 0.35;
+}
+.traveller-core {
+  fill: var(--route, var(--ink));
+}
+.island-place-stem {
+  position: absolute;
+  width: 1px;
+  background: var(--map-stem);
+  pointer-events: none;
+}
+.island-place-stem.is-secondary {
+  background: var(--map-stem-secondary);
+}
+.island-place-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  max-width: 300px;
+}
+button.island-place-label {
+  cursor: pointer;
+  appearance: none;
+}
+button.island-place-label:hover {
+  border-color: var(--accent);
+  background: var(--glass);
+}
+button.island-place-label:active {
+  background: var(--bg-mid);
+}
+button.island-place-label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 2;
+}
+.island-place-label.is-selected {
+  border-color: var(--accent);
+  background: var(--bg-edge);
+}
+.island-place-number {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  background: var(--pin-fill, var(--ink));
+  color: var(--map-pin-ink);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.island-place-label.is-secondary {
+  padding: 4px 10px;
+  background: var(--map-glass-secondary);
+  backdrop-filter: blur(6px);
+  border-color: var(--map-border-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--map-ink-secondary);
+}
+
+@media (max-width: 1023px) {
+  .island-place-label,
+  .island-place-stem {
+    display: none;
+  }
+  .island-place-label.is-selected {
+    --label-x: clamp(
+      calc(82px / var(--stage-scale)),
+      var(--pin-x),
+      calc(1080px - 82px / var(--stage-scale))
+    );
+    display: inline-flex;
+    min-height: calc(40px / var(--stage-scale));
+    max-width: calc(156px / var(--stage-scale));
+    padding: calc(6px / var(--stage-scale)) calc(10px / var(--stage-scale));
+    border-width: calc(1px / var(--stage-scale));
+    font-size: calc(13px / var(--stage-scale));
+  }
+  .island-place-label.is-selected .island-place-number {
+    display: none;
+  }
+  .island-place-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-scene {
+    will-change: auto;
+  }
+  .island-place-label {
+    transition: none;
+  }
+}

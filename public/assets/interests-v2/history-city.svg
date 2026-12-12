@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>История, культура и города — театр</title>
+  <defs><linearGradient id="walls" x1="128" y1="77" x2="128" y2="217" gradientUnits="userSpaceOnUse"><stop stop-color="#efb58c"/><stop offset="1" stop-color="#b86e53"/></linearGradient></defs>
+  <ellipse cx="128" cy="228" rx="109" ry="12" fill="#061d2c" fill-opacity=".28"/>
+  <path d="M31 103h194v111H31Z" fill="url(#walls)"/>
+  <path d="M62 87h132v126H62Z" fill="#e7a57d"/>
+  <path d="m24 102 39-20h130l39 20Z" fill="#835652"/>
+  <path d="m57 89 71-47 71 47Z" fill="#e2b48b"/>
+  <path d="m77 80 51-33 50 33Z" fill="#a87460"/>
+  <path d="m108 72 20-12 19 12Z" fill="#e7f5d6"/>
+  <path d="M58 88h140v13H58Z" fill="#fff2d9"/>
+  <path d="M26 109h204v8H26Z" fill="#f3d0a5"/>
+  <path d="M23 208h210v11H23Z" fill="#c89573"/>
+  <path d="M15 220h226v9H15Z" fill="#e7d0a6"/>
+  <path d="M43 136c0-15 20-15 20 0v23H43Zm150 0c0-15 20-15 20 0v23h-20Z" fill="#254955"/>
+  <path d="M43 179c0-14 20-14 20 0v21H43Zm150 0c0-14 20-14 20 0v21h-20Z" fill="#254955"/>
+  <path d="M77 119h14v84H77Zm88 0h14v84h-14Z" fill="#fff2d9"/>
+  <path d="M74 119h20v7H74Zm88 0h20v7h-20ZM73 200h22v7H73Zm88 0h22v7h-22Z" fill="#ecd2aa"/>
+  <path d="M102 120h14v83h-14Zm38 0h14v83h-14Z" fill="#f8e6c5"/>
+  <path d="M99 119h20v7H99Zm38 0h20v7h-20ZM98 200h22v7H98Zm38 0h22v7h-22Z" fill="#ecd2aa"/>
+  <path d="M119 171a9 9 0 0 1 18 0v37h-18Z" fill="#254955"/>
+  <path d="M122 134a6 6 0 0 1 12 0v14h-12Z" fill="#345867"/>
+  <path d="M37 163h31m120 0h31" stroke="#f3d0a5" stroke-width="5"/>
+  <path d="m126 31-3 11h10l-4-11Z" fill="#e7f5d6"/>
+  <path d="m125 31-6 5m10-5 6-7" stroke="#e7f5d6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="127" cy="27" r="3.5" fill="#e7f5d6"/>
+  <path d="m49 83 4-13 4 13m142 0 4-13 4 13" fill="#e7f5d6"/>
+</svg>

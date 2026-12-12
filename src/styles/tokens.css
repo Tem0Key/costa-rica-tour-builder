@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/fonts/manrope.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --bg-center: #2e7096;
+  --bg-mid: #154a6e;
+  --bg-edge: #0a2438;
+  --ink: #fff;
+  --ink-soft: #ddebf1;
+  --ink-muted: #b6d1de;
+  --ink-day: #a9d9ea;
+  --ink-hero-sub: #cfe3ec;
+  --accent: #e6f6d8;
+  --accent-ink: #0a2438;
+  --leaf: #8ee3a8;
+  --route: #fff;
+  --route-glow: #7fd3e8;
+  --pin-fill: #fff;
+  --pin-ring: #7fd3e8;
+  --line: rgb(255 255 255 / 18%);
+  --glass: rgb(12 40 62 / 70%);
+  --glass-border: rgb(255 255 255 / 28%);
+  --glass-soft: rgb(12 40 62 / 60%);
+  --glass-soft-border: rgb(255 255 255 / 22%);
+  --panel: #0c2c43;
+  --panel-soft: #123c56;
+  --input: #0b293e;
+  --error: #ffceba;
+  --active: rgb(255 255 255 / 12%);
+  --veil: rgb(3 15 28 / 70%);
+  --radius-pill: 999px;
+  --radius-row: 10px;
+  --font: Manrope, system-ui, sans-serif;
+  --shadow-map: 0 50px 50px rgb(3 15 28 / 55%);
+  --shadow-panel: 0 25px 90px rgb(3 15 28 / 45%);
+}

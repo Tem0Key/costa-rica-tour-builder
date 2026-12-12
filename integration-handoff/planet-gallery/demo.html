@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планета-галерея — пример</title>
+<script src="planet-gallery.js" defer></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070A; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; }
+  planet-gallery { height: 100vh; }           /* компонент занимает высоту, которую вы ему дадите */
+  #out { position: fixed; left: 12px; bottom: 12px; max-width: 420px; margin: 0; padding: 10px 12px; background: rgba(18,23,34,.9);
+         border-radius: 10px; font: 11px/1.5 ui-monospace, monospace; color: #8A94A6; white-space: pre-wrap; z-index: 10; pointer-events: none; }
+</style>
+</head>
+<body>
+<planet-gallery id="planet" main-count="2"></planet-gallery>
+<pre id="out">Выбор: —</pre>
+
+<script>
+  // --- демо-картинки: простые SVG-сцены (на сайте здесь будут ссылки на ваши фото) ---
+  const scenes = [
+    ['#3a0d0a', '#e8742a', '<circle cx="50" cy="44" r="24" fill="#ffc94a"/><rect y="66" width="100" height="34" fill="#1b0605"/>', 'Закат на пирсе', 'ЗАКАТ'],
+    ['#081126', '#1d2f55', '<circle cx="68" cy="27" r="11" fill="#f3e9b5"/><rect y="60" width="100" height="40" fill="#16305a"/>', 'Лунная гавань', 'МОРЕ'],
+    ['#3d4f3e', '#7a8d6e', '<circle cx="50" cy="53" r="7" fill="#ff9a3c"/><rect y="62" width="100" height="38" fill="#2e4a28"/>', 'Туманный луг', 'ПРИРОДА'],
+    ['#6a7078', '#2b3036', '<circle cx="50" cy="28" r="12" fill="#f5d63d"/><ellipse cx="35" cy="70" rx="70" ry="22" fill="#cfd5da"/>', 'Штормовая волна', 'ОКЕАН'],
+    ['#3a1208', '#0c0605', '<ellipse cx="49" cy="45" rx="19" ry="23" fill="#e2451f"/><ellipse cx="80" cy="20" rx="8" ry="10" fill="#c9341a"/>', 'Красные фонари', 'ГОРОД'],
+    ['#070d24', '#28407a', '<path d="M24 74a26 26 0 0 1 52 0z" fill="#e9ecf2"/><rect y="73" width="100" height="27" fill="#0b1226"/>', 'Обсерватория', 'КОСМОС'],
+    ['#22082f', '#7a1f6e', '<circle cx="50" cy="50" r="27" fill="none" stroke="#ff4fa3" stroke-width="6"/>', 'Неоновое кольцо', 'НЕОН'],
+    ['#1f5a3c', '#0f3324', '<path d="M8 66L92 38" stroke="#6b4a2e" stroke-width="3"/><circle cx="38" cy="48" r="7" fill="#f9d3da"/><circle cx="58" cy="44" r="6" fill="#f3b6c2"/><circle cx="48" cy="60" r="7" fill="#fbe0e4"/>', 'Сакура', 'ФЛОРА']
+  ];
+  const svg = ([a, b, body]) => 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/>${body}</svg>`);
+
+  const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.';
+
+  const items = Array.from({ length: 40 }, (_, i) => {
+    const s = scenes[i % scenes.length];
+    return {
+      id: 'card-' + (i + 1),
+      title: s[3] + ' ' + (Math.floor(i / scenes.length) + 1),
+      category: s[4],
+      image: svg(s),
+      description: lorem,
+      tags: [s[4], 'LOREM'],
+      meta: [{ label: 'АВТОР', value: 'Lorem Ipsum' }, { label: 'МЕСТО', value: 'Dolor Amet' }]
+    };
+  });
+
+  customElements.whenDefined('planet-gallery').then(() => {
+    const planet = document.getElementById('planet');
+    planet.items = items;
+
+    planet.addEventListener('selectionchange', (e) => {
+      const { ids, main, extra } = e.detail;
+      document.getElementById('out').textContent =
+        'Основной: ' + (main.map((x) => x.title).join(', ') || '—') +
+        '\nДополнительно: ' + (extra.map((x) => x.title).join(', ') || '—') +
+        '\nids: ' + JSON.stringify(ids);
+    });
+  });
+</script>
+</body>
+</html>

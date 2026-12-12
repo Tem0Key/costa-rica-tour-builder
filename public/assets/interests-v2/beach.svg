@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Пляж и спокойный отдых</title>
+  <defs><linearGradient id="sand" x1="128" y1="153" x2="128" y2="223" gradientUnits="userSpaceOnUse"><stop stop-color="#fff2d9"/><stop offset="1" stop-color="#e6b972"/></linearGradient></defs>
+  <ellipse cx="128" cy="224" rx="107" ry="12" fill="#061d2c" fill-opacity=".28"/>
+  <circle cx="201" cy="55" r="21" fill="#ffc56e"/>
+  <path d="M23 184c43-23 73-17 112-2 40-20 68-15 98 2v34H23Z" fill="#42a7b6"/>
+  <path d="M22 204c44-25 72-15 112-3 44-16 74-12 101 2l-12 22H34Z" fill="#67d8de"/>
+  <path d="M33 192c34-33 76-41 116-28 35 11 57 28 65 46-37 22-140 27-190 3Z" fill="url(#sand)"/>
+  <path d="M150 177c23 7 45 20 54 32" stroke="#fff8e9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M60 192c13-30 22-69 21-111" stroke="#b87d4c" stroke-width="15" stroke-linecap="round"/>
+  <path d="m73 126 10 3m-15 13 11 3m-17 13 12 3m-17 14 11 3" stroke="#e7b879" stroke-width="4" stroke-linecap="round"/>
+  <path d="M80 83C54 52 34 55 17 70c25-3 42 4 63 13Z" fill="#81d9a2"/>
+  <path d="M80 83C52 76 30 88 26 115c18-18 35-25 54-32Z" fill="#60b58a"/>
+  <path d="M81 84c-3-34 8-57 29-63-13 21-18 40-29 63Z" fill="#a8e5a6"/>
+  <path d="M81 84c15-28 40-34 61-17-27-1-44 6-61 17Z" fill="#81d9a2"/>
+  <path d="M82 84c34 1 49 20 46 46-15-24-28-36-46-46Z" fill="#4f9f78"/>
+  <path d="M80 85c-21-28-22-49-6-68 1 26 4 45 6 68Z" fill="#65be8e"/>
+  <circle cx="80" cy="88" r="8" fill="#94704d"/>
+  <path d="M171 121v71" stroke="#b78156" stroke-width="5" stroke-linecap="round"/>
+  <path d="M130 126c9-34 70-34 82 0-12-5-20-5-29 0-10-5-19-5-29 0-9-5-16-5-24 0Z" fill="#f47f60"/>
+  <path d="M154 126c3-24 10-33 17-33 7 0 15 9 19 33-9-5-25-5-36 0Z" fill="#fff2d9"/>
+  <path d="m121 179 35 17-6 8-35-17Z" fill="#f47f60"/>
+  <path d="m124 180 6 3-6 8-6-3m18-2 6 3-6 8-6-3" fill="#fff2d9"/>
+  <path d="m85 204 3 1m10-12 4 1m79 17 3-1" stroke="#c9965d" stroke-width="4" stroke-linecap="round"/>
+</svg>

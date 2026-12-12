@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компас дат — пример</title>
+<script src="compass-date-picker.js" defer></script>
+<style>
+  body { margin: 0; min-height: 100vh; background: #05070A; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
+  pre { margin: 0; padding: 12px; background: #121722; border-radius: 10px; font-size: 12px; color: #8A94A6; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<form class="wrap" id="booking">
+  <compass-date-picker id="dates"></compass-date-picker>
+
+  <!-- скрытые поля — уйдут вместе с формой на ваш бэкенд -->
+  <input type="hidden" name="check_in" id="check_in">
+  <input type="hidden" name="check_out" id="check_out">
+  <input type="hidden" name="nights" id="nights">
+
+  <pre id="out">Выберите даты…</pre>
+</form>
+
+<script>
+  const picker = document.getElementById('dates');
+  const out = document.getElementById('out');
+
+  function sync(e) {
+    const { start, end, nights } = e.detail;
+    document.getElementById('check_in').value = start || '';
+    document.getElementById('check_out').value = end || '';
+    document.getElementById('nights').value = nights || '';
+    out.textContent = e.type + ': ' + JSON.stringify(e.detail, null, 2);
+  }
+
+  picker.addEventListener('change', sync);
+  picker.addEventListener('confirm', sync);
+</script>
+</body>
+</html>

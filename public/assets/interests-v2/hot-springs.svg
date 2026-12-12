@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Термальные источники и расслабление</title>
+  <defs><linearGradient id="pool" x1="128" y1="143" x2="128" y2="222" gradientUnits="userSpaceOnUse"><stop stop-color="#9de9df"/><stop offset="1" stop-color="#45a9ad"/></linearGradient></defs>
+  <ellipse cx="128" cy="228" rx="108" ry="11" fill="#061d2c" fill-opacity=".28"/>
+  <path d="M64 151c-23-14-7-41 18-38 0-29 46-38 63-17 24-15 53 3 48 27 28 0 39 21 23 40l-35 22-103-1Z" fill="#7b9684"/>
+  <path d="M71 140c-17-8-14-23 5-24l20 9-3 23Zm54-44c20-7 35 2 31 16l-18 11-22-9Zm54 34c9-9 28-6 32 6 4 9-5 16-17 15Z" fill="#b2c4a2"/>
+  <path d="M32 173c25-27 150-33 190 0v31c-29 28-153 30-190 0Z" fill="#718979"/>
+  <ellipse cx="127" cy="174" rx="96" ry="34" fill="#b2c4a2"/>
+  <ellipse cx="127" cy="173" rx="78" ry="25" fill="url(#pool)"/>
+  <path d="M60 176c14-16 99-24 132-5" stroke="#e7f5d6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 184c26 7 58 7 79 1" stroke="#d0f8df" stroke-width="4" stroke-linecap="round"/>
+  <path d="m34 179 16 13-2 18-14-7m173-15-3 21 17-9v-22" fill="#526e65"/>
+  <path d="M91 113c-19-23 16-31 2-52m35 45c-18-25 17-37 0-64m36 69c-18-23 16-31 1-53" stroke="#e7f5d6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M28 168c-3-27-12-35-17-36 1 22 4 35 17 36Z" fill="#81d9a2"/>
+  <path d="M28 169c3-26 12-39 28-44-6 23-16 37-28 44Z" fill="#61b68a"/>
+  <path d="M225 164c-1-19 9-30 24-33-2 17-10 27-24 33Z" fill="#81d9a2"/>
+  <path d="M225 164c-17-6-24-18-20-34 14 9 21 20 20 34Z" fill="#61b68a"/>
+  <path d="M56 209c15 8 35 11 51 11m22 0c24 0 47-4 60-9" stroke="#a4b994" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="79" cy="34" r="3" fill="#ffc56e"/>
+  <circle cx="180" cy="37" r="3" fill="#ffc56e"/>
+</svg>

@@ -1,0 +1,151 @@
+{
+  "checks": [
+    "initial dates never create a route automatically",
+    "both native components are mounted on the same page",
+    "no instructional footer, date heading, repeated checklist, or extra build button",
+    "configuration header contains no repeated steps or CTA",
+    "native planet bottom instruction is removed through labels",
+    "accessible instructions remain visually hidden",
+    "ten interests repeat evenly across the original 126 slots",
+    "each interest has a different successfully decoded local SVG illustration",
+    "compass sits immediately below the planet at 1366x768",
+    "planet and compass fit the desktop screen at 1366x768",
+    "compass sits immediately below the planet at 1440x900",
+    "planet and compass fit the desktop screen at 1440x900",
+    "compass sits immediately below the planet at 1920x1080",
+    "planet and compass fit the desktop screen at 1920x1080",
+    "native drag rotation and inertia are preserved",
+    "click still opens the card description in the side panel",
+    "wheel zoom-out preserves native behavior",
+    "wildlife icon opens its matching category description",
+    "native long press selects the category",
+    "all repeated copies share the selection",
+    "keyboard selection keeps priority order",
+    "priority reordering remains available",
+    "holding a selected icon removes the interest",
+    "clearing interests cannot start the map",
+    "compass wheel retains native date scrolling",
+    "month mode opens from the active date",
+    "month mode still advances the calendar",
+    "month confirmation returns to days",
+    "arrival check alone never creates a route",
+    "five native wheel steps select six nights",
+    "native drag math is unchanged",
+    "native arrow keys change days",
+    "confirmed dates with zero interests stay on the constructor with one short error",
+    "confirmed dates with only one different interest cannot create a route",
+    "arrival edit moves both dates preserving native night count",
+    "editing dates invalidates confirmation even after two interests become selected",
+    "reconfirmed dates still cannot bypass the two-interest minimum",
+    "one interest remains insufficient after clearing",
+    "route stays hidden until the native animation completes",
+    "planning keeps the same native planet mounted",
+    "compass is hidden during planning",
+    "planet is inert to block both pointer and keyboard changes",
+    "focus moves to the accessible planning status outside the inert host",
+    "native planning receives the exact confirmed dates and suppresses its demo result",
+    "dates-first flow animates exactly its two selected main cards",
+    "keyboard and brand clicks cannot mutate or restart an active animation",
+    "repeated native plan calls reuse the same in-flight promise",
+    "one native planningdone event precedes the route transition",
+    "second interest completes a dates-first flow automatically with seven calendar days",
+    "route transition unmounts both controls and stops native animation",
+    "automatic transition reveals the map and restores keyboard focus",
+    "native main interests become route priorities",
+    "map still starts focused on the chosen trip",
+    "generation uses the freshly confirmed dates",
+    "request form remains the explicit stub",
+    "return restores choices without auto-confirming the saved dates",
+    "reordering is retained independently of planner sorting",
+    "normal interests-first flow remains on the constructor after the first check",
+    "interests-first flow animates two main cards and one extra card",
+    "orbit thumbnails use the actual selected SVG icons in priority order",
+    "native progress advances while selected cards orbit the rotating globe",
+    "the supplied demo completion screen is never shown",
+    "second compass check plays the native animation then opens the route without another button",
+    "wishes survive returning and rebuilding",
+    "reload restores the order but never generates from unconfirmed draft dates",
+    "reduced motion retains the supplied shorter main animation phase",
+    "reduced-motion planning also completes into the same valid route",
+    "no browser runtime errors",
+    "no external font or outgoing POST requests",
+    "no missing assets or other failed requests"
+  ],
+  "errors": [],
+  "external": [],
+  "failedRequests": [],
+  "counts": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    12,
+    12,
+    12,
+    12
+  ],
+  "iconAssets": [
+    {
+      "id": "1",
+      "url": "/assets/interests-v2/volcano.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "2",
+      "url": "/assets/interests-v2/forest-waterfall.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "3",
+      "url": "/assets/interests-v2/wildlife.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "4",
+      "url": "/assets/interests-v2/beach.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "5",
+      "url": "/assets/interests-v2/ocean.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "6",
+      "url": "/assets/interests-v2/adventure.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "7",
+      "url": "/assets/interests-v2/coffee-cacao.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "8",
+      "url": "/assets/interests-v2/history-city.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "9",
+      "url": "/assets/interests-v2/local-life.svg",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "id": "10",
+      "url": "/assets/interests-v2/hot-springs.svg",
+      "width": 150,
+      "height": 150
+    }
+  ]
+}

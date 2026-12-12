@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Соберите предварительный маршрут по Коста-Рике: даты, ваши интересы и примерные места на карте по дням.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ваш маршрут по Коста-Рике</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#trip-form">Перейти к выбору поездки</a>
+  <header class="topbar shell">
+    <a class="wordmark" href="./index.html">Коста-Рика</a>
+    <span class="topbar-caption">Поездка по вашим интересам</span>
+    <a href="#trip-notes">Ваши пожелания</a>
+  </header>
+  <main class="shell">
+    <div class="page-intro">
+      <h1>Какой будет ваша Коста-Рика?</h1>
+      <p>Выберите даты и интересы. Получите примерные места на карте по дням.</p>
+    </div>
+    <noscript><p class="notice">Для составления маршрута включите JavaScript. Вы можете заранее подготовить даты прилёта и вылета, интересы и пожелания организатору.</p></noscript>
+    <div class="workspace">
+      <section class="settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Начнём с вашей поездки</h2>
+        <form id="trip-form" novalidate>
+          <div class="date-pair">
+            <label>Дата прилёта<input id="arrival" name="arrival" type="date" required aria-describedby="date-summary"></label>
+            <label>Дата вылета<input id="departure" name="departure" type="date" required aria-describedby="date-summary"></label>
+          </div>
+          <p class="helper" id="date-summary" aria-live="polite">Дни прилёта и вылета входят в поездку.</p>
+          <fieldset class="interests-fieldset">
+            <legend>Что вам интересно?</legend>
+            <div class="interest-grid">
+              <label class="interest-choice"><input type="checkbox" name="interest" value="1"><span>Вулканы и горы</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="2"><span>Леса и водопады</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="3"><span>Животные и птицы</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="4"><span>Пляжи и отдых</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="5"><span>Океан и вода</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="6"><span>Приключения</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="7"><span>Кофе, какао и кухня</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="8"><span>История и города</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="9"><span>Местная жизнь</span></label>
+              <label class="interest-choice"><input type="checkbox" name="interest" value="10"><span>Термы и расслабление</span></label>
+            </div>
+          </fieldset>
+          <details class="extra-settings">
+            <summary>Начало, окончание и темп поездки</summary>
+            <div class="extra-fields">
+              <label>Район аэропорта прилёта<select name="startRegion" id="start-region"><option value="unknown">Уточню позже</option><option value="central">Район Сан-Хосе</option><option value="guanacaste">Гуанакасте</option></select></label>
+              <label>Район аэропорта вылета<select name="endRegion" id="end-region"><option value="unknown">Уточню позже</option><option value="central">Район Сан-Хосе</option><option value="guanacaste">Гуанакасте</option></select></label>
+              <label>Темп<select name="pace" id="pace"><option value="balanced">Сбалансированный</option><option value="relaxed">Спокойный</option><option value="active">Больше впечатлений</option></select></label>
+            </div>
+          </details>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="button button-primary" id="generate" type="submit">Составить маршрут</button>
+            <button class="button button-quiet" id="load-example" type="button">Пример на 7 дней</button>
+          </div>
+          <p class="helper" id="draft-status" aria-live="polite">В этой версии можно составить поездку до 60 дней.</p>
+        </form>
+      </section>
+      <aside class="map-pane" aria-labelledby="map-heading">
+        <div class="map-heading-row"><h2 id="map-heading">Карта вашей поездки</h2><span id="trip-duration" class="duration"></span></div>
+        <p id="map-state" class="helper">Точки появятся после выбора дат и интересов.</p>
+        <div id="route-map" class="route-map" aria-label="Карта примерных мест Коста-Рики"></div>
+        <p class="map-caption">Точки обозначают примерные районы. Пунктир показывает порядок посещения, а не автомобильную дорогу.</p>
+        <div id="active-day" class="active-day" aria-live="polite"><h3>Сначала выберите то, что интересно вам</h3><p>Маршрут объединит подходящие места и оставит время на переезды и отдых.</p></div>
+        <p class="map-source">Граница страны: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. Координаты: <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>, ориентиры районов.</p>
+      </aside>
+      <section class="itinerary" aria-labelledby="itinerary-heading">
+        <div class="section-heading"><h2 id="itinerary-heading">По дням</h2><span id="plan-status" class="helper">Маршрут ещё не составлен</span></div>
+        <p id="empty-itinerary" class="empty-itinerary">Добавьте ваши даты и хотя бы один интерес. Здесь появится каждый день поездки.</p>
+        <div id="coverage" class="coverage" hidden></div>
+        <div id="day-list" class="day-list"></div>
+        <div id="plan-warnings" class="plan-warnings" hidden></div>
+      </section>
+      <section class="notes-panel" aria-labelledby="notes-heading">
+        <div><h2 id="notes-heading">Добавим ваши пожелания</h2><p>Что хочется успеть, с кем вы едете и какой отдых предпочитаете?</p></div>
+        <div class="notes-form">
+          <label for="trip-notes">Подробности поездки<textarea id="trip-notes" rows="4" placeholder="Например: едем вдвоём, хотим больше природы, пару свободных дней у моря и поменьше ранних подъёмов."></textarea></label>
+          <div class="notes-actions"><button class="button button-quiet" id="copy-route" type="button" disabled>Скопировать план</button><button class="text-button" id="download-route" type="button" disabled>Скачать текст</button></div>
+          <p id="copy-status" class="helper" aria-live="polite">Пока можно скопировать план для обсуждения с организатором. Ничего не отправляется автоматически.</p>
+          <div id="copy-fallback" hidden><label for="copy-text">Текст для ручного копирования<textarea id="copy-text" rows="8" readonly></textarea></label></div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><p>Предварительный маршрут. Конкретные программы, доступность и условия уточняются с организатором.</p><a href="#trip-form">Изменить интересы</a></footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

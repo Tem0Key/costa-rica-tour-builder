@@ -1,0 +1,65 @@
+{
+  "id": "costa-rica-9-days",
+  "title": "Коста-Рика",
+  "subtitle": "9 дней · от вулканов к двум океанам",
+  "description": "Маршрут через центральные вулканы, облачный лес Монтеверде и пляжи двух побережий — от Сан-Хосе до диких джунглей полуострова Оса.",
+  "stats": [
+    {
+      "value": "9",
+      "label": "дней"
+    },
+    {
+      "value": "7",
+      "label": "остановок"
+    },
+    {
+      "value": "2",
+      "label": "океана"
+    }
+  ],
+  "days": [
+    {
+      "dayLabel": "День 1",
+      "title": "San José",
+      "subtitle": "Teatro Nacional и центр",
+      "placeId": "san-jose"
+    },
+    {
+      "dayLabel": "День 2",
+      "title": "Cartago · Irazú",
+      "subtitle": "Базилика и кратер вулкана",
+      "placeId": "irazu"
+    },
+    {
+      "dayLabel": "Дни 3–4",
+      "title": "Arenal",
+      "subtitle": "Вулкан и термальные реки",
+      "placeId": "arenal"
+    },
+    {
+      "dayLabel": "День 5",
+      "title": "Monteverde",
+      "subtitle": "Облачный лес, мосты",
+      "placeId": "monteverde"
+    },
+    {
+      "dayLabel": "Дни 6–7",
+      "title": "Tamarindo",
+      "subtitle": "Пляжи Гуанакасте",
+      "placeId": "tamarindo"
+    },
+    {
+      "dayLabel": "День 8",
+      "title": "Manuel Antonio",
+      "subtitle": "Нацпарк у океана",
+      "placeId": "manuel-antonio"
+    },
+    {
+      "dayLabel": "День 9",
+      "title": "Corcovado",
+      "subtitle": "Джунгли полуострова Оса",
+      "placeId": "corcovado"
+    }
+  ],
+  "cta": "Забронировать маршрут"
+}

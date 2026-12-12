@@ -1,0 +1,39 @@
+.compass-trip-dates {
+  width: 100%;
+  min-width: 0;
+}
+
+.compass-trip-dates compass-date-picker {
+  display: block;
+  width: 100%;
+  --cdp-a: var(--accent, #e7f5d6);
+  --cdp-b: var(--leaf, #89dba3);
+  --cdp-bg: rgba(8, 31, 48, 0.64);
+  --cdp-surface: rgba(14, 48, 70, 0.86);
+  --cdp-surface-active: rgba(27, 72, 97, 0.92);
+  --cdp-border: rgba(221, 241, 250, 0.2);
+  --cdp-line: rgba(221, 241, 250, 0.24);
+  --cdp-text: #edf6f8;
+  --cdp-muted: #bbd1dc;
+  --cdp-tick: #7d9dab;
+  --cdp-weekend: #d6b799;
+  --cdp-radius: 12px;
+  --cdp-font: 'Manrope', system-ui, sans-serif;
+  --cdp-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --cdp-display: 'Manrope', system-ui, sans-serif;
+}
+
+.compass-journey-caption {
+  margin: 0 0 13px;
+  color: var(--ink-soft, #d5e6ed);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.compass-controls-hint,
+.compass-loading {
+  margin: 12px 0 0;
+  color: var(--ink-muted, #bbd1dc);
+  font-size: 12px;
+  line-height: 1.6;
+}

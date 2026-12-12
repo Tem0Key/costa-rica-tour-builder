@@ -1,0 +1,220 @@
+{
+  "places": [
+    {
+      "id": "rincon-de-la-vieja",
+      "name": "Rincón de la Vieja",
+      "lat": 10.83,
+      "lon": -85.32,
+      "stopNumber": null,
+      "onRoute": false,
+      "pin": {
+        "x": 229.2,
+        "y": 138.9
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 30
+      }
+    },
+    {
+      "id": "arenal",
+      "name": "Arenal",
+      "lat": 10.463,
+      "lon": -84.703,
+      "stopNumber": "03",
+      "onRoute": true,
+      "pin": {
+        "x": 388.1,
+        "y": 217.3
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 62
+      },
+      "figure": {
+        "image": "assets/animals/toucan.webp",
+        "alt": "Тукан у вулкана Ареналь",
+        "x": 400,
+        "y": 168,
+        "height": 62
+      }
+    },
+    {
+      "id": "monteverde",
+      "name": "Monteverde",
+      "lat": 10.3,
+      "lon": -84.8,
+      "stopNumber": "04",
+      "onRoute": true,
+      "pin": {
+        "x": 363.1,
+        "y": 252.0
+      },
+      "label": {
+        "direction": "down",
+        "stemLength": 30
+      },
+      "figure": {
+        "image": "assets/animals/quetzal.webp",
+        "alt": "Кетцаль в облачном лесу Монтеверде",
+        "x": 300,
+        "y": 190,
+        "height": 78
+      }
+    },
+    {
+      "id": "tamarindo",
+      "name": "Tamarindo",
+      "lat": 10.3,
+      "lon": -85.8,
+      "stopNumber": "05",
+      "onRoute": true,
+      "pin": {
+        "x": 105.5,
+        "y": 264.1
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 40
+      },
+      "figure": {
+        "image": "assets/animals/howler.webp",
+        "alt": "Ревун в Гуанакасте",
+        "x": 170,
+        "y": 176,
+        "height": 70
+      }
+    },
+    {
+      "id": "san-jose",
+      "name": "San José",
+      "lat": 9.933,
+      "lon": -84.08,
+      "stopNumber": "01",
+      "onRoute": true,
+      "pin": {
+        "x": 548.6,
+        "y": 333.7
+      },
+      "label": {
+        "direction": "down",
+        "stemLength": 34
+      }
+    },
+    {
+      "id": "manuel-antonio",
+      "name": "Manuel Antonio",
+      "lat": 9.4,
+      "lon": -84.14,
+      "stopNumber": "06",
+      "onRoute": true,
+      "pin": {
+        "x": 533.1,
+        "y": 438.1
+      },
+      "label": {
+        "direction": "down",
+        "stemLength": 34
+      },
+      "figure": {
+        "image": "assets/animals/capuchin.webp",
+        "alt": "Капуцин в Мануэль-Антонио",
+        "x": 566,
+        "y": 382,
+        "height": 66
+      }
+    },
+    {
+      "id": "irazu",
+      "name": "Irazú",
+      "lat": 9.979,
+      "lon": -83.852,
+      "stopNumber": "02",
+      "onRoute": true,
+      "pin": {
+        "x": 607.3,
+        "y": 289.5
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 46
+      },
+      "figure": {
+        "image": "assets/animals/flowers.webp",
+        "alt": "Геликонии и орхидеи у вулкана Ирасу",
+        "x": 625,
+        "y": 284,
+        "height": 52
+      }
+    },
+    {
+      "id": "tortuguero",
+      "name": "Tortuguero",
+      "lat": 10.54,
+      "lon": -83.52,
+      "stopNumber": null,
+      "onRoute": false,
+      "pin": {
+        "x": 692.8,
+        "y": 217.7
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 30
+      },
+      "figure": {
+        "image": "assets/animals/turtle.webp",
+        "alt": "Зелёная морская черепаха в Тортугеро",
+        "x": 705,
+        "y": 222,
+        "height": 40
+      }
+    },
+    {
+      "id": "cahuita",
+      "name": "Cahuita",
+      "lat": 9.737,
+      "lon": -82.85,
+      "stopNumber": null,
+      "onRoute": false,
+      "pin": {
+        "x": 865.4,
+        "y": 373.0
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 30
+      },
+      "figure": {
+        "image": "assets/animals/sloth.webp",
+        "alt": "Ленивец в Кауите",
+        "x": 820,
+        "y": 385,
+        "height": 64
+      }
+    },
+    {
+      "id": "corcovado",
+      "name": "Corcovado",
+      "lat": 8.54,
+      "lon": -83.58,
+      "stopNumber": "07",
+      "onRoute": true,
+      "pin": {
+        "x": 677.4,
+        "y": 601.1
+      },
+      "label": {
+        "direction": "up",
+        "stemLength": 40
+      },
+      "figure": {
+        "image": "assets/animals/macaw.webp",
+        "alt": "Красный ара в Корковадо",
+        "x": 700,
+        "y": 585,
+        "height": 80
+      }
+    }
+  ]
+}

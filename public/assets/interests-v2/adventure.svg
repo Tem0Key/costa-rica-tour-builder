@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Приключения — зиплайн</title>
+  <ellipse cx="129" cy="229" rx="103" ry="10" fill="#061d2c" fill-opacity=".28"/>
+  <path d="M20 56 236 23" stroke="#cfe9de" stroke-width="5" stroke-linecap="round"/>
+  <path d="m110 44 29-4" stroke="#648a8d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="114" cy="43" r="9" fill="#ffc56e" stroke="#173e4b" stroke-width="4"/>
+  <circle cx="135" cy="40" r="9" fill="#ffc56e" stroke="#173e4b" stroke-width="4"/>
+  <path d="m116 48 8 35 14-39" stroke="#f47f60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m124 81 4 37" stroke="#cfe9de" stroke-width="5"/>
+  <path d="m118 135-17-23 15-27m28 41 8-25-12-24" stroke="#ffd3a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="100" r="16" fill="#ffd3a4"/>
+  <path d="M116 99c-5-25 33-31 37-7l1 9-38 3Z" fill="#ffc56e"/>
+  <path d="m126 85 3 13" stroke="#fff2d9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 127c6-7 18-10 28-3l14 35-35 17-18-29Z" fill="#f47f60"/>
+  <path d="m120 127 14 27 18-7" stroke="#c55a49" stroke-width="5"/>
+  <path d="m123 171 30 19 36-17m-63-16 40 13 24-31" stroke="#385d69" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m186 171 13 5m-7-40 10 4" stroke="#fff2d9" stroke-width="10" stroke-linecap="round"/>
+  <path d="m112 148 14 16 29-14" stroke="#e7f5d6" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m130 164-6-45" stroke="#ffc56e" stroke-width="5"/>
+  <path d="M24 222V96m0 39-14-18m14 40 18-21" stroke="#a17e57" stroke-width="7" stroke-linecap="round"/>
+  <path d="m24 79 22 34H34l20 32H-1l16-31H3Z" fill="#81d9a2"/>
+  <path d="M224 222v-92m0 32-15-18m15 35 16-14" stroke="#a17e57" stroke-width="7" stroke-linecap="round"/>
+  <path d="m223 109 22 34h-10l20 34h-62l19-34h-11Z" fill="#57ab82"/>
+  <path d="m40 209 34-8m-15 20 35-8m-10-25 24-6" stroke="#67d8de" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+</svg>

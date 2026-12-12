@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Вулкан</title>
+  <defs>
+    <linearGradient id="mountain" x1="127" y1="78" x2="127" y2="219" gradientUnits="userSpaceOnUse"><stop stop-color="#fca76c"/><stop offset="1" stop-color="#a55548"/></linearGradient>
+    <linearGradient id="lava" x1="128" y1="93" x2="144" y2="185" gradientUnits="userSpaceOnUse"><stop stop-color="#fff2b2"/><stop offset="1" stop-color="#f47f60"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="224" rx="106" ry="13" fill="#061d2c" fill-opacity=".28"/>
+  <path d="M81 69c-13-5-14-19-3-26-3-12 8-23 20-18 5-14 24-16 32-3 14-9 31 1 30 14 15 2 19 17 9 27 9 12 2 26-13 27H99c-12 0-21-9-18-21Z" fill="#e7f5d6" fill-opacity=".95"/>
+  <path d="M106 82c-13-12-4-27 10-27 0-12 17-17 25-6 13-2 21 11 15 22l-10 16Z" fill="#fff2d9"/>
+  <path d="m91 96 34-8 37 12 27 59 45 51c5 6 2 14-7 14H30c-8 0-11-8-5-14l44-51Z" fill="url(#mountain)"/>
+  <path d="m125 88-14 45-18 38-15 49H32l43-62 16-62Z" fill="#ca7753"/>
+  <path d="m145 93 6 43 24 36 12 48h40l-44-62-21-58Z" fill="#824a45"/>
+  <ellipse cx="126" cy="99" rx="36" ry="14" fill="#663f3e"/>
+  <ellipse cx="126" cy="98" rx="26" ry="8" fill="#f47f60"/>
+  <ellipse cx="126" cy="96" rx="16" ry="4" fill="#fff2b2"/>
+  <path d="M104 105c5 17 16 19 18 35 1 11 13 14 14 27 2 12 9 15 11 28" stroke="url(#lava)" stroke-width="12" stroke-linecap="round"/>
+  <path d="m142 112 5 22 13 13" stroke="#f47f60" stroke-width="7" stroke-linecap="round"/>
+  <path d="m81 150-11 28m89 7 7 18M63 194l-8 11" stroke="#fff2d9" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 218c15-20 35-20 48 0m111 0c9-16 29-19 45 0" fill="#81d9a2"/>
+  <path d="m211 212 4-13 9 14m-174 2 4-16 10 16" fill="#559c7a"/>
+  <circle cx="179" cy="63" r="4" fill="#ffc56e"/>
+  <circle cx="190" cy="83" r="2.5" fill="#ffc56e"/>
+</svg>

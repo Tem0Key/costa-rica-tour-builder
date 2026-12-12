@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Океан и водные занятия</title>
+  <defs><linearGradient id="wave" x1="109" y1="59" x2="109" y2="223" gradientUnits="userSpaceOnUse"><stop stop-color="#8be7df"/><stop offset=".55" stop-color="#3eb5c1"/><stop offset="1" stop-color="#22718c"/></linearGradient></defs>
+  <ellipse cx="128" cy="225" rx="108" ry="12" fill="#061d2c" fill-opacity=".28"/>
+  <path d="M23 206c6-39 33-50 47-85 12-33 24-58 58-66 44-11 83 18 91 52-21-19-46-20-59-6-14 16-10 35 2 48 14 17 30 28 68 31l5 34-47 14H42Z" fill="url(#wave)"/>
+  <path d="M75 137c4-37 21-66 51-74 32-9 64 8 78 31-23-11-48-8-60 7-20 24-10 49 10 65-43-6-62-23-58-47-10 4-15 10-21 18Z" fill="#67d8de"/>
+  <path d="M77 116c8-31 23-48 50-55 31-8 64 8 78 32-22-12-46-9-59 6" stroke="#e9fff1" stroke-width="12" stroke-linecap="round"/>
+  <path d="M150 102c-13 16-10 37 3 49" stroke="#c9f7e5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M43 188c24-8 44-7 67 3m-77 14c35-7 75 12 108 7m-3-27c33 16 60 14 84 8" stroke="#b6eee2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M170 211c-4-27 13-83 40-108 16 32 8 88-13 118Z" fill="#ffc56e"/>
+  <path d="M192 220c17-38 22-73 18-112" stroke="#fff2d9" stroke-width="5" stroke-linecap="round"/>
+  <path d="m172 187 34 12-4 10-30-10Z" fill="#f47f60"/>
+  <path d="M54 77c-8-12-8-21-1-32 10 10 13 22 1 32Z" fill="#a0e9e1"/>
+  <path d="M32 108c-7-8-5-16 2-22 7 10 7 16-2 22Z" fill="#67d8de"/>
+  <circle cx="77" cy="46" r="5" fill="#e7f5d6"/>
+  <circle cx="228" cy="152" r="4" fill="#b6eee2"/>
+  <path d="M108 39c10-7 18-8 28-6" stroke="#81d9a2" stroke-width="4" stroke-linecap="round"/>
+</svg>

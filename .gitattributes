@@ -1,0 +1,8 @@
+* text=auto eol=lf
+public/integrations/*.js -text
+integration-handoff/** -text
+design-handoff/** -text
+*.png binary
+*.webp binary
+*.ttf binary
+*.zip binary
