@@ -1,0 +1,29 @@
+name: Deslop architecture audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out application
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Run pinned Deslop audit
+        run: python3 scripts/run_deslop_audit.py --output "$RUNNER_TEMP/deslop-report"
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deslop-architecture-report
+          path: ${{ runner.temp }}/deslop-report/
+          if-no-files-found: error
+          retention-days: 14
