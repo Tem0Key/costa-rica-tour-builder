@@ -7,7 +7,8 @@ import { StandardRequestForm } from './components/StandardRequestForm';
 import { SiteNavigation, StandardDatesPage } from './components/SitePages';
 import { ContinuousHome } from './components/ContinuousHome';
 import type { HomeScene } from './components/ContinuousHome';
-import { INTRO_IMAGES, STANDARD_TOURS } from './content/tours';
+import { HOME_PHOTOS } from './content/homePhotos';
+import { STANDARD_TOURS } from './content/tours';
 import { parseSiteRoute, routeTitle } from './domain/siteNavigation';
 import { useTourCamera } from './hooks/useTourCamera';
 import { usePageTheme } from './hooks/usePageTheme';
@@ -130,7 +131,13 @@ export default function App() {
         )}
         {content}
       </div>
-      {introActive && <SiteIntro images={INTRO_IMAGES} onDone={() => setShowIntro(false)} />}
+      {introActive && (
+        <SiteIntro
+          images={HOME_PHOTOS.strips}
+          preload={HOME_PHOTOS}
+          onDone={() => setShowIntro(false)}
+        />
+      )}
     </>
   );
 }

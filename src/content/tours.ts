@@ -71,17 +71,6 @@ const PHOTOS = {
   },
 };
 
-export const INTRO_IMAGES = [
-  PHOTOS.volcano.image,
-  PHOTOS.forest.image,
-  PHOTOS.beach.image,
-  PHOTOS.wildlife.image,
-  PHOTOS.coffee.image,
-  PHOTOS.thermal.image,
-  PHOTOS.bridge.image,
-  PHOTOS.ocean.image,
-];
-
 export const TRIP_STYLES: readonly TripStyleData[] = [
   {
     id: 'calm',

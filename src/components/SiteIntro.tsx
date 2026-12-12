@@ -1,16 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import type { IntroElement } from '../integrations/navigation-types';
+import {
+  bindIntroLoading,
+  warmRemainingPhotos,
+  type IntroPhotos,
+  type IntroTimeline,
+} from '../integrations/introLoading';
 import '../styles/navigation-widgets.css';
 
 export interface SiteIntroProps {
   images: readonly string[];
+  preload?: IntroPhotos;
   onDone?: () => void;
 }
 
 // Native once storage also survives full reloads. This fallback covers denied storage in this SPA.
 let introPresented = false;
 
-interface ManagedIntroElement extends IntroElement {
+interface ManagedIntroElement extends IntroTimeline {
   finish(silent: boolean): void;
 }
 
@@ -23,9 +29,9 @@ function alreadySeen() {
   }
 }
 
-export function SiteIntro({ images, onDone }: SiteIntroProps) {
+export function SiteIntro({ images, preload, onDone }: SiteIntroProps) {
   const mount = useRef<HTMLDivElement>(null);
-  const content = useRef(images);
+  const content = useRef({ images, preload });
   const callback = useRef(onDone);
   const skipLoading = useRef<() => void>(() => {});
   const [status, setStatus] = useState<'loading' | 'playing' | 'revealed'>(() =>
@@ -33,15 +39,16 @@ export function SiteIntro({ images, onDone }: SiteIntroProps) {
   );
 
   useEffect(() => {
-    content.current = images;
+    content.current = { images, preload };
     callback.current = onDone;
-  }, [images, onDone]);
+  }, [images, preload, onDone]);
 
   useEffect(() => {
     const container = mount.current;
     if (!container) return;
     let active = true;
     let node: ManagedIntroElement | null = null;
+    let releaseLoading: (() => void) | undefined;
     let ended = false;
     let notified = false;
     const previousFocus = document.activeElement;
@@ -66,7 +73,9 @@ export function SiteIntro({ images, onDone }: SiteIntroProps) {
     };
     const done = () => notify();
     const reveal = () => {
-      if (active) setStatus('revealed');
+      if (!active) return;
+      setStatus('revealed');
+      if (content.current.preload) warmRemainingPhotos(content.current.preload.later);
     };
     skipLoading.current = notify;
 
@@ -85,7 +94,7 @@ export function SiteIntro({ images, onDone }: SiteIntroProps) {
       .whenDefined('cr-intro')
       .then(() => {
         if (!active || notified || !container.isConnected) return;
-        if (alreadySeen() || !content.current.length) {
+        if (alreadySeen() || !content.current.images.length) {
           notify();
           return;
         }
@@ -93,23 +102,30 @@ export function SiteIntro({ images, onDone }: SiteIntroProps) {
         node.setAttribute('once', '');
         node.setAttribute('no-fonts', '');
         node.setAttribute('tagline', 'Почувствуйте жизнь в чистом виде');
-        node.setAttribute('logo', 'КОСТА-РИКА');
+        node.setAttribute('logo', 'COSTA RICA');
         node.setAttribute('sub', 'PURA VIDA');
-        node.images = [...content.current];
+        node.images = [...content.current.images];
         const originalPlay = node.play.bind(node);
         const originalFinish = node.finish.bind(node);
         const originalSkip = node.skip.bind(node);
         node.play = () => {
-          if (active && node?.isConnected && !ended) return originalPlay();
+          if (!active || !node?.isConnected || ended) return;
+          const playing = originalPlay();
+          if (content.current.preload && !releaseLoading) {
+            releaseLoading = bindIntroLoading(node, content.current.preload);
+          }
+          return playing;
         };
         // Native finish may be scheduled after unmount; a later call must not unlock another dialog.
         node.finish = (silent) => {
           if (ended) return;
           ended = true;
+          releaseLoading?.();
           originalFinish(silent);
         };
         node.skip = () => {
           if (ended || !node) return;
+          releaseLoading?.();
           // Esc is available as soon as native connects, before its two-frame build starts.
           if (node.shadowRoot?.querySelector('.skip')) originalSkip();
           else node.finish(false);

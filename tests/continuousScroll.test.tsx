@@ -2,6 +2,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContinuousHome } from '../src/components/ContinuousHome';
 import type { HomeScene } from '../src/components/ContinuousHome';
+import { TRIP_STYLES } from '../src/content/tours';
+import { alignTourCards } from '../src/integrations/tourSelection';
 import type { TripStylesElement } from '../src/integrations/navigation-types';
 
 vi.mock('../src/components/SitePages', () => ({
@@ -38,16 +40,7 @@ function fixture(scene: HomeScene = 'tours') {
     />,
   );
   const widget = screen.getByTestId('styles') as TripStylesElement;
-  widget.tours = Array.from({ length: 5 }, (_, index) => ({
-    id: String(index),
-    label: '',
-    title: '',
-    text: '',
-    image: '',
-    pace: 0,
-    tags: [],
-    cta: '',
-  }));
+  widget.tours = [...TRIP_STYLES];
   widget.active = 0;
   const panel = view.container.querySelector<HTMLElement>('.continuous-home__tours')!;
   return { widget, panel, onNavigate };
@@ -59,7 +52,57 @@ function touch(target: HTMLElement, type: string, y: number) {
   fireEvent(target, event);
 }
 
+it('defers the book and its photos until the intro finishes without replacing the panel', () => {
+  const home = (introActive: boolean) => (
+    <ContinuousHome
+      scene="home"
+      active
+      introActive={introActive}
+      onNavigate={vi.fn()}
+      onChoose={vi.fn()}
+      onBookReadingChange={vi.fn()}
+    />
+  );
+  const view = render(home(true));
+  const panel = view.container.querySelector('[data-scene-panel="booklet"]');
+  expect(panel).toBeEmptyDOMElement();
+  view.rerender(home(false));
+  expect(panel).toContainElement(screen.getByText('Book'));
+});
+
 describe('scrolling through the tour selection', () => {
+  it('keeps the five desktop choices in catalogue order at both ends and every step between', () => {
+    const { widget, onNavigate } = fixture();
+    const row = document.createElement('div');
+    row.className = 'row';
+    Object.defineProperty(row, 'clientHeight', { value: 460 });
+    widget.attachShadow({ mode: 'open' }).append(row);
+    for (const tour of widget.tours) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.tourId = tour.id;
+      row.append(card);
+    }
+    const visualOrder = () =>
+      [...row.querySelectorAll<HTMLElement>('.card')]
+        .sort((a, b) => Number(a.style.order) - Number(b.style.order))
+        .map((card) => card.dataset.tourId);
+    const catalogue = ['calm', 'balanced', 'active', 'custom', 'booklet'];
+    alignTourCards(widget);
+    expect(visualOrder()).toEqual(catalogue);
+    const browse = (deltaX: number, steps: number[]) => {
+      for (const index of steps) {
+        inputTime += 700;
+        fireEvent.wheel(widget, { deltaX });
+        expect(widget.active).toBe(index);
+        expect(visualOrder()).toEqual(catalogue);
+        expect(onNavigate).not.toHaveBeenCalled();
+      }
+    };
+    browse(100, [1, 2, 3, 4, 4]);
+    browse(-100, [3, 2, 1, 0, 0]);
+  });
+
   it('advances from both the panel margins and the cards, and consumes inertia at the end', () => {
     const { widget, panel, onNavigate } = fixture();
     for (let index = 1; index <= 4; index++) {

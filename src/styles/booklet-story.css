@@ -77,6 +77,10 @@
   height: 100svh;
 }
 
+.face[data-ch] {
+  background: linear-gradient(155deg, #87a8a1, #477260 60%, #25473f);
+}
+
 .hero img,
 .face .ph {
   object-position: var(--booklet-photo-position, 50% 50%);

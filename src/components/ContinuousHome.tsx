@@ -216,7 +216,13 @@ export function ContinuousHome({
           if (node) node.inert = inert('booklet');
         }}
       >
-        <BookletHome active={active && scene === 'booklet'} embedded onReadingChange={setReading} />
+        {!introActive && (
+          <BookletHome
+            active={active && scene === 'booklet'}
+            embedded
+            onReadingChange={setReading}
+          />
+        )}
       </div>
       <a
         className="journey-photo-credit continuous-home__credit"

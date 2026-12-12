@@ -30,6 +30,7 @@
 }
 .row .card {
   max-height: var(--tour-room);
+  background: linear-gradient(155deg, #97b9ba, #487768 60%, #204e46);
 }
 .card .shade {
   background: linear-gradient(

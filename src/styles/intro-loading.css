@@ -1,0 +1,54 @@
+.logo b {
+  white-space: nowrap;
+}
+.logo i {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1em;
+  color: #40594b;
+  letter-spacing: 0.36em;
+  font-size: clamp(11px, 1vw, 13px);
+  margin-right: 0;
+}
+.intro-progress {
+  min-width: 4.5ch;
+  font-size: 1.12em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ci-ink);
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+.strip .card {
+  --preview: var(--preview-1, linear-gradient(155deg, #adc7bc, #597c65 55%, #244d46));
+  background: var(--preview) center / cover;
+}
+.strip .card:nth-child(3n + 2) {
+  background-image: var(--preview-2, var(--preview));
+}
+.strip .card:nth-child(3n) {
+  background-image: var(--preview-3, var(--preview));
+}
+.strip img {
+  opacity: 0;
+}
+.strip img.ready {
+  opacity: 1;
+  transition: opacity 260ms ease-out;
+}
+@media (max-width: 660px) {
+  /* The two film strips pass behind the type on narrow screens. */
+  .layer {
+    mask-image: linear-gradient(
+      #000 calc(50% - 128px),
+      rgb(0 0 0 / 12%) calc(50% - 32px),
+      rgb(0 0 0 / 12%) calc(50% + 32px),
+      #000 calc(50% + 128px)
+    );
+  }
+}
+@media (max-width: 359px) {
+  .logo b {
+    font-size: 8vw;
+  }
+}
