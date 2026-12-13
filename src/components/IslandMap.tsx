@@ -133,15 +133,6 @@ export function IslandMap({
             viewBox="0 0 1080 900"
             aria-hidden="true"
           >
-            <defs>
-              <filter id="island-route-glow" x="-35%" y="-35%" width="170%" height="170%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
             <path className="island-route-ghost" d={geometry.pathD} />
             <path className="island-route-line" d={geometry.pathD} ref={pathRef} />
             {visiblePlaces

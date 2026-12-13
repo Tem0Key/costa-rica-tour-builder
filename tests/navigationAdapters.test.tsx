@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TripStyles } from '../src/components/TripStyles';
 import { ReadyTourPage } from '../src/components/ReadyTourPage';
 import { SiteIntro } from '../src/components/SiteIntro';
+import { TRIP_STYLES } from '../src/content/tours';
 import type {
   IntroElement,
   ReadyTourElement,
@@ -18,6 +19,10 @@ class FixtureStyles extends HTMLElement implements TripStylesElement {
   writes = 0;
   disconnected = false;
   snapshot: { tours: string[]; noFonts: boolean } | null = null;
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
   get tours() {
     return this.data;
   }
@@ -25,6 +30,18 @@ class FixtureStyles extends HTMLElement implements TripStylesElement {
     this.data = value;
     this.writes += 1;
     this.active = 0;
+    const cards = value.map((tour) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="top"><span class="lbl"></span><button class="btn"></button></div><div class="short"></div><div class="full"><h3></h3></div>';
+      card.querySelector('.lbl')!.textContent = tour.label;
+      card.querySelector('.short')!.textContent = tour.title + '.';
+      card.querySelector('h3')!.textContent = tour.title + '.';
+      return card;
+    });
+    this.shadowRoot!.querySelectorAll('.card').forEach((card) => card.remove());
+    this.shadowRoot!.append(...cards);
   }
   connectedCallback() {
     this.snapshot = {
@@ -242,6 +259,21 @@ describe('navigation widget adapters', () => {
     expect(view.container.querySelector('trip-styles')).toBe(node);
     expect(node.active).toBe(1);
     expect(node.writes).toBe(1);
+  });
+
+  it('keeps the invitation on folded cards and names the trip once on expanded cards', async () => {
+    const view = render(<TripStyles tours={TRIP_STYLES} onChoose={vi.fn()} />);
+    const node = await native<FixtureStyles>(view.container, 'trip-styles');
+    const cards = node.shadowRoot!.querySelectorAll('.card');
+    expect(cards).toHaveLength(5);
+    cards.forEach((card, index) => {
+      const { title, label } = TRIP_STYLES[index];
+      expect(card.querySelector('.short')?.textContent).toBe(title + '.');
+      expect(card.querySelector('.full h3')?.textContent).toBe(label);
+      expect(card.querySelector('.top .lbl')).toBeNull();
+      expect(card.querySelector('.top .btn')).not.toBeNull();
+      expect(card).toHaveAttribute('aria-label', label + '. ' + title + '.');
+    });
   });
 
   it('uses the latest choose callback and only passes a known configured tour', async () => {

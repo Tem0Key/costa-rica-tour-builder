@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { bindCompassMotion } from '../integrations/compassMotion';
 import type {
   CompassDatePickerElement,
   CompassDateValue,
@@ -79,6 +80,7 @@ export function CompassTripDates({
     if (!element) return;
     let active = true;
     let attached = false;
+    let releaseMotion: (() => void) | undefined;
     const change = (event: Event) => {
       const value = readValue((event as CustomEvent<unknown>).detail);
       if (value) callbacks.current.onChange(value);
@@ -98,6 +100,7 @@ export function CompassTripDates({
       if (!active || !element.isConnected) return;
       element.addEventListener('change', change);
       element.addEventListener('confirm', confirm);
+      releaseMotion = bindCompassMotion(element);
       attached = true;
       setReady(true);
       // reset() emits no event. Read the actual native value, including its unset end.
@@ -106,6 +109,7 @@ export function CompassTripDates({
     });
     return () => {
       active = false;
+      releaseMotion?.();
       if (attached) {
         element.removeEventListener('change', change);
         element.removeEventListener('confirm', confirm);

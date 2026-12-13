@@ -22,7 +22,7 @@ export function SiteNavigation({
   return (
     <header
       hidden={hidden}
-      className={`journey-navigation${onPhoto || isPlan ? ' is-light' : ''}${isTour ? ' is-tour-overlay' : ''}`}
+      className={`journey-navigation${onPhoto ? ' is-light' : ''}${isPlan ? ' is-plan' : ''}${isTour ? ' is-tour-overlay' : ''}`}
     >
       <a className="journey-brand" href="#home" aria-label="Коста-Рика — главная">
         Коста-Рика <span>Pura Vida</span>

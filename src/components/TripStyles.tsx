@@ -25,6 +25,13 @@ function markCards(node: TripStylesElement, tours: readonly TripStyleData[]) {
     if (!tour) return;
     card.dataset.tourId = tour.id;
     card.dataset.kind = tour.kind ?? 'standard';
+    card.setAttribute('aria-label', `${tour.label}. ${tour.title}.`);
+    // Keep the native short invitation and its crossfade into the trip type.
+    const heading = card.querySelector('.full h3');
+    if (heading) {
+      heading.textContent = tour.label;
+      card.querySelector('.top .lbl')?.remove();
+    }
   });
 }
 

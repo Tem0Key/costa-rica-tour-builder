@@ -8,8 +8,8 @@ const backgrounds = {
   tour: '--tour-paper',
   dates: '--journey-paper',
   custom: '--journey-paper',
-  plan: '--bg-edge',
-  request: '--bg-edge',
+  plan: '--route-paper',
+  request: '--route-paper',
 } satisfies Record<SiteRoute['page'], string>;
 
 /** The browser toolbar and the exposed page edges must follow the visible scene. */

@@ -44,7 +44,18 @@
   text-decoration: underline;
 }
 .journey-navigation.is-light {
+  --accent: #f3eee3;
   color: #f3eee3;
+}
+.journey-navigation.is-plan::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -32px -6vw -24px;
+  pointer-events: none;
+  background: linear-gradient(var(--route-paper) 68%, transparent);
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(#000 72%, transparent);
 }
 .journey-navigation.is-tour-overlay {
   color: #253b31;

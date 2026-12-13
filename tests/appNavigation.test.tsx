@@ -152,9 +152,11 @@ it('matches the browser and page edges to each scene, including reading and clos
     navigate('#dates/calm');
     check('#f2efe8');
     navigate('#plan/calm/september');
-    check('#0a2438');
+    check('#ffffff');
+    expect(document.querySelector('.journey-navigation')).toHaveClass('is-plan');
     navigate('#request/calm/september');
-    check('#0a2438');
+    check('#ffffff');
+    expect(document.querySelector('.journey-navigation')).not.toHaveClass('is-light');
     view.unmount();
     expect(meta.content).toBe('#f2ecdf');
     expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('');

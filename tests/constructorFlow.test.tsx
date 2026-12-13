@@ -241,7 +241,7 @@ function expectSevenDayRoute(container: HTMLElement) {
 }
 
 describe('automatic constructor flow', () => {
-  it('keeps paper-colored page edges until the route opens and restores the theme on exit', () => {
+  it('switches from paper to white with the map and restores the theme on exit', () => {
     const palette = document.createElement('style');
     palette.textContent = readFileSync('src/styles/tokens.css', 'utf8');
     const meta = document.createElement('meta');
@@ -260,7 +260,7 @@ describe('automatic constructor flow', () => {
       expectPendingSevenDayPlan();
       expectTheme('#f2efe8');
       completeAnimation();
-      expectTheme('#0a2438');
+      expectTheme('#ffffff');
       unmount();
       expect(meta.content).toBe('#f2ecdf');
       expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('');

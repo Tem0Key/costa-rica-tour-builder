@@ -59,8 +59,8 @@
     rgb(5 16 20 / 84%)
   );
 }
-.row:not(.v) .card:not(.on) .lbl {
-  visibility: hidden;
+.card .top {
+  justify-content: flex-end;
 }
 .row:not(.v) .short {
   left: 50%;
@@ -71,12 +71,17 @@
   font-weight: 500;
 }
 .row.v .short {
-  bottom: 10px;
-  max-width: calc(100% - 32px);
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  max-width: calc(100% - 64px);
   font-size: clamp(16px, 4.6vw, 20px);
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.15;
 }
 .row.v .top {
-  top: 8px;
+  top: 22px;
 }
 .card .btn:focus-visible {
   outline: 2px solid white;
@@ -86,11 +91,12 @@
   color: rgb(255 255 255 / 76%);
 }
 .card .full {
+  container-type: inline-size;
   bottom: 28px;
   gap: 10px;
 }
 .card .full h3 {
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: min(9.5cqw, clamp(26px, 2.4vw, 34px));
   font-weight: 500;
   line-height: 1.1;
   text-wrap: balance;

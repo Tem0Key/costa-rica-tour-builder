@@ -68,12 +68,9 @@ textarea:focus-visible {
 }
 .experience {
   min-height: 100svh;
-  background: radial-gradient(
-    ellipse 70% 80% at 38% 45%,
-    var(--bg-center) 0%,
-    var(--bg-mid) 45%,
-    var(--bg-edge) 100%
-  );
+  background: var(--route-paper);
+  color: var(--ink);
+  color-scheme: light;
 }
 .site-header {
   height: 84px;
@@ -100,7 +97,7 @@ textarea:focus-visible {
   fill: var(--leaf);
 }
 .brand circle {
-  fill: var(--bg-edge);
+  fill: var(--route-paper);
 }
 .main-navigation {
   display: flex;
@@ -170,9 +167,9 @@ textarea:focus-visible {
   margin: 0 0 16px 6px;
 }
 .map-hero h1 {
-  font-size: clamp(64px, 7.78vw, 112px);
-  font-weight: 300;
-  line-height: 0.98;
+  font:
+    500 clamp(64px, 6.5vw, 100px) / 0.98 Georgia,
+    serif;
   letter-spacing: -0.03em;
   margin: 0;
 }
@@ -193,6 +190,10 @@ textarea:focus-visible {
   border-radius: var(--radius-pill);
   padding: 8px 14px;
   font-size: 13px;
+}
+.animation-control:enabled:hover {
+  border-color: var(--accent);
+  background: var(--active);
 }
 .map-controls > span {
   color: var(--ink-muted);
@@ -232,9 +233,10 @@ textarea:focus-visible {
   background: var(--accent);
 }
 .trip-panel h2 {
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.3;
+  font:
+    500 28px / 1.15 Georgia,
+    serif;
+  letter-spacing: -0.02em;
   margin: 0 0 10px;
 }
 .panel-description {
@@ -276,10 +278,6 @@ textarea:focus-visible {
 input[type='date'] {
   min-height: 44px;
   padding-inline: 8px;
-  color-scheme: dark;
-}
-select {
-  color-scheme: dark;
 }
 textarea {
   resize: vertical;
@@ -533,8 +531,9 @@ textarea {
   border-bottom: 1px solid var(--line);
 }
 .request-heading h2 {
-  font-size: 24px;
-  font-weight: 500;
+  font:
+    500 26px / 1.2 Georgia,
+    serif;
   margin: 0;
 }
 .request-heading button {
@@ -700,7 +699,6 @@ textarea {
     width: 100%;
     min-height: 0;
     padding: 14px 24px 36px;
-    background: linear-gradient(180deg, transparent, var(--bg-edge) 25%);
   }
   .panel-description {
     font-size: 15px;
