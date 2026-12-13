@@ -6,7 +6,6 @@ const backgrounds = {
   tours: '--journey-paper',
   booklet: '--journey-paper',
   tour: '--tour-paper',
-  dates: '--journey-paper',
   custom: '--journey-paper',
   plan: '--route-paper',
   request: '--route-paper',

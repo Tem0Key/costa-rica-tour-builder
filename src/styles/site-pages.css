@@ -158,8 +158,7 @@
 .journey-photo-credit:hover {
   text-decoration: underline;
 }
-.journey-selection,
-.journey-dates {
+.journey-selection {
   min-height: 100svh;
   background: var(--journey-paper);
   color: #25372e;
@@ -169,8 +168,7 @@
   margin: 0 auto 40px;
   max-width: 1120px;
 }
-.journey-section-heading h1,
-.journey-dates h1 {
+.journey-section-heading h1 {
   margin: 17px 0;
   font:
     500 clamp(38px, 4.5vw, 66px)/1.06 Georgia,
@@ -186,59 +184,6 @@
 .journey-selection > .trip-styles-widget {
   margin: 0 auto;
   max-width: 1120px;
-}
-.journey-back {
-  display: inline-block;
-  color: #385e48;
-  text-decoration: none;
-  font-size: 12px;
-  text-underline-offset: 4px;
-}
-.journey-back:hover {
-  text-decoration: underline;
-}
-.journey-dates {
-  padding-top: 150px;
-}
-.journey-back {
-  margin-bottom: 48px;
-}
-.journey-date-note {
-  max-width: 460px;
-  color: #687063;
-  font-size: 15px;
-  line-height: 1.8;
-}
-.journey-months {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  max-width: 900px;
-  margin: 42px 0 24px;
-}
-.journey-months a {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 30px 26px;
-  border: 1px solid #b8c2b0;
-  border-radius: 18px;
-  background: #e8e9df;
-  color: #274432;
-  text-decoration: none;
-  font:
-    500 28px Georgia,
-    serif;
-}
-.journey-months a:hover {
-  background: #dbe3d3;
-  border-color: #55725b;
-}
-.journey-date-caption {
-  max-width: 550px;
-  color: #73796e;
-  font-size: 11px;
-  line-height: 1.7;
 }
 .constructor-exit {
   margin-left: auto;
@@ -287,11 +232,5 @@
   }
   .journey-selection {
     padding-top: 105px;
-  }
-  .journey-months {
-    grid-template-columns: 1fr;
-  }
-  .journey-months a {
-    padding: 23px;
   }
 }

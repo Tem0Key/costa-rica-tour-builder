@@ -46,46 +46,12 @@ vi.mock('../src/components/ReadyTourPage', () => ({
   }) => (
     <main data-testid="ready-tour">
       <h1>{tour.label}</h1>
-      <button onClick={onConfirm}>Выбрать месяц</button>
+      <button onClick={onConfirm}>{tour.cta.button}</button>
       <button onClick={onBack}>Другой тур</button>
     </main>
   ),
 }));
-vi.mock('../src/components/StandardTripPlan', () => ({
-  StandardTripPlan: ({
-    tourId,
-    month,
-    onRequest,
-    onChangeMonth,
-  }: {
-    tourId: string;
-    month: string;
-    onRequest: () => void;
-    onChangeMonth: () => void;
-  }) => (
-    <main data-testid="standard-plan">
-      {tourId}:{month}
-      <button onClick={onRequest}>К пожеланиям</button>
-      <button onClick={onChangeMonth}>Другой месяц</button>
-    </main>
-  ),
-}));
-vi.mock('../src/components/StandardRequestForm', () => ({
-  StandardRequestForm: ({
-    tourId,
-    month,
-    onBack,
-  }: {
-    tourId: string;
-    month: string;
-    onBack: () => void;
-  }) => (
-    <main data-testid="standard-request">
-      {tourId}:{month}
-      <button onClick={onBack}>К карте</button>
-    </main>
-  ),
-}));
+vi.mock('../src/components/StandardRouteMap', () => ({ StandardRouteMap: () => null }));
 vi.mock('../src/TourConstructor', () => ({
   default: ({ onHome, onBrowseTours }: { onHome?: () => void; onBrowseTours?: () => void }) => (
     <main data-testid="custom-constructor">
@@ -150,7 +116,8 @@ it('matches the browser and page edges to each scene, including reading and clos
     navigate('#tour/calm');
     check('#f2ecdf');
     navigate('#dates/calm');
-    check('#f2efe8');
+    expect(window.location.hash).toBe('#plan/calm');
+    check('#ffffff');
     navigate('#plan/calm/september');
     check('#ffffff');
     expect(document.querySelector('.journey-navigation')).toHaveClass('is-plan');
@@ -194,39 +161,77 @@ it('opens tours from the single landing action and keeps book access in the head
 });
 
 it.each(['calm', 'balanced', 'active'])(
-  'preserves %s through tour, month, map, request and return links',
+  'opens the %s map before month selection and preserves the chosen month on return',
   async (tourId) => {
     window.history.replaceState(null, '', `/#tour/${tourId}`);
     render(<App />);
     expect(screen.queryByRole('button', { name: 'Skip intro' })).not.toBeInTheDocument();
     expect(screen.getByTestId('ready-tour')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Выбрать месяц' }));
-    await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Когда отправимся?' })).toBeInTheDocument(),
+    fireEvent.click(screen.getByRole('button', { name: 'Посмотреть маршрут' }));
+    const wishes = await screen.findByRole('button', { name: 'Добавить пожелания' });
+    expect(wishes).toBeDisabled();
+    fireEvent.click(wishes);
+    expect(window.location.hash).toBe(`#plan/${tourId}`);
+    const october = screen.getByRole('button', { name: 'Октябрь' });
+    fireEvent.click(october);
+    await waitFor(() => expect(wishes).toBeEnabled());
+    expect(window.location.hash).toBe(`#plan/${tourId}/october`);
+    fireEvent.click(wishes);
+    const back = await screen.findByRole('button', { name: 'К маршруту' });
+    expect(window.location.hash).toBe(`#request/${tourId}/october`);
+    expect(screen.getByText('Октябрь')).toBeInTheDocument();
+    fireEvent.click(back);
+    expect(await screen.findByRole('button', { name: 'Октябрь' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
     );
-    expect(
-      screen.getAllByRole('link').filter((link) => link.getAttribute('href')?.startsWith('#plan/')),
-    ).toHaveLength(3);
-    fireEvent.click(screen.getByRole('link', { name: /Октябрь/ }));
-    await waitFor(() =>
-      expect(screen.getByTestId('standard-plan')).toHaveTextContent(`${tourId}:october`),
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'К пожеланиям' }));
-    await waitFor(() =>
-      expect(screen.getByTestId('standard-request')).toHaveTextContent(`${tourId}:october`),
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'К карте' }));
-    await waitFor(() =>
-      expect(screen.getByTestId('standard-plan')).toHaveTextContent(`${tourId}:october`),
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Другой месяц' }));
-    await waitFor(() => expect(window.location.hash).toBe(`#dates/${tourId}`));
+    expect(window.location.hash).toBe(`#plan/${tourId}/october`);
     fireEvent.click(screen.getByRole('link', { name: '← К описанию тура' }));
     await waitFor(() => expect(screen.getByTestId('ready-tour')).toBeInTheDocument());
     fireEvent.click(screen.getByRole('button', { name: 'Другой тур' }));
     await waitFor(() => expect(window.location.hash).toBe('#tours'));
   },
 );
+
+it.each(['#dates/active', '#plan/active/toString', '#request/active', '#request/active/invalid'])(
+  'replaces %s with the monthless plan and keeps the current history entry',
+  (hash) => {
+    window.history.replaceState({ existing: true }, '', `/?preview=1${hash}`);
+    const length = window.history.length;
+    render(<App />);
+    expect(window.location.hash).toBe('#plan/active');
+    expect(window.location.search).toBe('?preview=1');
+    expect(window.history.length).toBe(length);
+    expect(window.history.state).toEqual({ existing: true });
+    expect(screen.getByRole('button', { name: 'Добавить пожелания' })).toBeDisabled();
+    expect(screen.getByRole('link', { name: /К описанию тура/ })).toHaveAttribute(
+      'href',
+      '#tour/active',
+    );
+  },
+);
+
+it('keeps keyboard focus and scroll position when changing month on the same plan', async () => {
+  navigate('#plan/balanced/september');
+  render(<App />);
+  const september = screen.getByRole('button', { name: 'Сентябрь' });
+  const november = screen.getByRole('button', { name: 'Ноябрь' });
+  const stage = screen.getByRole('button', { name: /^Этап 2 / });
+  fireEvent.click(stage);
+  expect(stage).toHaveAttribute('aria-pressed', 'true');
+  expect(september).toHaveAttribute('aria-pressed', 'true');
+  vi.mocked(window.scrollTo).mockClear();
+  fireEvent.click(screen.getByRole('button', { name: 'Изменить месяц' }));
+  expect(september).toHaveFocus();
+  november.focus();
+  fireEvent.click(november);
+  await waitFor(() => expect(november).toHaveAttribute('aria-pressed', 'true'));
+  expect(november).toHaveFocus();
+  expect(september).toHaveAttribute('aria-pressed', 'false');
+  expect(stage).toHaveAttribute('aria-pressed', 'true');
+  expect(window.location.hash).toBe('#plan/balanced/november');
+  expect(window.scrollTo).not.toHaveBeenCalled();
+});
 
 it('the fourth card goes to the existing planet constructor and returns to selection', async () => {
   navigate('#tours');
@@ -275,18 +280,19 @@ it('supports direct reload of a standard plan and guards invalid tour IDs or mis
     tourId: 'calm',
     month: 'september',
   });
-  expect(parseSiteRoute('#plan/balanced')).toEqual({ page: 'dates', tourId: 'balanced' });
-  expect(parseSiteRoute('#plan/active/toString')).toEqual({ page: 'dates', tourId: 'active' });
+  expect(parseSiteRoute('#dates/active')).toEqual({ page: 'plan', tourId: 'active' });
+  expect(parseSiteRoute('#plan/balanced')).toEqual({ page: 'plan', tourId: 'balanced' });
+  expect(parseSiteRoute('#plan/active/toString')).toEqual({ page: 'plan', tourId: 'active' });
   expect(parseSiteRoute('#tour/does-not-exist')).toEqual({ page: 'tours' });
   navigate('#plan/active/november');
   render(<App />);
-  expect(screen.getByTestId('standard-plan')).toHaveTextContent('active:november');
+  expect(screen.getByRole('button', { name: 'Ноябрь' })).toHaveAttribute('aria-pressed', 'true');
   navigate('#request/active/november');
-  expect(screen.getByTestId('standard-request')).toHaveTextContent('active:november');
+  expect(screen.getByText('Активный · Ноябрь')).toBeInTheDocument();
   navigate('#booklet');
   expect(screen.getByTestId('booklet-home')).toBeInTheDocument();
   navigate('#plan/active/november');
-  expect(screen.getByTestId('standard-plan')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Добавить пожелания' })).toBeEnabled();
 });
 
 it('scrolls the persistent home into five choices and opens the book from the fifth card', async () => {

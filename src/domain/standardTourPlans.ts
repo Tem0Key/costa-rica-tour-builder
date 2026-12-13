@@ -25,6 +25,13 @@ export interface StandardTourStage {
   placeIds: string[];
 }
 
+export interface StandardTourLeg {
+  from: string;
+  to: string;
+  mode: 'car';
+  hours?: number;
+}
+
 export interface StandardTourPlan {
   tourId: StandardTourId;
   label: string;
@@ -32,6 +39,26 @@ export interface StandardTourPlan {
   days: StandardTourStage[];
   places: MapPlace[];
   stopOrder: string[];
+  legs: StandardTourLeg[];
+}
+
+// Estimates for these directions only. See docs/24-STANDARD-LEGS.md.
+const DRIVE_HOURS: Partial<Record<string, number>> = {
+  'manuel-antonio/uvita': 1.5,
+  'uvita/arenal': 6,
+  'arenal/monteverde': 4,
+  'monteverde/manuel-antonio': 3.5,
+  'monteverde/sarapiqui': 4.5,
+};
+
+export function formatLegTime(hours?: number): string {
+  if (hours === undefined || !Number.isFinite(hours) || hours <= 0) return '';
+  const total = Math.round(hours * 60);
+  if (!total) return '';
+  const whole = Math.floor(total / 60);
+  const minutes = total % 60;
+  if (!whole) return `≈${minutes} мин`;
+  return minutes ? `≈${whole} ч ${minutes} мин` : `≈${whole} ч`;
 }
 
 type StageDraft = Omit<StandardTourStage, 'id' | 'dayNumber'>;
@@ -41,39 +68,39 @@ const EXAMPLE_STAGES: Record<StandardTourId, readonly StageDraft[]> = {
     {
       title: 'Остановиться у океана',
       region: 'Мануэль-Антонио и Кепос',
-      description: 'Побережье и зелень рядом: время для моря и неспешных прогулок.',
+      description: 'Пройти по тропе в тени деревьев и провести остаток дня у воды.',
       placeIds: ['manuel-antonio'],
     },
     {
       title: 'Оставить время для себя',
       region: 'Увита',
-      description: 'Ещё одна сторона тихоокеанского берега — без плотного списка занятий.',
+      description: 'Прогуляться по длинному пляжу или просто послушать прибой.',
       placeIds: ['uvita'],
     },
     {
       title: 'Тёплый вечер у вулкана',
       region: 'Ла-Фортуна и Ареналь',
-      description: 'Зелёные пейзажи и возможность обсудить отдых в термальных водах.',
+      description: 'После долгой дороги к Ареналю можно отдохнуть в горячих источниках.',
       placeIds: ['arenal'],
     },
   ],
   balanced: [
     {
-      title: 'Познакомиться с вулканической страной',
+      title: 'У подножия вулкана',
       region: 'Ла-Фортуна и Ареналь',
-      description: 'Виды на вулкан, лесные тропы и время для спокойного вечера.',
+      description: 'Пройти по лесной тропе с видом на Ареналь и провести вечер в Ла-Фортуне.',
       placeIds: ['arenal'],
     },
     {
       title: 'Увидеть лес с другой высоты',
       region: 'Монтеверде',
-      description: 'Облачный лес и наблюдения за природой в комфортном для вас темпе.',
+      description: 'В облачном лесу остановиться на подвесном мосту, чтобы рассмотреть кроны.',
       placeIds: ['monteverde'],
     },
     {
-      title: 'Завершить впечатления у моря',
+      title: 'Из леса к океану',
       region: 'Мануэль-Антонио и Кепос',
-      description: 'Сочетание тихоокеанского побережья, леса и отдыха.',
+      description: 'Понаблюдать за животными на тропе и спуститься к тихоокеанскому пляжу.',
       placeIds: ['manuel-antonio'],
     },
   ],
@@ -81,19 +108,19 @@ const EXAMPLE_STAGES: Record<StandardTourId, readonly StageDraft[]> = {
     {
       title: 'Почувствовать масштаб Ареналя',
       region: 'Ла-Фортуна и Ареналь',
-      description: 'Прогулки среди вулканических пейзажей и интерес к активному дню.',
+      description: 'Пройти по тропам у вулкана. Длину прогулки подберём под ваш темп.',
       placeIds: ['arenal'],
     },
     {
       title: 'Подняться к кронам',
       region: 'Монтеверде',
-      description: 'Лесные маршруты и впечатления на высоте; конкретные занятия выберем вместе.',
+      description: 'Пройти по подвесным мостам и увидеть облачный лес с высоты.',
       placeIds: ['monteverde'],
     },
     {
-      title: 'Добавить реку и движение',
+      title: 'Поймать течение',
       region: 'Сарапики',
-      description: 'Речной район как направление для обсуждения водных приключений.',
+      description: 'Для сплава подберём участок реки с учётом погоды и опыта группы.',
       placeIds: ['sarapiqui'],
     },
   ],
@@ -112,6 +139,10 @@ export function createStandardTourPlan(tourId: StandardTourId): StandardTourPlan
     dayNumber: index + 1,
   }));
   const stopOrder = days.flatMap((stage) => stage.placeIds);
+  const legs = stopOrder.slice(1).map<StandardTourLeg>((to, index) => {
+    const from = stopOrder[index];
+    return { from, to, mode: 'car', hours: DRIVE_HOURS[`${from}/${to}`] };
+  });
   return {
     tourId,
     label: STANDARD_PROFILE_LABELS[tourId],
@@ -119,6 +150,7 @@ export function createStandardTourPlan(tourId: StandardTourId): StandardTourPlan
     days,
     places: PLACES.filter((place) => stopOrder.includes(place.id)),
     stopOrder,
+    legs,
   };
 }
 

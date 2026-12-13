@@ -4,12 +4,12 @@ import { SiteIntro } from './components/SiteIntro';
 import { ReadyTourPage } from './components/ReadyTourPage';
 import { StandardTripPlan } from './components/StandardTripPlan';
 import { StandardRequestForm } from './components/StandardRequestForm';
-import { SiteNavigation, StandardDatesPage } from './components/SitePages';
+import { SiteNavigation } from './components/SitePages';
 import { ContinuousHome } from './components/ContinuousHome';
 import type { HomeScene } from './components/ContinuousHome';
 import { HOME_PHOTOS } from './content/homePhotos';
 import { STANDARD_TOURS } from './content/tours';
-import { parseSiteRoute, routeTitle } from './domain/siteNavigation';
+import { parseSiteRoute, routeTitle, standardPlanHash } from './domain/siteNavigation';
 import { useTourCamera } from './hooks/useTourCamera';
 import { usePageTheme } from './hooks/usePageTheme';
 
@@ -22,13 +22,14 @@ export default function App() {
   const [route, setRoute] = useState(currentRoute);
   const [showIntro, setShowIntro] = useState(() => currentRoute().page === 'home');
   const [bookReading, setBookReading] = useState(false);
-  const { view: camera, choose, ready, back, beforeRouteChange } = useTourCamera(go);
+  const { view: camera, choose, ready, back, beforeRouteChange, mapCamera } = useTourCamera(go);
   const introActive = showIntro && route.page === 'home';
   const sceneRoute = route.page === 'home' || route.page === 'tours' || route.page === 'booklet';
   const scene: HomeScene = sceneRoute ? (route.page as HomeScene) : 'tours';
   const tourId =
     route.page === 'tour' ? route.tourId : camera?.direction === 'return' ? camera.tourId : null;
-  const routeKey = JSON.stringify(route);
+  // Month changes update the URL in place without remounting or scrolling the plan.
+  const routeKey = route.page === 'plan' ? standardPlanHash(route.tourId) : JSON.stringify(route);
   const title = routeTitle(route);
   // The constructor changes its surface without changing the URL.
   usePageTheme(route.page === 'custom' ? null : route.page, introActive, bookReading);
@@ -44,6 +45,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update);
   }, [beforeRouteChange]);
   useEffect(() => {
+    if (route.page !== 'plan') return;
+    // Retire old #dates links and invalid months without adding a Back-button loop.
+    const hash = standardPlanHash(route.tourId, route.month);
+    if (window.location.hash !== hash) window.history.replaceState(window.history.state, '', hash);
+  }, [route]);
+  useEffect(() => {
     document.title = title;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [title, routeKey]);
@@ -55,16 +62,17 @@ export default function App() {
       case 'tours':
       case 'tour':
         return null;
-      case 'dates':
-        return <StandardDatesPage tourId={route.tourId} />;
       case 'plan':
         return (
           <StandardTripPlan
-            key={`${route.tourId}/${route.month}`}
+            key={route.tourId}
             tourId={route.tourId}
             month={route.month}
-            onChangeMonth={() => go(`dates/${route.tourId}`)}
-            onRequest={() => go(`request/${route.tourId}/${route.month}`)}
+            mapCamera={mapCamera}
+            onChangeMonth={(month) => go(standardPlanHash(route.tourId, month))}
+            onRequest={() => {
+              if (route.month) go(`request/${route.tourId}/${route.month}`);
+            }}
           />
         );
       case 'request':
@@ -73,7 +81,7 @@ export default function App() {
             key={`${route.tourId}/${route.month}`}
             tourId={route.tourId}
             month={route.month}
-            onBack={() => go(`plan/${route.tourId}/${route.month}`)}
+            onBack={() => go(standardPlanHash(route.tourId, route.month))}
           />
         );
       case 'custom':
@@ -125,7 +133,7 @@ export default function App() {
               returning={camera?.direction === 'return'}
               onReady={ready}
               onBack={() => back(tourId)}
-              onConfirm={() => go(`dates/${tourId}`)}
+              onConfirm={() => go(standardPlanHash(tourId))}
             />
           </div>
         )}

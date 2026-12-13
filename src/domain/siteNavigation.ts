@@ -1,6 +1,6 @@
 import { STANDARD_TOUR_IDS } from '../content/tours';
 import type { StandardTourId } from '../content/tours';
-import { MONTH_LABELS } from './standardTourPlans';
+import { isTravelMonth, STANDARD_PROFILE_LABELS } from './standardTourPlans';
 import type { TravelMonth } from './standardTourPlans';
 
 export type SiteRoute =
@@ -8,8 +8,9 @@ export type SiteRoute =
   | { page: 'booklet' }
   | { page: 'tours' }
   | { page: 'custom' }
-  | { page: 'tour' | 'dates'; tourId: StandardTourId }
-  | { page: 'plan' | 'request'; tourId: StandardTourId; month: TravelMonth };
+  | { page: 'tour'; tourId: StandardTourId }
+  | { page: 'plan'; tourId: StandardTourId; month?: TravelMonth }
+  | { page: 'request'; tourId: StandardTourId; month: TravelMonth };
 
 const constructorAnchors = new Set([
   'custom',
@@ -29,12 +30,15 @@ export function parseSiteRoute(hash: string): SiteRoute {
   if (['tour', 'dates', 'plan', 'request'].includes(page)) {
     if (!STANDARD_TOUR_IDS.includes(id as StandardTourId)) return { page: 'tours' };
     const tourId = id as StandardTourId;
-    if (page === 'tour' || page === 'dates') return { page, tourId };
-    if (!Object.prototype.hasOwnProperty.call(MONTH_LABELS, month))
-      return { page: 'dates', tourId };
-    return { page: page as 'plan' | 'request', tourId, month: month as TravelMonth };
+    if (page === 'tour') return { page, tourId };
+    if (page === 'dates' || !isTravelMonth(month)) return { page: 'plan', tourId };
+    return { page: page === 'request' ? 'request' : 'plan', tourId, month };
   }
   return { page: 'home' };
+}
+
+export function standardPlanHash(tourId: StandardTourId, month?: TravelMonth): string {
+  return `#plan/${tourId}${month ? `/${month}` : ''}`;
 }
 
 export function routeTitle(route: SiteRoute): string {
@@ -42,14 +46,11 @@ export function routeTitle(route: SiteRoute): string {
   if (route.page === 'custom') return 'Свой маршрут по Коста-Рике — Pura Vida';
   if (route.page === 'home') return 'Коста-Рика — путешествие в вашем ритме | Pura Vida';
   if (route.page === 'tours') return 'Выберите свой ритм поездки — Pura Vida';
-  const labels = { calm: 'Спокойный', balanced: 'Сбалансированный', active: 'Активный' };
   const context =
-    route.page === 'dates'
-      ? 'Месяц поездки'
-      : route.page === 'plan'
-        ? 'Пример маршрута'
-        : route.page === 'request'
-          ? 'Пожелания к поездке'
-          : 'Коста-Рика';
-  return `${labels[route.tourId]} тур · ${context} | Pura Vida`;
+    route.page === 'plan'
+      ? 'Пример маршрута'
+      : route.page === 'request'
+        ? 'Пожелания к поездке'
+        : 'Коста-Рика';
+  return `${STANDARD_PROFILE_LABELS[route.tourId]} тур · ${context} | Pura Vida`;
 }

@@ -1,7 +1,4 @@
-import { LANDING_PHOTO, STANDARD_TOURS, TRIP_STYLES } from '../content/tours';
-import type { StandardTourId } from '../content/tours';
-import { MONTH_LABELS } from '../domain/standardTourPlans';
-import type { TravelMonth } from '../domain/standardTourPlans';
+import { LANDING_PHOTO, TRIP_STYLES } from '../content/tours';
 import type { SiteRoute } from '../domain/siteNavigation';
 import type { TripStyleData, TourImageSource } from '../integrations/navigation-types';
 import { TripStyles } from './TripStyles';
@@ -45,9 +42,13 @@ export function SiteNavigation({
             <a href="#tours" aria-current={route.page === 'tours' ? 'page' : undefined}>
               Туры
             </a>
-            <a href="#booklet" aria-current={route.page === 'booklet' ? 'page' : undefined}>
-              Книжка
-            </a>
+            {route.page === 'plan' ? (
+              <a href={`#tour/${route.tourId}`}>← К описанию тура</a>
+            ) : (
+              <a href="#booklet" aria-current={route.page === 'booklet' ? 'page' : undefined}>
+                Книжка
+              </a>
+            )}
             <a href="#custom">Свой маршрут</a>
           </>
         )}
@@ -124,33 +125,6 @@ export function TourSelectionPage({
                 : `tour/${tour.id}`;
         }}
       />
-    </main>
-  );
-}
-
-export function StandardDatesPage({ tourId }: { tourId: StandardTourId }) {
-  const tour = STANDARD_TOURS[tourId];
-  return (
-    <main className="journey-dates">
-      <a className="journey-back" href={`#tour/${tourId}`}>
-        ← К описанию тура
-      </a>
-      <p className="journey-eyebrow">{tour.label}</p>
-      <h1>Когда отправимся?</h1>
-      <p className="journey-date-note">
-        Пока выберите месяц. Точные даты согласуем при обсуждении поездки.
-      </p>
-      <div className="journey-months" aria-label="Предпочтительный месяц поездки">
-        {(Object.keys(MONTH_LABELS) as TravelMonth[]).map((month) => (
-          <a key={month} href={`#plan/${tourId}/${month}`}>
-            <span>{MONTH_LABELS[month]}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-      <p className="journey-date-caption">
-        Это пожелание по месяцу, без привязки к году и подтверждения наличия мест.
-      </p>
     </main>
   );
 }

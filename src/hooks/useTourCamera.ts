@@ -20,9 +20,20 @@ interface Motion extends CameraView {
   token: number;
 }
 
+interface Region {
+  tourId: StandardTourId;
+  stageId: string;
+}
+
+export interface MapCamera {
+  region: Region | null;
+  focus: (region: Region | null) => void;
+}
+
 /** Keeps route rendering independent of photo geometry, waiting and cancellation. */
 export function useTourCamera(navigate: (hash: string) => void) {
   const [view, setView] = useState<CameraView | null>(null);
+  const [region, focus] = useState<Region | null>(null);
   const pending = useRef<Motion | null>(null);
   const sequence = useRef(0);
   const flight = useRef<ReturnType<typeof startTourImageTransition> | null>(null);
@@ -120,6 +131,10 @@ export function useTourCamera(navigate: (hash: string) => void) {
 
   const beforeRouteChange = useCallback(
     (next: SiteRoute) => {
+      // Keep the framing when only the month changes. A new tour opens in overview.
+      focus((current) =>
+        next.page === 'plan' && current?.tourId === next.tourId ? current : null,
+      );
       const motion = pending.current;
       if (motion) {
         const expected =
@@ -159,5 +174,5 @@ export function useTourCamera(navigate: (hash: string) => void) {
     };
   }, [cancel]);
 
-  return { view, choose, ready, back, beforeRouteChange };
+  return { view, choose, ready, back, beforeRouteChange, mapCamera: { region, focus } };
 }
